@@ -1,0 +1,13 @@
+# Korea Unpacked Toolkit — robots.txt
+# Live URL: https://greytube23-byte.github.io/ (update here and in sitemap.xml if you connect a custom domain)
+
+User-agent: *
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+Sitemap: https://greytube23-byte.github.io/sitemap.xml
