@@ -62,19 +62,21 @@ After AdSense approves the site:
 
 When an ad unit fills the container, remove the `.ad-label` span and the dashed placeholder look (set `.ad-slot { background: none; border: 0; }` if you prefer).
 
-## 3. Affiliate link placeholders (Klook / Trazy)
+## 3. Affiliate links (Klook live / Trazy pending)
 
-Every partner link has a `data-affiliate-slot` attribute, `rel="sponsored noopener"`, and a `TODO` comment above it. Replace the `href` with your real tracking/affiliate URL — the slot names stay the same:
+Every partner link has a `data-affiliate-slot` attribute and `rel="sponsored noopener"`. **Klook links are live** (Klook Affiliate AID `149048`, website "Korea Unpacked", approved 2026-12-19). Each one is an `affiliate.klook.com/redirect` URL with its own `aff_adid` and custom tag matching the slot name:
 
-| `data-affiliate-slot` | Where | Current placeholder |
-| --- | --- | --- |
-| `transit-arex` | Tool 1 — AREX Airport Railroad tickets | `https://www.klook.com/` |
-| `transit-esim` | Tool 1 — Korea eSIM & SIM card | `https://www.klook.com/` |
-| `transit-card` | Tool 1 — T-money & WOWPASS cards | `https://www.trazy.com/` |
-| `tax-shop` | Tool 2 — Seoul shopping & outlet tours | `https://www.klook.com/` |
-| `tax-esim` | Tool 2 — Korea eSIM & SIM card | `https://www.klook.com/` |
-| `order-foodtour` | Tool 3 — Seoul food tours & cooking classes | `https://www.klook.com/` |
-| `order-esim` | Tool 3 — Korea eSIM & SIM card | `https://www.klook.com/` |
+| `data-affiliate-slot` | Where | Status | Link target |
+| --- | --- | --- | --- |
+| `transit-arex` | Tool 1 — AREX Airport Railroad tickets | Klook live (ad 1683377) | Klook AREX Airport Railroad ticket (activity 1163) |
+| `transit-esim` | Tool 1 — Korea eSIM & SIM card | Klook live (ad 1683369) | Klook 5G eSIM South Korea SKT (activity 109354) |
+| `transit-card` | Tool 1 — T-money & WOWPASS cards | **Trazy placeholder** | `https://www.trazy.com/` |
+| `tax-shop` | Tool 2 — Seoul shopping & outlet tours | Klook live (ad 1683371) | Klook Icheon Ceramics & Yeoju Outlets full-day shopping (activity 209496) |
+| `tax-esim` | Tool 2 — Korea eSIM & SIM card | Klook live (ad 1683374) | Klook 5G eSIM South Korea SKT (activity 109354) |
+| `order-foodtour` | Tool 3 — Seoul food tours & cooking classes | Klook live (ad 1683370) | Klook Traditional Market tour & Korean cooking class OME (activity 10304) |
+| `order-esim` | Tool 3 — Korea eSIM & SIM card | Klook live (ad 1683376) | Klook 5G eSIM South Korea SKT (activity 109354) |
+
+New links can be generated in the Klook partner portal → 내 광고 → 링크 변환기 (link converter) with the custom tag set to the slot name.
 
 Find them all with:
 
