@@ -62,9 +62,9 @@ After AdSense approves the site:
 
 When an ad unit fills the container, remove the `.ad-label` span and the dashed placeholder look (set `.ad-slot { background: none; border: 0; }` if you prefer).
 
-## 3. Affiliate links (Klook live / Trazy pending)
+## 3. Affiliate links (Klook & GetYourGuide live / Trazy pending)
 
-Every partner link has a `data-affiliate-slot` attribute and `rel="sponsored noopener"`. **Klook links are live** (Klook Affiliate AID `149048`, website "Korea Unpacked", approved 2026-12-19). Each one is an `affiliate.klook.com/redirect` URL with its own `aff_adid` and custom tag matching the slot name:
+Every partner link has a `data-affiliate-slot` attribute and `rel="sponsored noopener"` (GetYourGuide: `rel="noopener sponsored"`). **Klook links are live** (Klook Affiliate AID `149048`, website "Korea Unpacked", approved 2026-12-19). Each one is an `affiliate.klook.com/redirect` URL with its own `aff_adid` and custom tag matching the slot name:
 
 | `data-affiliate-slot` | Where | Status | Link target |
 | --- | --- | --- | --- |
@@ -75,8 +75,19 @@ Every partner link has a `data-affiliate-slot` attribute and `rel="sponsored noo
 | `tax-esim` | Tool 2 — Korea eSIM & SIM card | Klook live (ad 1683374) | Klook 5G eSIM South Korea SKT (activity 109354) |
 | `order-foodtour` | Tool 3 — Seoul food tours & cooking classes | Klook live (ad 1683370) | Klook Traditional Market tour & Korean cooking class OME (activity 10304) |
 | `order-esim` | Tool 3 — Korea eSIM & SIM card | Klook live (ad 1683376) | Klook 5G eSIM South Korea SKT (activity 109354) |
+| `gyg-dmz` | Top Seoul Experiences section — Seoul DMZ Tour | GetYourGuide live (partner_id `GCQ00SI`) | GetYourGuide Seoul DMZ Tour with North Korea Experience Hall (t142011) |
+| `gyg-ntower` | Top Seoul Experiences section — N Seoul Tower | GetYourGuide live (partner_id `GCQ00SI`) | GetYourGuide N Seoul Tower Observatory & Cable Car Combo Ticket (t1100168) |
+| `gyg-hanbok` | Top Seoul Experiences section — Gyeongbokgung Hanbok Rental | GetYourGuide live (partner_id `GCQ00SI`) | GetYourGuide Gyeongbokgung Palace Hanbok Rental (t568307) |
 
-New links can be generated in the Klook partner portal → 내 광고 → 링크 변환기 (link converter) with the custom tag set to the slot name.
+New Klook links can be generated in the Klook partner portal → 내 광고 → 링크 변환기 (link converter) with the custom tag set to the slot name. New GetYourGuide links can be generated in the GetYourGuide partner portal (partner.getyourguide.com → Tools → Links) with your partner ID `GCQ00SI`.
+
+**GetYourGuide partner analytics:** `index.html` loads the official GetYourGuide partner script in `<head>`:
+
+```html
+<script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="GCQ00SI"></script>
+```
+
+The three GetYourGuide cards sit in the **“Top Seoul Experiences (Powered by GetYourGuide)”** section (`#experiences`) below the tool panels, so they stay visible on every tab.
 
 Find them all with:
 

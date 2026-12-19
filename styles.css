@@ -618,6 +618,43 @@ table.cmp { width: 100%; min-width: 640px; border-collapse: collapse; font-size:
 .affiliate-desc { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.4; color: var(--tb-muted); }
 .affiliate-note { margin: 8px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--tb-muted); }
 
+/* ---------- Curated Seoul tours (GetYourGuide) ---------- */
+
+.curated-section { margin-top: 16px; }
+.curated-card { padding: 26px 28px 24px; }
+.curated-title {
+  margin: 0 0 10px;
+  padding: 0 0 10px 14px;
+  border-left: 5px solid var(--tb-red);
+  border-bottom: 1px solid var(--tb-line);
+  color: var(--tb-navy);
+  font-size: clamp(20px, 2.6vw, 24px);
+  font-weight: 800; line-height: 1.25; letter-spacing: -.01em;
+}
+.curated-title span {
+  display: inline-block; margin-left: 6px;
+  font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  color: var(--tb-muted);
+}
+.curated-desc {
+  margin: 0 0 16px; max-width: 820px;
+  color: var(--tb-muted); font-size: 13.5px; line-height: 1.6;
+}
+.curated-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.curated-link {
+  display: flex; flex-direction: column; gap: 2px; padding: 14px 15px;
+  border: 1px solid var(--tb-line); border-radius: var(--radius);
+  background: #fff; color: var(--tb-navy); text-decoration: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.curated-link:hover { border-color: var(--tb-navy); box-shadow: 0 4px 12px rgba(15, 17, 25, .12); color: var(--tb-navy); }
+.curated-link strong { display: block; font-size: 13.5px; line-height: 1.35; }
+.curated-link .affiliate-desc { flex: 1; }
+.curated-cta {
+  display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 800;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--tb-red);
+}
+
 /* ---------- Footer ---------- */
 
 .site-footer {
@@ -698,6 +735,7 @@ table.cmp { width: 100%; min-width: 640px; border-collapse: collapse; font-size:
 @media (max-width: 900px) {
   .tool-grid { grid-template-columns: 1fr; }
   .panel-extras { grid-template-columns: 1fr; }
+  .curated-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 720px) {
@@ -718,6 +756,8 @@ table.cmp { width: 100%; min-width: 640px; border-collapse: collapse; font-size:
   .page-card { padding: 26px 18px 26px; }
   .prose { font-size: 14.5px; }
   .prose h2 { font-size: 19px; }
+  .curated-card { padding: 22px 16px 20px; }
+  .curated-title span { display: block; margin: 4px 0 0; }
   .order-preview { padding: 20px 16px 18px; }
   .overlay-body { padding: 18px 14px 48px; }
   .rates-grid { grid-template-columns: 1fr; }
