@@ -1,51 +1,57 @@
-# Korea Unpacked Toolkit
+# Korea Unpacked Toolkit — Korea 2026 Travel Hub
 
-Free, static, English-language travel tools for foreign visitors to Korea, matching the Thom Browne-inspired look of the **Korea Unpacked** blog (https://koreaunpacked1.blogspot.com).
+The all-in-one companion site to the **Korea Unpacked** blog (https://koreaunpacked1.blogspot.com): a filtered **Guide Hub** for all 8 Seoul guides, **5 free interactive tools**, a **Most Booked Essentials** strip and a **Recommended Essentials & Tours** section — matching the blog's Thom Browne-inspired look (matte gray `#67686D`, navy `#1B2446`, red `#E31837`, crisp white cards, tricolor stripe).
 
-Pure HTML/CSS/JS — no build step, no dependencies. Deploy straight to GitHub Pages, Cloudflare Pages, Netlify or any static host.
+Pure HTML/CSS/JS — no build step, no dependencies. Hosted on GitHub Pages.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Hub page with three tabs: **01 Seoul Transit Card Finder**, **02 Korea Tax Refund & Currency Converter**, **03 Korean Restaurant Order & Allergy Card Generator**. Deep links: `#transit`, `#tax`, `#order`. |
-| `styles.css` | Theme: matte gray `#67686D`, white cards, navy `#1B2446`, red `#E31837`, thin red/white/navy tricolor accents. Mobile responsive. |
-| `app.js` | All three tools, the tab router, localStorage rate saving and the full-screen card overlay. |
-| `about.html` | About page, sources, editorial & affiliate disclosure, disclaimer (needed for AdSense review). |
-| `privacy.html` | Privacy Policy — localStorage use, hosting logs, Google AdSense cookies, affiliate links, GDPR/CCPA rights (needed for AdSense review). |
-| `robots.txt`, `sitemap.xml` | Search-engine files. |
+| `index.html` | The hub: sticky category nav (All Guides / Airport & Transit / Seoul Areas / Food & Apps / Shopping & Tax / Interactive Tools / Tours & eSIM), hero + quick-start chips, **Most Booked Essentials** (6 offers near the fold), **Start Here** 4-step cards, **Guide Hub** (8 posts with category filter, live search, key takeaways, read time), **5 tools** (`#transit`, `#tax`, `#order`, `#planner`, `#checklist`), **Recommended Essentials & Tours** (`#essentials`), **FAQ** (`#faq`). |
+| `styles.css` | Theme + all v2 hub components (sticky header, guide cards, offer cards, planner day cards, checklist, FAQ). Mobile-first, responsive at 1024 / 1000 / 860 / 720 / 380 px. |
+| `app.js` | Guide hub filter + search (`?q=` landing too), Transit Card Finder, Tax Refund & FX converter, Restaurant Allergy Card generator, **1–5 Day Itinerary Planner** (3 vibes × 5 days), **Pre-Flight Checklist** (localStorage), rates editor, card overlay. |
+| `about.html` | About page, sources, editorial & affiliate disclosure, disclaimer (AdSense review). |
+| `privacy.html` | Privacy Policy — localStorage (`ku_fx_rates_v1`, `ku_checklist_v1`), hosting logs, AdSense cookies, affiliate links, GDPR/CCPA rights. |
+| `robots.txt`, `sitemap.xml` | Search-engine files for `https://greytube23-byte.github.io/`. |
 | `assets/favicon.png`, `assets/og-image.png` | Favicon and 1200×630 Open Graph/Twitter image. |
-| `preview-desktop.png`, `preview-mobile.png`, `deployed-live.png` | Screenshots captured from the local server and the live GitHub Pages URL (workspace only, not pushed). |
 
 ## 1. Deployment (live)
 
 - **Live URL:** https://greytube23-byte.github.io/
 - **Repository:** https://github.com/greytube23-byte/greytube23-byte.github.io (public, GitHub Pages user site, branch `main` / root)
 - **Hosting:** GitHub Pages. Any push to `main` redeploys automatically (usually within 1–2 minutes).
-- Preview screenshots (`preview-desktop.png`, `preview-mobile.png`, `_test/`) and the local test harness stay in the workspace only and are not pushed to the repository.
 
 ### Connecting a custom domain later
 
-If you connect a custom domain (for example `koreaunpacked.com`), replace `https://greytube23-byte.github.io` with the new URL in `index.html`, `about.html`, `privacy.html`, `robots.txt` and `sitemap.xml`, add a `CNAME` file containing the domain, then set the domain under Repository **Settings → Pages → Custom domain**:
+Replace `https://greytube23-byte.github.io` with the new URL in `index.html`, `about.html`, `privacy.html`, `robots.txt` and `sitemap.xml`, add a `CNAME` file containing the domain, then set the domain under Repository **Settings → Pages → Custom domain**:
 
 ```bash
-grep -rl "greytube23-byte.github.io" . --exclude-dir=_test --exclude="*.png" | xargs sed -i 's|https://greytube23-byte.github.io|https://YOUR-DOMAIN|g'
+grep -rl "greytube23-byte.github.io" . --exclude="*.png" | xargs sed -i 's|https://greytube23-byte.github.io|https://YOUR-DOMAIN|g'
 ```
 
 ### Local test
 
 ```bash
-cd korea-unpacked-web
 python3 -m http.server 8000
 # open http://localhost:8000/
 ```
 
-## 2. Google AdSense
+## 2. SEO & structured data
 
-The ad containers are already in `index.html` (`.ad-slot[data-ad-slot]`):
+- `<title>`: `Korea Travel 2026 Tools: Seoul Transit Card & Tax Refund Calculator + Seoul Guides | Korea Unpacked`
+- Keyword-rich `<meta name="description">`, Open Graph + Twitter cards, canonical, favicon.
+- JSON-LD `@graph` in `index.html`: `WebSite` (with `SearchAction` → `/?q={search_term_string}`), **5 × `WebApplication`**, `ItemList` (8 guides), `FAQPage` (8 Q&As matching the visible FAQ).
+- `sitemap.xml` (home, about, privacy — lastmod 2026-12-20) and `robots.txt` (allows Googlebot, Mediapartners-Google and AdsBot-Google, points to the sitemap).
+- Every one of the 8 Korea Unpacked posts is linked at least twice: from its guide card and from the footer; most are also linked from tool extras, the planner and the `ItemList` JSON-LD.
+- Guide search supports `?q=…` (e.g. `/?q=hanbok`) for shareable filtered links and the `SearchAction`.
 
-- `index-top` — below the tab bar, above the tools
-- `index-bottom` — below the tools, above the footer
+## 3. Google AdSense
+
+Ad containers stay in `index.html` (`.ad-slot[data-ad-slot]`):
+
+- `index-top` — between the Guide Hub and the Interactive Tools section
+- `index-bottom` — below the FAQ, above the footer
 
 After AdSense approves the site:
 
@@ -60,66 +66,86 @@ After AdSense approves the site:
 </aside>
 ```
 
-When an ad unit fills the container, remove the `.ad-label` span and the dashed placeholder look (set `.ad-slot { background: none; border: 0; }` if you prefer).
+When an ad unit fills the container, remove the `.ad-label` span and the dashed placeholder look.
 
-## 3. Affiliate links (Klook & GetYourGuide live / Trazy pending)
+## 4. Affiliate links (Klook & GetYourGuide live / Trazy placeholder)
 
-Every partner link has a `data-affiliate-slot` attribute and `rel="sponsored noopener"` (GetYourGuide: `rel="noopener sponsored"`). **Klook links are live** (Klook Affiliate AID `149048`, website "Korea Unpacked", approved 2026-12-19). Each one is an `affiliate.klook.com/redirect` URL with its own `aff_adid` and custom tag matching the slot name:
+Every partner link has a `data-affiliate-slot` attribute, `target="_blank"` and `rel="noopener sponsored"`.
 
-| `data-affiliate-slot` | Where | Status | Link target |
-| --- | --- | --- | --- |
-| `transit-arex` | Tool 1 — AREX Airport Railroad tickets | Klook live (ad 1683377) | Klook AREX Airport Railroad ticket (activity 1163) |
-| `transit-esim` | Tool 1 — Korea eSIM & SIM card | Klook live (ad 1683369) | Klook 5G eSIM South Korea SKT (activity 109354) |
-| `transit-card` | Tool 1 — T-money & WOWPASS cards | **Trazy placeholder** | `https://www.trazy.com/` |
-| `tax-shop` | Tool 2 — Seoul shopping & outlet tours | Klook live (ad 1683371) | Klook Icheon Ceramics & Yeoju Outlets full-day shopping (activity 209496) |
-| `tax-esim` | Tool 2 — Korea eSIM & SIM card | Klook live (ad 1683374) | Klook 5G eSIM South Korea SKT (activity 109354) |
-| `order-foodtour` | Tool 3 — Seoul food tours & cooking classes | Klook live (ad 1683370) | Klook Traditional Market tour & Korean cooking class OME (activity 10304) |
-| `order-esim` | Tool 3 — Korea eSIM & SIM card | Klook live (ad 1683376) | Klook 5G eSIM South Korea SKT (activity 109354) |
-| `gyg-dmz` | Top Seoul Experiences section — Seoul DMZ Tour | GetYourGuide live (partner_id `GCQ00SI`) | GetYourGuide Seoul DMZ Tour with North Korea Experience Hall (t142011) |
-| `gyg-ntower` | Top Seoul Experiences section — N Seoul Tower | GetYourGuide live (partner_id `GCQ00SI`) | GetYourGuide N Seoul Tower Observatory & Cable Car Combo Ticket (t1100168) |
-| `gyg-hanbok` | Top Seoul Experiences section — Gyeongbokgung Hanbok Rental | GetYourGuide live (partner_id `GCQ00SI`) | GetYourGuide Gyeongbokgung Palace Hanbok Rental (t568307) |
+- **Klook** — Affiliate AID `149048` (website "Korea Unpacked", approved 2026-12-19). Links are `affiliate.klook.com/redirect` URLs with an `aff_adid` and custom tag matching the slot name:
+  - eSIM (SKT 5G, activity 109354): ad ids `1683369` (main), `1683374`, `1683376` (secondary placements)
+  - AREX Airport Railroad ticket (activity 1163): ad id `1683377`
+  - Traditional Market tour & Korean cooking class OME (activity 10304): ad id `1683370`
+  - Icheon Ceramics & Yeoju Outlets day tour (activity 209496): ad id `1683371`
+- **GetYourGuide** — Partner ID `GCQ00SI`; partner analytics script stays in `<head>` of `index.html`.
+  - DMZ Tour with North Korea Experience Hall (t142011)
+  - N Seoul Tower Observatory & Cable Car Combo (t1100168)
+  - Gyeongbokgung Palace Hanbok Rental (t568307)
+- **Trazy placeholder** — `transit-card` slot (T-money & WOWPASS cards) still points at `https://www.trazy.com/`; replace when the Trazy affiliate link is issued.
 
-New Klook links can be generated in the Klook partner portal → 내 광고 → 링크 변환기 (link converter) with the custom tag set to the slot name. New GetYourGuide links can be generated in the GetYourGuide partner portal (partner.getyourguide.com → Tools → Links) with your partner ID `GCQ00SI`.
+### Slot map
 
-**GetYourGuide partner analytics:** `index.html` loads the official GetYourGuide partner script in `<head>`:
-
-```html
-<script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="GCQ00SI"></script>
-```
-
-The three GetYourGuide cards sit in the **“Top Seoul Experiences (Powered by GetYourGuide)”** section (`#experiences`) below the tool panels, so they stay visible on every tab.
+| Group | `data-affiliate-slot` values |
+| --- | --- |
+| Most Booked Essentials (near fold, `#most-booked`) | `booked-esim`, `booked-arex`, `booked-hanbok`, `booked-ntower`, `booked-market`, `booked-dmz` |
+| Start Here cards (`#start-here`) | `start-arex`, `start-esim`, `start-hanbok`, `start-ntower`, `start-market` |
+| Guide Hub cards (`#guides`) | `guide-arex`, `guide-esim`, `guide-hanbok`, `guide-ntower`, `guide-hongdae-esim`, `guide-apps-esim`, `guide-outlets` |
+| Tool 01 Transit extras | `transit-arex`, `transit-esim`, `transit-card` |
+| Tool 02 Tax extras | `tax-shop`, `tax-esim` |
+| Tool 03 Restaurant extras | `order-foodtour`, `order-esim` |
+| Tool 04 Planner (JS-rendered) | `planner-esim`, `planner-arex`, `planner-hanbok`, `planner-ntower`, `planner-dmz`, `planner-market`, `planner-outlets` |
+| Tool 05 Checklist | `chk-esim`, `chk-arex` |
+| Recommended Essentials & Tours (`#essentials`) | `ess-esim`, `ess-arex`, `gyg-hanbok`, `gyg-ntower`, `gyg-dmz`, `ess-market`, `ess-outlets` |
 
 Find them all with:
 
 ```bash
-grep -n "data-affiliate-slot" index.html
+grep -o 'data-affiliate-slot="[^"]*"' index.html | sort | uniq -c
+grep -o "slot: '[^']*'" app.js
 ```
 
-## 4. Where the numbers come from
+Partner card ratings / review counts / booking volumes were read from the partner product pages on **December 20, 2026** (Klook eSIM 4.6 ★ 35K+ reviews, 1M+ booked; AREX 4.8 ★ 81.9K reviews, 2M+ booked; cooking class 4.9 ★ 250 reviews, 2K+ booked; GYG hanbok 4.6 ★ 1,066 reviews; N Seoul Tower 4.5 ★ 685 reviews; DMZ 4.7 ★ 1,488 reviews). Re-check before editing the cards.
+
+## 5. Where the numbers come from
 
 | Data | Value used | Source |
 | --- | --- | --- |
 | Seoul subway adult base fare | ₩1,550 (first 10 km) | Korea Unpacked Post #03 (checked Dec 2026) |
 | T-money card | ₩4,000 (range ₩3,000–5,000), not refundable | Post #03 / Post #01 |
-| Climate Card short-term pass | 1/2/3/5/7 days = ₩5,000/₩8,000/₩10,000/₩15,000/₩20,000 + ₩3,000 physical card (Android mobile card = no plastic fee) | Post #03 (Seoul Metropolitan Government short-term pass page, updated Dec 2026) |
-| Climate Card coverage | Seoul-area subway + Seoul-licensed city/village buses; no boarding at ICN T1/T2, exit allowed at ICN T1/T2; excludes Sinbundang, GTX, out-of-Seoul stations, airport/express buses, etc. | Post #03 |
+| Climate Card short-term pass | 1/2/3/5/7 days = ₩5,000/₩8,000/₩10,000/₩15,000/₩20,000 + ₩3,000 physical card (Android mobile card = no plastic fee) | Post #03 |
+| Climate Card coverage | Seoul-area subway + Seoul-licensed city/village buses; no boarding at ICN T1/T2, exit allowed at ICN T1/T2 | Post #03 |
 | WOWPASS issuance | ₩6,000; rides ₩1,550 from separate T-money wallet | Post #01 / Post #03 |
 | Airport transfer | AREX all-stop ₩4,750 (T1) / ₩5,350 (T2); AREX Express ₩13,000; limousine ₩17,000–18,000; night bus ₩17,000–18,000 | Post #01 / Post #03 |
-| Tax refund table | Global Tax Free published table (2026, 78 bands), min ₩15,000, ₩6,000,000+ = 90% of VAT floored to ₩100 | Global Tax Free table via KoreaKeys / K-TripKit (Dec 2026 check) |
+| Tax refund table | Global Tax Free published table (2026, 78 bands), min ₩15,000, ₩6,000,000+ = 90% of VAT floored to ₩100 | Global Tax Free table (Dec 2026 check) |
 | FX reference rates | KRW per unit, 13 currencies | exchangerate-api.com, 18 Dec 2026 00:02 UTC |
+| Planner facts | Gyeongbokgung / Bukchon / N Seoul Tower hours, Seongsu and Hongdae exits, AREX fares, tax limits, app setup | Posts #01, #04, #05, #06, #07, #08 (see the guide takeaway bullets) |
 
-Fares and rules change — re-check before each travel season. The FX built-in rates live in `FX_DEFAULT` in `app.js`; users can also edit rates on the page (saved in `localStorage` under `ku_fx_rates_v1`).
+Fares and rules change — re-check before each travel season.
 
-## 5. Testing checklist
+## 6. localStorage keys
 
-- Tabs switch with click, keyboard arrows, and URL hash (`#transit`, `#tax`, `#order`).
+| Key | Used by | Reset |
+| --- | --- | --- |
+| `ku_fx_rates_v1` | Tool 02 — custom exchange rates | "Reset to built-in rates" button |
+| `ku_checklist_v1` | Tool 05 — ticked checklist items | "Reset checklist" button |
+
+No cookies are set by the site. The guide search `?q=` is only a URL parameter (no storage).
+
+## 7. Testing checklist
+
+- Sticky header nav: All Guides (resets filter), Airport & Transit → 2 guides, Seoul Areas → 4, Food & Apps → 1, Shopping & Tax → 1; Interactive Tools → `#tools`; Tours & eSIM → `#essentials`.
+- Guide search: "hanbok" / "airport" / "seongsu" filters live; no-match state shows "No guides match"; reset returns 8 of 8; `/?q=hanbok` pre-filters on load.
 - Tool 1 defaults (5 days, 4 rides/day, AREX all-stop, Seoul only, physical card): **Climate Card 5-Day Pass + T-money = ₩26,750**, vs T-money ₩44,500, WOWPASS ₩46,500.
-- Tool 2: ₩100,000 → refund **₩7,000** (7.0%), $5.22 at 1,342.28 KRW/USD; ₩14,000 → no refund; ₩6,000,000 → ₩490,900; editing a rate updates the conversion and persists after reload; reset restores defaults.
-- Tool 3: ticking options updates the preview instantly; "Less spicy" and "Not spicy at all" are mutually exclusive; allergies turn red; "Show full-screen card" opens the overlay (Esc / Close button closes it); Print / Copy work.
-- Mobile layout at 390px wide: no horizontal page scroll, comparison tables scroll inside their card.
+- Tool 2: ₩100,000 → refund **₩7,000** (7.0%), $5.22 at 1,342.28 KRW/USD; ₩14,000 → no refund; ₩6,000,000 → ₩490,900; editing a rate persists; reset restores defaults.
+- Tool 3: ticking options updates the preview instantly; "Less spicy" / "Not spicy at all" are mutually exclusive; allergies turn red; full-screen overlay opens and closes (Esc / button); Print / Copy work.
+- Tool 4 planner: default 3 days × First-Timer Classics → 3 day cards; 1/2/3/4/5 day buttons re-render; vibe radios (classics / trendy / night) re-render; every day has a guide link; partner links are `target="_blank" rel="noopener sponsored"`.
+- Tool 5 checklist: 19 items in 5 groups; ticking updates "n of 19 done" + progress bar; ticks survive reload (`ku_checklist_v1`); Reset clears.
+- Partner links: all `a[data-affiliate-slot]` have `target="_blank"` and `rel` containing `noopener sponsored`; Klook redirect URLs keep AID `149048`; GetYourGuide URLs keep `partner_id=GCQ00SI`.
+- JSON-LD parses: `WebSite`, 5 × `WebApplication`, `ItemList` (8), `FAQPage` (8).
+- Mobile 390 px: no horizontal page scroll; nav scrolls sideways inside the header.
+- Zero JS console / page errors.
 
-## 6. Notes
+## 8. Notes
 
-- The site sets no cookies itself. The only localStorage key is `ku_fx_rates_v1`.
 - All UI copy is English, except the intentionally Korean restaurant card text.
-- The footer disclaimer and the About/Privacy pages are written for AdSense review; keep them if you edit the design.
+- The footer disclaimer, About and Privacy pages are written for AdSense review; keep them if you edit the design.

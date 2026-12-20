@@ -1,9 +1,11 @@
 /* ==========================================================================
-   Korea Unpacked Toolkit — app.js
-   1) Tab controller
-   2) Seoul Transit Card Finder (T-money vs Climate Card vs WOWPASS)
-   3) Korea Tax Refund & Currency Converter
-   4) Korean Restaurant Order & Allergy Card Generator
+   Korea Unpacked Toolkit — app.js (v2 all-in-one travel hub)
+   1)  Guide hub: category filter, live search, ?q= landing
+   1b) Seoul 1–5 Day Smart Itinerary & Area Matcher (Tool 04)
+   1c) Korea Pre-Flight & Arrival Survival Checklist (Tool 05)
+   2)  Seoul Transit Card Finder — T-money vs Climate Card vs WOWPASS (Tool 01)
+   3)  Korea Tax Refund & Currency Converter (Tool 02)
+   4)  Korean Restaurant Order & Allergy Card Generator (Tool 03)
    No dependencies. All calculations run in the browser.
    ========================================================================== */
 
@@ -44,65 +46,495 @@
   }
 
   /* ------------------------------------------------------------------------
-     1) Tabs
+     1) Guide hub: category filter + live search (+ ?q= search landing)
      ------------------------------------------------------------------------ */
 
-  var TOOLS = ['transit', 'tax', 'order'];
+  var guideState = { cat: 'all', q: '' };
 
-  function activateTool(tool, updateHash) {
-    if (TOOLS.indexOf(tool) === -1) tool = 'transit';
+  function initGuideHub() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.guide-card'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip[data-gfilter]'));
+    var search = document.getElementById('guideSearch');
+    var count = document.getElementById('guideCount');
+    var empty = document.getElementById('guideEmpty');
+    var reset = document.getElementById('guideReset');
+    if (!cards.length) return;
 
-    var tabs = document.querySelectorAll('.tab[role="tab"]');
-    tabs.forEach(function (tab) {
-      var on = tab.getAttribute('data-tool') === tool;
-      tab.classList.toggle('is-active', on);
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-      tab.setAttribute('tabindex', on ? '0' : '-1');
+    function apply() {
+      var q = (guideState.q || '').trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var catOk = guideState.cat === 'all' || card.getAttribute('data-cat') === guideState.cat;
+        var hay = ((card.getAttribute('data-keywords') || '') + ' ' + card.textContent).toLowerCase();
+        var qOk = !q || hay.indexOf(q) !== -1;
+        var vis = catOk && qOk;
+        card.hidden = !vis;
+        if (vis) shown++;
+      });
+      chips.forEach(function (chip) {
+        var on = chip.getAttribute('data-gfilter') === guideState.cat;
+        chip.classList.toggle('is-active', on);
+        chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (count) count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' guides' + (q ? ' for \u201c' + guideState.q.trim() + '\u201d' : '');
+      if (empty) empty.hidden = shown !== 0;
+    }
+
+    function setCat(cat) { guideState.cat = cat || 'all'; apply(); }
+
+    function syncUrl() {
+      try {
+        var params = new URLSearchParams(location.search);
+        if ((guideState.q || '').trim()) params.set('q', guideState.q.trim()); else params.delete('q');
+        var qs = params.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      } catch (e) { /* ignore */ }
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () { setCat(chip.getAttribute('data-gfilter')); });
     });
 
-    var panels = document.querySelectorAll('.tool-panel');
-    panels.forEach(function (panel) {
-      var on = panel.getAttribute('data-tool') === tool;
-      panel.classList.toggle('is-active', on);
-      if (on) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
+    if (search) {
+      search.addEventListener('input', function () {
+        guideState.q = search.value || '';
+        apply();
+        syncUrl();
+      });
+    }
+
+    if (reset) {
+      reset.addEventListener('click', function () {
+        guideState.cat = 'all';
+        guideState.q = '';
+        if (search) search.value = '';
+        apply();
+        syncUrl();
+      });
+    }
+
+    // Nav links + hero quick-start chips with data-gfilter: set the filter, then jump to #guides
+    document.querySelectorAll('a[data-gfilter]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        guideState.cat = link.getAttribute('data-gfilter') || 'all';
+        if (guideState.cat === 'all') {
+          guideState.q = '';
+          if (search) search.value = '';
+        }
+        apply();
+        var target = document.getElementById('guides');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        try { history.replaceState(null, '', '#guides'); } catch (err) { location.hash = 'guides'; }
+      });
     });
 
-    if (updateHash) {
-      try { history.replaceState(null, '', '#' + tool); } catch (e) { location.hash = tool; }
+    // ?q= search landing (also the target of the WebSite SearchAction structured data)
+    try {
+      var incoming = new URLSearchParams(location.search).get('q');
+      if (incoming) {
+        guideState.q = incoming;
+        if (search) search.value = incoming;
+        apply();
+        if (!location.hash) {
+          var t = document.getElementById('guides');
+          if (t) t.scrollIntoView({ block: 'start' });
+        }
+      }
+    } catch (e) { /* ignore */ }
+
+    apply();
+  }
+
+  /* ------------------------------------------------------------------------
+     1b) Seoul 1–5 Day Smart Itinerary & Area Matcher (Tool 04)
+     Plans built from the 8 Korea Unpacked guides (facts checked Dec 2026).
+     ------------------------------------------------------------------------ */
+
+  var GUIDE_URLS = {
+    airport: 'https://koreaunpacked1.blogspot.com/2026/12/incheon-airport-to-seoul-guide.html',
+    transit: 'https://koreaunpacked1.blogspot.com/2026/12/seoul-transit-card-guide-2026.html',
+    classic: 'https://koreaunpacked1.blogspot.com/2026/12/classic-seoul-1-day-itinerary-2026.html',
+    seongsu: 'https://koreaunpacked1.blogspot.com/2026/12/seongsu-dong-seoul-guide-2026.html',
+    hongdae: 'https://koreaunpacked1.blogspot.com/2026/12/hongdae-yeonnam-dong-seoul-guide-2026.html',
+    campuses: 'https://koreaunpacked1.blogspot.com/2026/12/seoul-beautiful-university-campuses-guide.html',
+    apps: 'https://koreaunpacked1.blogspot.com/2026/12/essential-korea-travel-apps-2026.html',
+    tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
+  };
+
+  var GUIDE_LABELS = {
+    airport: 'Incheon Airport to Seoul guide',
+    transit: 'Seoul transit card guide',
+    classic: 'Classic Seoul 1-Day Itinerary',
+    seongsu: 'Seongsu-dong Seoul Guide',
+    hongdae: 'Hongdae & Yeonnam-dong Guide',
+    campuses: 'Seoul University Campuses guide',
+    apps: 'Essential Korea Travel Apps',
+    tax: 'Korea Tax Refund Guide'
+  };
+
+  var PLANNER_OFFERS = {
+    esim: { slot: 'planner-esim', partner: 'Klook', label: 'Korea 5G eSIM (SKT)', href: 'https://affiliate.klook.com/redirect?aid=149048&aff_adid=1683369&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F109354-south-korea-esim-high-speed-internet-qr-code-voucher' },
+    arex: { slot: 'planner-arex', partner: 'Klook', label: 'AREX Express ticket', href: 'https://affiliate.klook.com/redirect?aid=149048&aff_adid=1683377&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon' },
+    hanbok: { slot: 'planner-hanbok', partner: 'GetYourGuide', label: 'Gyeongbokgung Hanbok Rental', href: 'https://www.getyourguide.com/seoul-l197/seoul-hanbok-rental-with-gyeongbokgung-palace-entry-t568307/?partner_id=GCQ00SI&utm_medium=online_publisher' },
+    ntower: { slot: 'planner-ntower', partner: 'GetYourGuide', label: 'N Seoul Tower Cable Car & Observatory Combo', href: 'https://www.getyourguide.com/seoul-l197/seoul-n-seoul-tower-observatory-cable-car-combo-ticket-t1100168/?partner_id=GCQ00SI&utm_medium=online_publisher' },
+    dmz: { slot: 'planner-dmz', partner: 'GetYourGuide', label: 'Seoul DMZ Tour + Experience Hall', href: 'https://www.getyourguide.com/seoul-l197/seoul-dmz-tour-with-north-korea-experience-hall-365-days-t142011/?partner_id=GCQ00SI&utm_medium=online_publisher' },
+    market: { slot: 'planner-market', partner: 'Klook', label: 'Market Tour & Korean Cooking Class', href: 'https://affiliate.klook.com/redirect?aid=149048&aff_adid=1683370&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F10304-korean-cooking-class-with-traditional-market-tour-seoul%2F' },
+    outlets: { slot: 'planner-outlets', partner: 'Klook', label: 'Icheon Ceramics & Yeoju Outlets Tour', href: 'https://affiliate.klook.com/redirect?aid=149048&aff_adid=1683371&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F209496-icheon-ceramics-yeoju-outlets-full-day-shopping-experience%2F' }
+  };
+
+  var PLANNER_TOOLS = {
+    tax: { href: '#tax', label: 'Tax Refund & FX calculator' },
+    transit: { href: '#transit', label: 'Transit Card Finder' },
+    checklist: { href: '#checklist', label: 'Pre-flight checklist' }
+  };
+
+  var PLANNER = {
+    classics: {
+      label: 'First-Timer Classics',
+      lead: 'Palaces, hanbok, N Seoul Tower, the DMZ and a traditional market — the Seoul everyone comes to see, in the order that works.',
+      days: [
+        {
+          title: 'Gyeongbokgung Palace, Bukchon & N Seoul Tower',
+          area: 'Jongno · Namsan',
+          slots: [
+            ['Morning', 'Gyeongbokgung Palace from 09:00 — throne hall and courtyards in a rental hanbok (free palace entry; closed Tuesdays).'],
+            ['Afternoon', 'Lunch in Insadong or Samcheong-dong, then Bukchon Hanok Village — the residential Red Zone is open 10:00–17:00 only.'],
+            ['Evening', 'Namsan cable car up before sunset, the N Seoul Tower Observatory for the night view, then dinner in Myeongdong.']
+          ],
+          tip: 'Gyeongbokgung is closed on Tuesdays — on a Tuesday, swap in Changdeokgung or start at Bukchon.',
+          guide: 'classic',
+          offers: ['hanbok', 'ntower']
+        },
+        {
+          title: 'DMZ day trip & Myeongdong night',
+          area: 'Paju · DMZ',
+          slots: [
+            ['Morning', 'Small-group DMZ tour pick-up from Gangnam, Hongik Univ., Myeongdong, Itaewon or City Hall — the tour runs 8–10 hours.'],
+            ['Afternoon', 'DMZ sites: Third Tunnel of Aggression, Dora Observatory, Unification Village and the North Korea Experience Hall.'],
+            ['Evening', 'Back in Seoul — Myeongdong street food and cosmetics, or a quiet dinner near your hotel.']
+          ],
+          tip: 'Bring your passport. The tour runs year-round, including Mondays and public holidays.',
+          guide: 'apps',
+          offers: ['dmz']
+        },
+        {
+          title: 'Traditional market tour & Korean cooking class',
+          area: 'Gyeongdong Market · OME',
+          slots: [
+            ['Morning', 'Meet at Gyeongdong Market for a chef-led walk through Korea’s largest traditional food market (class runs Thu/Fri at 10:00, about 3 hours).'],
+            ['Afternoon', 'Cook and eat a Korean home meal at the OME cooking class — halal and vegetarian menus available on request.'],
+            ['Evening', 'Dongdaemun Design Plaza, Cheonggyecheon stream or a Korean BBQ dinner in nearby Dongdaemun.']
+          ],
+          tip: 'The cooking class runs Thursdays and Fridays at 10:00 — plan it on one of those days.',
+          guide: 'apps',
+          offers: ['market']
+        },
+        {
+          title: 'University campuses & local neighbourhoods',
+          area: 'Hoegi · Sinchon · Hongdae',
+          slots: [
+            ['Morning', 'HUFS main building from Exit 1, then the 4-minute walk to Kyung Hee University and its Gothic Grand Peace Hall (Hoegi Exit 1).'],
+            ['Afternoon', 'Yonsei’s Underwood Hall up Baekyang-ro and Ewha’s sunken ECC valley (Sinchon / Ewha Womans Univ. Exit 2–3).'],
+            ['Evening', 'Hongik Univ. Exit 9 for shopping and street food, or Yeonnam-dong cafés and the Gyeongui Line Forest Park at Exit 3.']
+          ],
+          tip: 'All six campuses are free — stay on paths, lawns and plazas; lecture rooms, libraries and dorms are off-limits.',
+          guide: 'campuses',
+          offers: ['esim']
+        },
+        {
+          title: 'Seongsu-dong & Seoul Forest',
+          area: 'Seongsu · Seoul Forest',
+          slots: [
+            ['Morning', 'Seoul Forest and Understand Avenue by Seoul Forest Station Exit 3 — the park never closes and the Eco Forest (sika deer) runs 05:30–21:30.'],
+            ['Afternoon', 'Yeonmujang-gil pop-ups and flagship stores from Seongsu Exit 3; Olive Young N is 100 m from Exit 4 (10:00–22:00).'],
+            ['Evening', 'Dinner at Common Ground near Konkuk University Exit 6, or back along Seongsu’s warehouse cafés.']
+          ],
+          tip: 'Olive Young N gives an instant tax refund from ₩15,000 — bring your physical passport.',
+          guide: 'seongsu',
+          offers: [],
+          tool: 'tax'
+        }
+      ]
+    },
+
+    trendy: {
+      label: 'Trendy Cafes & Shopping',
+      lead: 'Seongsu warehouse cafés, Hongdae and Yeonnam-dong boutiques, an outlet day trip and Seoul’s prettiest campus walks.',
+      days: [
+        {
+          title: 'Seongsu-dong: cafés, pop-ups & Seoul Forest',
+          area: 'Seongsu · Seoul Forest',
+          slots: [
+            ['Morning', 'Start in Seoul Forest (park open 24h; Eco Forest 05:30–21:30), then Understand Avenue container shops at Seoul Forest Station Exit 3.'],
+            ['Afternoon', 'Yeonmujang-gil warehouses, brand flagships and pop-ups from Seongsu Station Exit 3; Olive Young N (5 floors, 10:00–22:00) is 100 m from Exit 4.'],
+            ['Evening', 'Dinner at Common Ground near Konkuk University Exit 6, then a night walk back through Seongsu’s café streets.']
+          ],
+          tip: 'Olive Young N gives instant tax refund from ₩15,000 — bring your physical passport.',
+          guide: 'seongsu',
+          offers: [],
+          tool: 'tax'
+        },
+        {
+          title: 'Hongdae & Yeonnam-dong',
+          area: 'Hongdae · Yeonnam',
+          slots: [
+            ['Morning', 'Take the AREX All-stop to Hongik Univ. Station (₩4,650 from T1, about 51 min), then coffee in Yeonnam-dong via Exit 3 and the Gyeongui Line Forest Park.'],
+            ['Afternoon', 'Hongdae shopping streets from Exit 9 — vintage, indie K-fashion and cosmetics; busking and the Kakao Friends flagship near Exit 8.'],
+            ['Evening', 'Street food around Exit 9, then izakaya and wine bars in Sangsu or Hapjeong (10–15 minutes south on foot).']
+          ],
+          tip: 'Take the AREX All-stop, not the Express — the Express does not stop at Hongik Univ.',
+          guide: 'hongdae',
+          offers: ['esim']
+        },
+        {
+          title: 'Palace & hanbok photo day',
+          area: 'Jongno',
+          slots: [
+            ['Morning', 'Gyeongbokgung Palace in a rental hanbok — free palace entry (₩3,000 otherwise; closed Tuesdays).'],
+            ['Afternoon', 'Bukchon Hanok Village Red Zone before 17:00, then tea rooms and craft shops in Insadong and Ikseondong.'],
+            ['Evening', 'Dinner in Samcheong-dong or Anguk, then a dusk walk along Cheonggyecheon stream.']
+          ],
+          tip: 'Book the hanbok rental for opening time — in winter the palace closes at 17:00 with last entry at 16:00.',
+          guide: 'classic',
+          offers: ['hanbok']
+        },
+        {
+          title: 'Icheon ceramics & Yeoju outlets shopping day',
+          area: 'Icheon · Yeoju',
+          slots: [
+            ['Morning', 'Full-day tour departs Seoul at 08:30 — Icheon ceramics studios, then Yeoju Premium Outlets with an English-speaking guide.'],
+            ['Afternoon', 'Shop the outlets and pick up Korean ceramics; the tour returns to Seoul around 18:00.'],
+            ['Evening', 'Back in Seoul — compare your receipts in the Tax Refund & FX calculator and pick your refund route.']
+          ],
+          tip: 'Free cancellation up to 48 hours before; the tour is available from 25 December 2026.',
+          guide: 'tax',
+          offers: ['outlets'],
+          tool: 'tax'
+        },
+        {
+          title: 'University campuses & boutique streets',
+          area: 'Ewha · Sinchon · Anam',
+          slots: [
+            ['Morning', 'Ewha’s ECC glass valley (Ewha Womans Univ. Exit 2–3), then Yonsei’s Underwood Hall up Baekyang-ro from Sinchon Exit 2–3.'],
+            ['Afternoon', 'Ewha and Sinchon boutiques and bakeries, or Korea University’s granite Gothic Main Hall (Korea Univ. Exit 1).'],
+            ['Evening', 'Dinner in Anam-dong cafés or Hongdae (Hongik Univ. Exit 9).']
+          ],
+          tip: 'Yonsei student-ambassador tours pause Dec 8–21, 2026 — the grounds stay open to walkers by day.',
+          guide: 'campuses',
+          offers: []
+        }
+      ]
+    },
+
+    night: {
+      label: 'Nightlife & Street Food',
+      lead: 'Hongdae nights, Myeongdong street food, night views from Namsan, and markets and cafés after dark.',
+      days: [
+        {
+          title: 'Hongdae night: busking, street food & bars',
+          area: 'Hongdae',
+          slots: [
+            ['Afternoon', 'Hongik Univ. Exit 9 — Hongdae’s main shopping streets and street-food stalls, then Exit 8 for the busking strip.'],
+            ['Evening', 'Korean BBQ or ₩8,000 meals around the university gate, then arcade bars and dessert cafés.'],
+            ['Late night', 'Hongdae bars and clubs near Exit 9 — or a taxi from k.ride (overseas cards accepted).']
+          ],
+          tip: 'The last AREX All-stop trains reach Hongdae around 23:38 from T1 — check the time if you are heading back to the airport.',
+          guide: 'hongdae',
+          offers: []
+        },
+        {
+          title: 'Myeongdong street food & N Seoul Tower night view',
+          area: 'Myeongdong · Namsan',
+          slots: [
+            ['Afternoon', 'Myeongdong shopping streets and cosmetics — Olive Young and the Tax Free shops are busiest after 15:00.'],
+            ['Evening', 'Myeongdong street-food stalls for tteokbokki, gimbap and skewers, then walk to the Namsan cable car (runs until 23:00).'],
+            ['Late night', 'N Seoul Tower Observatory — 360° night view and love locks (last entry 22:00 weekdays / 22:30 weekends).']
+          ],
+          tip: 'Collect the N Seoul Tower combo ticket at Sola Spa in Myeongdong (Exit 4) before heading to the cable car.',
+          guide: 'classic',
+          offers: ['ntower']
+        },
+        {
+          title: 'Palace by day, Gwangjang Market by night',
+          area: 'Jongno · Euljiro',
+          slots: [
+            ['Morning', 'Gyeongbokgung Palace at opening (09:00; closed Tuesdays) — rent a hanbok for free entry.'],
+            ['Afternoon', 'Bukchon Hanok Village Red Zone (10:00–17:00) and Insadong tea rooms.'],
+            ['Evening', 'Gwangjang Market — bindaetteok, mayak gimbap and knife-cut noodles at the stalls — then Cheonggyecheon stream.']
+          ],
+          tip: 'Gwangjang’s food stalls are cash-friendly: keep some won on you.',
+          guide: 'classic',
+          offers: ['hanbok']
+        },
+        {
+          title: 'Seongsu café crawl & Seoul Forest sunset',
+          area: 'Seongsu',
+          slots: [
+            ['Afternoon', 'Seoul Forest and Understand Avenue (Seoul Forest Station Exit 3), then café streets and Yeonmujang-gil pop-ups.'],
+            ['Evening', 'Sunset over Seoul Forest, dinner at Common Ground (Konkuk Univ. Exit 6) or a warehouse café in Seongsu.'],
+            ['Late night', 'Late drinks in Seongsu’s converted factories, or a short taxi hop back to your hotel.']
+          ],
+          tip: 'Olive Young N closes at 22:00 (last entry 21:45) — shop before dinner if you want the tax refund.',
+          guide: 'seongsu',
+          offers: [],
+          tool: 'tax'
+        },
+        {
+          title: 'Market cooking class & Korean BBQ finale',
+          area: 'Gyeongdong Market · Mapo',
+          slots: [
+            ['Morning', 'Gyeongdong Market walk with a chef and the OME cooking class (Thu/Fri 10:00, 3 hours; halal and vegetarian menus available).'],
+            ['Afternoon', 'Seoul Forest or Dongdaemun Design Plaza — or rest before your last night out.'],
+            ['Evening', 'Korean BBQ finale in Hongdae or Mangwon — join a CatchTable Global waitlist before the dinner rush.']
+          ],
+          tip: 'The cooking class runs only Thursday and Friday at 10:00 — put it on one of those days.',
+          guide: 'apps',
+          offers: ['market']
+        }
+      ]
+    }
+  };
+
+  var plannerEls = {};
+  var plannerState = { days: 3, vibe: 'classics' };
+
+  function plannerDayHtml(day, index) {
+    var h = '<article class="day-card">';
+    h += '<div class="day-head">';
+    h += '<span class="day-num">Day ' + (index + 1) + '</span>';
+    h += '<h4 class="day-title">' + escapeHtml(day.title) + '</h4>';
+    h += '<span class="day-area">' + escapeHtml(day.area) + '</span>';
+    h += '</div>';
+    h += '<dl class="day-slots">';
+    day.slots.forEach(function (s) {
+      h += '<div class="day-slot"><dt>' + escapeHtml(s[0]) + '</dt><dd>' + escapeHtml(s[1]) + '</dd></div>';
+    });
+    h += '</dl>';
+    if (day.tip) h += '<p class="day-tip"><strong>Tip:</strong> ' + escapeHtml(day.tip) + '</p>';
+    h += '<div class="day-links">';
+    if (day.guide && GUIDE_URLS[day.guide]) {
+      h += '<a class="guide-read-link guide-read-link-sm" href="' + GUIDE_URLS[day.guide] + '" target="_blank" rel="noopener">Guide: ' + escapeHtml(GUIDE_LABELS[day.guide]) + ' ↗</a>';
+    }
+    (day.offers || []).forEach(function (key) {
+      var o = PLANNER_OFFERS[key];
+      if (!o) return;
+      h += '<a class="mini-offer" href="' + escapeHtml(o.href) + '" target="_blank" rel="noopener sponsored" data-affiliate-slot="' + o.slot + '">' + escapeHtml(o.partner + ' · ' + o.label) + ' ↗</a>';
+    });
+    if (day.tool && PLANNER_TOOLS[day.tool]) {
+      h += '<a class="mini-tool" href="' + PLANNER_TOOLS[day.tool].href + '">' + escapeHtml(PLANNER_TOOLS[day.tool].label) + ' →</a>';
+    }
+    h += '</div></article>';
+    return h;
+  }
+
+  function renderPlanner() {
+    if (!plannerEls.results) return;
+    var vibe = PLANNER[plannerState.vibe] || PLANNER.classics;
+    var days = Math.max(1, Math.min(5, plannerState.days));
+    var chosen = vibe.days.slice(0, days);
+
+    var transitTip = days >= 3
+      ? 'With ' + days + ' Seoul days, the Climate Card short-term pass often beats T-money — check your rides per day in the <a href="#transit">Transit Card Finder</a>.'
+      : 'For ' + days + ' day' + (days === 1 ? '' : 's') + ', T-money is usually simplest: ₩1,550 per ride on subways and buses — check the <a href="#transit">Transit Card Finder</a>.';
+
+    var h = '';
+    h += '<div class="rec planner-summary">';
+    h += '<span class="rec-badge">Your ' + days + '-day plan</span>';
+    h += '<h3 class="rec-title">' + escapeHtml(vibe.label) + '</h3>';
+    h += '<p class="rec-sub">' + escapeHtml(vibe.lead) + '</p>';
+    h += '<ul>';
+    h += '<li><strong>Transit:</strong> ' + transitTip + '</li>';
+    h += '<li><strong>Airport:</strong> AREX Express runs non-stop to Seoul Station in 43 min (₩13,000); the All-stop is ₩4,750 from T1 and takes T-money — see the <a href="' + GUIDE_URLS.airport + '" target="_blank" rel="noopener">airport guide</a>.</li>';
+    h += '<li><strong>Before you fly:</strong> install your eSIM, Naver Map, k.ride, CatchTable Global and Papago — tick them off in the <a href="#checklist">Pre-Flight Checklist</a>.</li>';
+    h += '</ul>';
+    h += '<div class="planner-book">';
+    h += '<a class="rec-cta" href="' + escapeHtml(PLANNER_OFFERS.esim.href) + '" target="_blank" rel="noopener sponsored" data-affiliate-slot="planner-esim">Korea eSIM · Klook ↗</a>';
+    h += '<a class="rec-cta" href="' + escapeHtml(PLANNER_OFFERS.arex.href) + '" target="_blank" rel="noopener sponsored" data-affiliate-slot="planner-arex">AREX Express ticket · Klook ↗</a>';
+    h += '</div></div>';
+
+    chosen.forEach(function (day, i) { h += plannerDayHtml(day, i); });
+
+    plannerEls.results.innerHTML = h;
+
+    if (plannerEls.daysBtns) {
+      plannerEls.daysBtns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', parseInt(btn.getAttribute('data-days'), 10) === days ? 'true' : 'false');
+      });
     }
   }
 
-  function initTabs() {
-    var tabList = document.querySelector('.tabs[role="tablist"]');
-    if (!tabList) return;
-    var tabs = Array.prototype.slice.call(tabList.querySelectorAll('.tab[role="tab"]'));
+  function initPlanner() {
+    plannerEls.results = document.getElementById('plannerResults');
+    plannerEls.daysBtns = Array.prototype.slice.call(document.querySelectorAll('#plannerDays .pill-btn'));
+    if (!plannerEls.results) return;
 
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        activateTool(tab.getAttribute('data-tool'), true);
-      });
-      tab.addEventListener('keydown', function (e) {
-        var idx = tabs.indexOf(tab);
-        var next = -1;
-        if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') next = 0;
-        else if (e.key === 'End') next = tabs.length - 1;
-        if (next >= 0) {
-          e.preventDefault();
-          tabs[next].focus();
-          activateTool(tabs[next].getAttribute('data-tool'), true);
-        }
+    plannerEls.daysBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        plannerState.days = clampInt(btn.getAttribute('data-days'), 1, 5, 3);
+        renderPlanner();
       });
     });
 
-    function fromHash() {
-      var h = (location.hash || '').replace('#', '').toLowerCase();
-      if (TOOLS.indexOf(h) !== -1) activateTool(h, false);
-      else activateTool('transit', false);
+    document.querySelectorAll('input[name="plannerVibe"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        if (radio.checked) plannerState.vibe = radio.value;
+        renderPlanner();
+      });
+    });
+
+    renderPlanner();
+  }
+
+  /* ------------------------------------------------------------------------
+     1c) Korea Pre-Flight & Arrival Survival Checklist (Tool 05)
+     Ticks are saved in localStorage under ku_checklist_v1 (this device only).
+     ------------------------------------------------------------------------ */
+
+  var CHK_KEY = 'ku_checklist_v1';
+
+  function initChecklist() {
+    var inputs = Array.prototype.slice.call(document.querySelectorAll('.chk-label input[type="checkbox"][data-chk]'));
+    var fill = document.getElementById('chkBarFill');
+    var bar = document.getElementById('chkBar');
+    var count = document.getElementById('chkCount');
+    var reset = document.getElementById('chkReset');
+    if (!inputs.length) return;
+
+    var saved = {};
+    try { saved = JSON.parse(storageGet(CHK_KEY) || '{}') || {}; } catch (e) { saved = {}; }
+
+    function persist() {
+      var out = {};
+      inputs.forEach(function (i) { if (i.checked) out[i.getAttribute('data-chk')] = 1; });
+      storageSet(CHK_KEY, JSON.stringify(out));
     }
-    window.addEventListener('hashchange', fromHash);
-    fromHash();
+
+    function update() {
+      var done = inputs.filter(function (i) { return i.checked; }).length;
+      var total = inputs.length;
+      if (count) count.textContent = done + ' of ' + total + ' done' + (done === total ? ' — you’re ready for Korea' : '');
+      if (fill) fill.style.width = Math.round(done / total * 100) + '%';
+      if (bar) {
+        bar.setAttribute('aria-valuemax', String(total));
+        bar.setAttribute('aria-valuenow', String(done));
+      }
+    }
+
+    inputs.forEach(function (i) {
+      i.checked = !!saved[i.getAttribute('data-chk')];
+      i.addEventListener('change', function () { persist(); update(); });
+    });
+
+    if (reset) {
+      reset.addEventListener('click', function () {
+        inputs.forEach(function (i) { i.checked = false; });
+        storageRemove(CHK_KEY);
+        update();
+      });
+    }
+
+    update();
   }
 
   /* ------------------------------------------------------------------------
@@ -989,10 +1421,12 @@
      ------------------------------------------------------------------------ */
 
   function init() {
-    initTabs();
+    initGuideHub();
     initTransit();
     initTax();
     initOrder();
+    initPlanner();
+    initChecklist();
   }
 
   if (document.readyState === 'loading') {
