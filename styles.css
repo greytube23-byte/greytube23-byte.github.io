@@ -1192,6 +1192,19 @@ table.cmp { width: 100%; min-width: 640px; border-collapse: collapse; font-size:
 
 .site-nav-link.is-current { color: var(--tb-navy); border-bottom-color: var(--tb-red); }
 
+/* Keep the 8-item primary nav (with Community Q&A) on one line on desktop and wrap it to its own row below 1180px */
+@media (min-width: 1181px) {
+  .site-nav-link { padding-left: 7px; padding-right: 7px; letter-spacing: .045em; }
+}
+@media (max-width: 1180px) {
+  html { scroll-padding-top: 122px; }
+  #guides, #tools, #essentials, #faq, #most-booked, #start-here, #transit, #tax, #order, #planner, #checklist, #community-preview { scroll-margin-top: 122px; }
+  .site-header-inner { flex-wrap: wrap; gap: 0; padding: 8px 12px 0; min-height: 0; }
+  .brand { padding-bottom: 8px; }
+  .site-nav { margin-left: 0; width: 100%; padding-bottom: 2px; }
+  .site-nav-link { padding: 10px 10px 9px; font-size: 10.5px; }
+}
+
 .community-hero .btn-blog { cursor: pointer; font-family: inherit; }
 .community-wrap { padding-top: 18px; }
 
