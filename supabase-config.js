@@ -15,6 +15,6 @@
    The anon key is a public client key (safe in static HTML); keep Row Level Security ON.
    ========================================================================== */
 window.KU_SUPABASE = {
-  url: "",
-  anonKey: ""
+  url: "https://adqashffumujhxdsuuko.supabase.co",
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFkcWFzaGZmdW11amh4ZHN1dWtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NDIzMDQsImV4cCI6MjExMzMxODMwNH0.Wj18Azf02D6pLnwF-TnjflJJicIqg8WeB2Fha3cTCaM"
 };
