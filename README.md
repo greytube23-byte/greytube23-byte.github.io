@@ -12,6 +12,9 @@ Pure HTML/CSS/JS — no build step, no dependencies. Hosted on GitHub Pages.
 | `styles.css` | Theme + all v2 hub components (sticky header, guide cards, offer cards, planner day cards, checklist, FAQ). Mobile-first, responsive at 1024 / 1000 / 860 / 720 / 380 px. |
 | `app.js` | Guide hub filter + search (`?q=` landing too), Transit Card Finder, Tax Refund & FX converter, Restaurant Allergy Card generator, **1–5 Day Itinerary Planner** (3 vibes × 5 days), **Pre-Flight Checklist** (localStorage), rates editor, card overlay. |
 | `about.html` | About page, sources, editorial & affiliate disclosure, disclaimer (AdSense review). |
+| `community.html` | **Korea Unpacked Community** — Q&A, Live Updates (airport queues, wait times, weather), Itineraries, Food & Apps, Transit & Tax. Category tabs, Hot / Latest / Needs Answer sort, live search, "+ Ask / Share" modal, thread detail with answers + upvote + copy link, affiliate sidebar ("Most Booked Korea Essentials"). |
+| `community.js` | Community logic: 20 seeded threads + answers, localStorage store (`ku_community_v1`) and a Supabase REST adapter (`community_posts`, `community_comments`, `increment_post_upvotes`) that switches on when `supabase-config.js` has a URL + anon key. |
+| `supabase-config.js` | Optional cloud backend config — `window.KU_SUPABASE = { url: "", anonKey: "" }`. Empty = local preview mode. SQL to run: `korea-unpacked/supabase-community.sql`. |
 | `privacy.html` | Privacy Policy — localStorage (`ku_fx_rates_v1`, `ku_checklist_v1`), hosting logs, AdSense cookies, affiliate links, GDPR/CCPA rights. |
 | `robots.txt`, `sitemap.xml` | Search-engine files for `https://greytube23-byte.github.io/`. |
 | `assets/favicon.png`, `assets/og-image.png` | Favicon and 1200×630 Open Graph/Twitter image. |
@@ -95,6 +98,7 @@ Every partner link has a `data-affiliate-slot` attribute, `target="_blank"` and 
 | Tool 03 Restaurant extras | `order-foodtour`, `order-esim` |
 | Tool 04 Planner (JS-rendered) | `planner-esim`, `planner-arex`, `planner-hanbok`, `planner-ntower`, `planner-dmz`, `planner-market`, `planner-outlets` |
 | Tool 05 Checklist | `chk-esim`, `chk-arex` |
+| Community sidebar (`community.html`) | `community-esim`, `community-arex`, `community-hanbok`, `community-ntower`, `community-market` |
 | Recommended Essentials & Tours (`#essentials`) | `ess-esim`, `ess-arex`, `gyg-hanbok`, `gyg-ntower`, `gyg-dmz`, `ess-market`, `ess-outlets` |
 
 Find them all with:
@@ -122,16 +126,32 @@ Partner card ratings / review counts / booking volumes were read from the partne
 
 Fares and rules change — re-check before each travel season.
 
-## 6. localStorage keys
+## 6. Korea Unpacked Community (community.html)
+
+- **Live URL:** https://greytube23-byte.github.io/community.html — linked from the top nav, hero, footer and the **Trending Community Q&A** preview section (`#community-preview` on `index.html`).
+- **Categories:** All, Q&A, Live Updates, Itineraries, Food & Apps, Transit & Tax. **Sort:** Hot (upvotes + 2 × answers), Latest, Needs Answer. **Search** filters title, body, author and answers.
+- **Sharing an itinerary:** the planner (`#planner` on `index.html`) ends with **“Share this itinerary to Community”**, which opens `community.html?share=<encoded JSON>` with the itinerary pre-filled in the Ask / Share modal (category: Itineraries).
+- **Deep links:** `community.html#post-seed-15` opens a thread; `?cat=live`, `?sort=unanswered`, `?q=tax`, `?ask=1` pre-set the board.
+- **Storage modes:**
+  - *Local preview (default):* `supabase-config.js` is empty → 20 seeded threads from `community.js` + threads, answers and upvotes saved in the visitor's browser under `ku_community_v1`.
+  - *Shared cloud (Supabase free plan):* create a project (Seoul, `ap-northeast-2`), run `korea-unpacked/supabase-community.sql` in the SQL Editor (tables, RLS policies, seed rows, `increment_post_upvotes` RPC), then put the Project URL + anon public key in `supabase-config.js` and push. No other code change is needed.
+- **SEO:** English title/description/keywords, Open Graph + Twitter cards, canonical, JSON-LD `CollectionPage` + `BreadcrumbList`, and a `community.html` entry in `sitemap.xml`.
+
+## 7. localStorage keys
 
 | Key | Used by | Reset |
 | --- | --- | --- |
 | `ku_fx_rates_v1` | Tool 02 — custom exchange rates | "Reset to built-in rates" button |
 | `ku_checklist_v1` | Tool 05 — ticked checklist items | "Reset checklist" button |
+| `ku_community_v1` | Community — nickname, locally posted threads/answers and upvotes (local preview mode) | Clear browser site data (or post to the connected Supabase board) |
 
 No cookies are set by the site. The guide search `?q=` is only a URL parameter (no storage).
 
-## 7. Testing checklist
+## 8. Testing checklist
+
+- Community (local preview): 20 seed threads (Q&A 7, Live Updates 4, Itineraries 3, Food & Apps 3, Transit & Tax 3); category tabs filter and update counts; Hot / Latest / Needs Answer sort; search "tax" filters live; thread opens from card title and `#post-seed-04`; upvote toggles and persists (`ku_community_v1`); posting a thread or answer adds it and survives reload; "Share this itinerary to Community" on the planner opens `community.html?share=…` with the plan pre-filled.
+- Community sidebar: 5 partner links (`community-*` slots) are `target="_blank" rel="noopener sponsored"` with Klook AID `149048` / GYG `partner_id=GCQ00SI`.
+- JSON-LD parses on `community.html`: `CollectionPage` + `BreadcrumbList`.
 
 - Sticky header nav: All Guides (resets filter), Airport & Transit → 2 guides, Seoul Areas → 4, Food & Apps → 1, Shopping & Tax → 1; Interactive Tools → `#tools`; Tours & eSIM → `#essentials`.
 - Guide search: "hanbok" / "airport" / "seongsu" filters live; no-match state shows "No guides match"; reset returns 8 of 8; `/?q=hanbok` pre-filters on load.
@@ -145,7 +165,7 @@ No cookies are set by the site. The guide search `?q=` is only a URL parameter (
 - Mobile 390 px: no horizontal page scroll; nav scrolls sideways inside the header.
 - Zero JS console / page errors.
 
-## 8. Notes
+## 9. Notes
 
 - All UI copy is English, except the intentionally Korean restaurant card text.
 - The footer disclaimer, About and Privacy pages are written for AdSense review; keep them if you edit the design.

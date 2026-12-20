@@ -455,6 +455,11 @@
 
     chosen.forEach(function (day, i) { h += plannerDayHtml(day, i); });
 
+    h += '<div class="planner-share-row">';
+    h += '<button type="button" class="btn btn-primary" id="shareItineraryBtn" data-share-plan="1">Share this itinerary to Community</button>';
+    h += '<a class="planner-share-link" href="community.html">Ask the Community for feedback →</a>';
+    h += '</div>';
+
     plannerEls.results.innerHTML = h;
 
     if (plannerEls.daysBtns) {
@@ -464,10 +469,39 @@
     }
   }
 
+  function buildPlannerShareUrl() {
+    var vibe = PLANNER[plannerState.vibe] || PLANNER.classics;
+    var days = Math.max(1, Math.min(5, plannerState.days));
+    var chosen = vibe.days.slice(0, days);
+    var lines = [];
+    lines.push('Planning this ' + days + '-day Seoul trip (' + vibe.label + ') and would love feedback from locals and recent visitors — is it too packed? Anything you would swap?');
+    lines.push('');
+    chosen.forEach(function (day, i) {
+      lines.push('Day ' + (i + 1) + ' — ' + day.title + ' (' + day.area + ')');
+      day.slots.forEach(function (s) { lines.push('- ' + s[0] + ': ' + s[1]); });
+      if (day.tip) lines.push('Tip: ' + day.tip);
+      lines.push('');
+    });
+    lines.push('Built with the Korea Unpacked 1–5 day planner: https://greytube23-byte.github.io/#planner');
+    var payload = {
+      v: 1,
+      category: 'itineraries',
+      title: days + '-Day Seoul Itinerary: ' + vibe.label + ' — feedback welcome?',
+      body: lines.join('\n')
+    };
+    return 'community.html?share=' + encodeURIComponent(JSON.stringify(payload));
+  }
+
   function initPlanner() {
     plannerEls.results = document.getElementById('plannerResults');
     plannerEls.daysBtns = Array.prototype.slice.call(document.querySelectorAll('#plannerDays .pill-btn'));
     if (!plannerEls.results) return;
+
+    plannerEls.results.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-share-plan]') : null;
+      if (!btn) return;
+      window.location.href = buildPlannerShareUrl();
+    });
 
     plannerEls.daysBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
