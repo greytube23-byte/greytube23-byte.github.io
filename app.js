@@ -148,7 +148,7 @@
 
   /* ------------------------------------------------------------------------
      1b) Seoul 1–5 Day Smart Itinerary & Area Matcher (Tool 04)
-     Plans built from the 8 Korea Unpacked guides (facts checked Dec 2026).
+     Plans built from the 9 Korea Unpacked guides (facts checked Dec 2026).
      ------------------------------------------------------------------------ */
 
   var GUIDE_URLS = {
@@ -159,6 +159,7 @@
     hongdae: 'https://koreaunpacked1.blogspot.com/2026/12/hongdae-yeonnam-dong-seoul-guide-2026.html',
     campuses: 'https://koreaunpacked1.blogspot.com/2026/12/seoul-beautiful-university-campuses-guide.html',
     apps: 'https://koreaunpacked1.blogspot.com/2026/12/essential-korea-travel-apps-2026.html',
+    stay: 'https://koreaunpacked1.blogspot.com/2026/12/where-to-stay-in-seoul-2026.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -170,6 +171,7 @@
     hongdae: 'Hongdae & Yeonnam-dong Guide',
     campuses: 'Seoul University Campuses guide',
     apps: 'Essential Korea Travel Apps',
+    stay: 'Where to Stay in Seoul 2026',
     tax: 'Korea Tax Refund Guide'
   };
 

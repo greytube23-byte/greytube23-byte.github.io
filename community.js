@@ -126,7 +126,7 @@
 
   /* ------------------------------------------------------------------------
      Seed threads (20) — facts checked December 2026 against the Korea Unpacked
-     guides & tools (index.html FAQ, posts #01–#08). Comments marked official are
+     guides & tools (index.html FAQ, posts #01–#09). Comments marked official are
      from the Korea Unpacked team; the rest are community answers.
      ------------------------------------------------------------------------ */
   var SEED_POSTS = [
