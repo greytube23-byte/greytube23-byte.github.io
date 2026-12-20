@@ -725,7 +725,12 @@
     };
   }
 
-  function recHtml(badge, title, totalHtml, sub, chip, bullets) {
+  var TRANSIT_CTAS = [
+    { slot: 'transit-arex', href: 'https://affiliate.klook.com/redirect?aid=149048&aff_adid=1683377&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon', label: 'AREX Express ticket · Klook' },
+    { slot: 'transit-esim', href: 'https://affiliate.klook.com/redirect?aid=149048&aff_adid=1683369&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F109354-south-korea-esim-high-speed-internet-qr-code-voucher', label: 'Korea eSIM · Klook' }
+  ];
+
+  function recHtml(badge, title, totalHtml, sub, chip, bullets, ctas) {
     var h = '<div class="rec">';
     h += '<span class="rec-badge">' + badge + '</span>';
     h += '<h3 class="rec-title">' + title + '</h3>';
@@ -733,6 +738,13 @@
     h += '<p class="rec-sub">' + sub + '</p>';
     if (chip) h += '<div class="rec-savings">' + chip + '</div>';
     h += '<ul>' + bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>';
+    if (ctas && ctas.length) {
+      h += '<div class="planner-book">';
+      ctas.forEach(function (o) {
+        h += '<a class="rec-cta" href="' + escapeHtml(o.href) + '" target="_blank" rel="noopener sponsored" data-affiliate-slot="' + o.slot + '">' + escapeHtml(o.label) + ' ↗</a>';
+      });
+      h += '</div>';
+    }
     h += '</div>';
     return h;
   }
@@ -771,7 +783,8 @@
         KRW(r.tmoney.total),
         'Estimated total for ' + s.days + ' ' + dayWord + ' · ' + s.rides + ' ' + rideWord + '/day',
         'WOWPASS would cost ' + KRW(r.wowpass.total) + ' — ' + KRW(r.wowpass.total - r.tmoney.total) + ' more (same fares + ₩6,000 issuance)',
-        bullets
+        bullets,
+        TRANSIT_CTAS
       );
     }
 
@@ -819,7 +832,8 @@
       KRW(b.total),
       'Estimated total for ' + s.days + ' ' + dayWord + ' · ' + s.rides + ' ' + rideWord + '/day',
       'Saves ' + KRW(savings) + ' (' + pct + '%) vs. T-money only',
-      cBullets
+      cBullets,
+      TRANSIT_CTAS
     );
   }
 
@@ -1143,6 +1157,7 @@
       '<ul>' + bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>';
 
     html += fxGridHtml(amount, res.refund, primary);
+    html += '<p class="tool-offer-line"><span>Partner</span> Planning a shopping day? <a href="https://affiliate.klook.com/redirect?aid=149048&amp;aff_adid=1683371&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F209496-icheon-ceramics-yeoju-outlets-full-day-shopping-experience%2F" target="_blank" rel="noopener sponsored" data-affiliate-slot="tax-outlets">Icheon Ceramics &amp; Yeoju Premium Outlets full-day tour · Klook ↗</a> <small>We may earn a commission — no extra cost to you.</small></p>';
     taxEls.results.innerHTML = html;
   }
 

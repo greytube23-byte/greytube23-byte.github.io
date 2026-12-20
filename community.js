@@ -29,6 +29,102 @@
   var OFFICIAL_NAME = "Korea Unpacked Team";
 
   /* ------------------------------------------------------------------------
+     Contextual partner offers for thread detail views (Klook AID 149048,
+     GetYourGuide partner GCQ00SI). Picked from the thread's title + body so a
+     question about AREX, Gyeongbokgung or tax refunds ends with the matching
+     booking link instead of only the sidebar widget.
+     ------------------------------------------------------------------------ */
+  var THREAD_OFFERS = {
+    esim: {
+      slot: "thread-esim", partner: "Klook · eSIM", title: "Korea 5G eSIM (SKT)",
+      desc: "Instant QR-code data the moment you land — Naver Map, k.ride & CatchTable work right away.",
+      cta: "Get your eSIM",
+      href: "https://affiliate.klook.com/redirect?aid=149048&aff_adid=1683369&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F109354-south-korea-esim-high-speed-internet-qr-code-voucher"
+    },
+    arex: {
+      slot: "thread-arex", partner: "Klook · Airport train", title: "AREX Airport Train Ticket",
+      desc: "Non-stop Incheon T1 → Seoul Station in 43 minutes, every 20–40 min.",
+      cta: "Book AREX",
+      href: "https://affiliate.klook.com/redirect?aid=149048&aff_adid=1683377&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon"
+    },
+    hanbok: {
+      slot: "thread-hanbok", partner: "GetYourGuide · Palace", title: "Gyeongbokgung Hanbok Rental",
+      desc: "1,500+ hanboks near the gate — palace entry is free while you wear one.",
+      cta: "Rent a hanbok",
+      href: "https://www.getyourguide.com/seoul-l197/seoul-hanbok-rental-with-gyeongbokgung-palace-entry-t568307/?partner_id=GCQ00SI&utm_medium=online_publisher"
+    },
+    ntower: {
+      slot: "thread-ntower", partner: "GetYourGuide · Namsan", title: "N Seoul Tower Observatory & Cable Car Combo",
+      desc: "Round-trip Namsan cable car + 360° deck; pick up at Myeongdong Exit 4.",
+      cta: "View ticket",
+      href: "https://www.getyourguide.com/seoul-l197/seoul-n-seoul-tower-observatory-cable-car-combo-ticket-t1100168/?partner_id=GCQ00SI&utm_medium=online_publisher"
+    },
+    dmz: {
+      slot: "thread-dmz", partner: "GetYourGuide · Day trip", title: "Seoul DMZ Tour + North Korea Experience Hall",
+      desc: "Small-group 8–10 hr DMZ day trip, year-round including Mondays & holidays.",
+      cta: "View DMZ tour",
+      href: "https://www.getyourguide.com/seoul-l197/seoul-dmz-tour-with-north-korea-experience-hall-365-days-t142011/?partner_id=GCQ00SI&utm_medium=online_publisher"
+    },
+    market: {
+      slot: "thread-market", partner: "Klook · Food tour", title: "Market Tour & Korean Cooking Class",
+      desc: "Gyeongdong Market walk + OME home cooking; halal & vegetarian options.",
+      cta: "Book the class",
+      href: "https://affiliate.klook.com/redirect?aid=149048&aff_adid=1683370&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F10304-korean-cooking-class-with-traditional-market-tour-seoul%2F"
+    },
+    outlets: {
+      slot: "thread-outlets", partner: "Klook · Shopping day", title: "Icheon Ceramics & Yeoju Premium Outlets Tour",
+      desc: "Full-day English-guided shopping trip from Seoul; free cancellation 48 h before.",
+      cta: "View the outlet tour",
+      href: "https://affiliate.klook.com/redirect?aid=149048&aff_adid=1683371&k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F209496-icheon-ceramics-yeoju-outlets-full-day-shopping-experience%2F"
+    }
+  };
+
+  var THREAD_OFFER_RULES = [
+    { re: /\bdmz\b|imjingak|jsl|border/i, keys: ["dmz"] },
+    { re: /hanbok|gyeongbokgung|gyeongbok|palace|bukchon|hanok/i, keys: ["hanbok"] },
+    { re: /n ?seoul tower|namsan|cable car/i, keys: ["ntower"] },
+    { re: /arex|incheon|\bicn\b|airport|\bt1\b|\bt2\b|night bus/i, keys: ["arex", "esim"] },
+    { re: /esim|\bsim\b|wifi|internet|k\.ride|kakao ?t|naver map|catchtable|papago|\bapps?\b/i, keys: ["esim"] },
+    { re: /tax refund|tax[- ]free|olive young|outlet|shopping|seongsu|pop-?up|duty[- ]free|cosmetic/i, keys: ["outlets"] },
+    { re: /cook|market|bbq|restaurant|halal|vegan|vegetarian|allerg|street food|food tour|korean food/i, keys: ["market"] }
+  ];
+  var THREAD_CATEGORY_DEFAULT = {
+    qa: ["esim"], live: ["arex"], itineraries: ["ntower", "arex"], food: ["market"], transit: ["arex", "esim"]
+  };
+
+  function threadOffersFor(p) {
+    var text = (p.title || "") + " " + (p.body || "");
+    var keys = [];
+    THREAD_OFFER_RULES.forEach(function (rule) {
+      if (rule.re.test(text)) {
+        rule.keys.forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); });
+      }
+    });
+    if (!keys.length) keys = (THREAD_CATEGORY_DEFAULT[p.category] || ["esim"]).slice();
+    return keys.slice(0, 2).filter(function (k) { return !!THREAD_OFFERS[k]; });
+  }
+
+  function threadOffersHtml(p) {
+    var keys = threadOffersFor(p);
+    if (!keys.length) return "";
+    var h = '<section class="thread-offers" aria-label="Partner booking offers">';
+    h += '<div class="thread-offers-head"><p class="eyebrow">Book this part of the trip · Partner</p><strong class="thread-offers-title">Travelers who asked this booked</strong></div>';
+    h += '<div class="essentials-list">';
+    keys.forEach(function (k) {
+      var o = THREAD_OFFERS[k];
+      h += '<a class="essentials-card" href="' + escapeHtml(o.href) + '" target="_blank" rel="noopener sponsored" data-affiliate-slot="' + escapeHtml(o.slot) + '">';
+      h += '<span class="essentials-partner">' + escapeHtml(o.partner) + '</span>';
+      h += '<strong class="essentials-title">' + escapeHtml(o.title) + '</strong>';
+      h += '<span class="essentials-desc">' + escapeHtml(o.desc) + '</span>';
+      h += '<span class="essentials-cta">' + escapeHtml(o.cta) + ' ↗</span></a>';
+    });
+    h += '</div>';
+    h += '<p class="thread-offers-note">Partner offers: we may earn a small commission if you book through these links, at no extra cost to you — it never changes the answers on this board.</p>';
+    h += '</section>';
+    return h;
+  }
+
+  /* ------------------------------------------------------------------------
      Seed threads (20) — facts checked December 2026 against the Korea Unpacked
      guides & tools (index.html FAQ, posts #01–#08). Comments marked official are
      from the Korea Unpacked team; the rest are community answers.
@@ -737,6 +833,7 @@
         h += '</article>';
       });
     }
+    h += threadOffersHtml(p);
     h += '<form class="comment-form" id="commentForm" novalidate>';
     h += '<label class="form-label" for="commentNickname">Your nickname</label>';
     h += '<input id="commentNickname" name="nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="e.g. Mina from Sydney" value="' + escapeHtml(state.nickname) + '">';

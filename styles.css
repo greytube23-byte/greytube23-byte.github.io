@@ -1531,3 +1531,34 @@ table.cmp { width: 100%; min-width: 640px; border-collapse: collapse; font-size:
   .community-preview-grid { grid-template-columns: 1fr; }
   .planner-share-row { padding: 12px 12px; }
 }
+
+/* ---------- Conversion CTAs: tool offer line, thread offers, mobile partner strip ---------- */
+.tool-offer-line {
+  margin: 12px 0 0; padding: 10px 12px; background: #fff; border: 1px solid var(--tb-line); border-radius: var(--radius);
+  font-size: 12px; line-height: 1.5; color: var(--tb-text);
+}
+.tool-offer-line > span {
+  display: inline-block; margin-right: 6px; padding: 2px 6px; border-radius: 999px;
+  background: var(--tb-red); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+}
+.tool-offer-line a { color: var(--tb-navy); font-weight: 800; text-decoration: underline; text-decoration-color: rgba(227, 24, 55, .45); text-underline-offset: 2px; }
+.tool-offer-line small { display: block; margin-top: 3px; font-size: 10.5px; color: var(--tb-muted); }
+
+.thread-offers {
+  margin: 16px 0 8px; padding: 13px 14px 12px; background: #F7F8FB;
+  border: 1px solid var(--tb-line); border-radius: var(--radius);
+}
+.thread-offers-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 8px; }
+.thread-offers-head .eyebrow { margin: 0; }
+.thread-offers-title { font-size: 14px; font-weight: 800; color: var(--tb-navy); margin: 0; }
+.thread-offers-note { margin: 8px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--tb-muted); }
+
+.community-mobile-offers { display: none; }
+
+@media (max-width: 1000px) {
+  .community-mobile-offers {
+    display: block; margin-bottom: 14px; padding: 16px 14px 14px; box-shadow: var(--shadow-soft);
+  }
+  .essentials-list-row { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .essentials-list-row .essentials-card { flex: 0 0 230px; }
+}
