@@ -869,9 +869,7 @@
       input.classList.remove('has-value');
       if (which === 'from') state.from = null; else state.to = null;
       open();
-      // live preview if the typed text matches exactly one station
-      if (items.length === 1) { pick(items[0].id); close(); }
-      else render();
+      render();
     });
     input.addEventListener('keydown', function (ev) {
       if (list.hidden && (ev.key === 'ArrowDown' || ev.key === 'ArrowUp')) { open(); return; }
