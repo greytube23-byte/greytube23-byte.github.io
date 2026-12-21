@@ -244,6 +244,7 @@
     stay: 'https://koreaunpacked1.blogspot.com/2026/12/where-to-stay-in-seoul-2026.html',
     myeongdong: 'https://koreaunpacked1.blogspot.com/2026/12/myeongdong-euljiro-seoul-guide-2026.html',
     payment: 'https://koreaunpacked1.blogspot.com/2026/12/korea-payment-cash-guide-2026.html',
+    entry: 'https://koreaunpacked1.blogspot.com/2026/12/korea-entry-requirements-k-eta-e-arrival-card-2026.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -258,6 +259,7 @@
     stay: 'Where to Stay in Seoul 2026',
     myeongdong: 'Myeongdong & Euljiro Guide',
     payment: 'Korea Payment & Cash Guide',
+    entry: 'Korea Entry Requirements 2026–2027 (K-ETA & arrival card)',
     tax: 'Korea Tax Refund Guide'
   };
 
