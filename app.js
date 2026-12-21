@@ -570,7 +570,7 @@
       if (day.tip) lines.push('Tip: ' + day.tip);
       lines.push('');
     });
-    lines.push('Built with the Korea Unpacked 1–5 day planner: https://greytube23-byte.github.io/#planner');
+    lines.push('Built with the Korea Unpacked 1–5 day planner: https://koreaunpacked.github.io/#planner');
     var payload = {
       v: 1,
       category: 'itineraries',

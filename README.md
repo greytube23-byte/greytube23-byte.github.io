@@ -16,21 +16,21 @@ Pure HTML/CSS/JS — no build step, no dependencies. Hosted on GitHub Pages.
 | `community.js` | Community logic: 20 seeded threads + answers, localStorage store (`ku_community_v1`) and a Supabase REST adapter (`community_posts`, `community_comments`, `increment_post_upvotes`) that switches on when `supabase-config.js` has a URL + anon key. |
 | `supabase-config.js` | Optional cloud backend config — `window.KU_SUPABASE = { url: "", anonKey: "" }`. Empty = local preview mode. SQL to run: `korea-unpacked/supabase-community.sql`. |
 | `privacy.html` | Privacy Policy — localStorage (`ku_fx_rates_v1`, `ku_checklist_v1`), hosting logs, AdSense cookies, affiliate links, GDPR/CCPA rights. |
-| `robots.txt`, `sitemap.xml` | Search-engine files for `https://greytube23-byte.github.io/`. |
+| `robots.txt`, `sitemap.xml` | Search-engine files for `https://koreaunpacked.github.io/`. |
 | `assets/favicon.png`, `assets/og-image.png` | Favicon and 1200×630 Open Graph/Twitter image. |
 
 ## 1. Deployment (live)
 
-- **Live URL:** https://greytube23-byte.github.io/
-- **Repository:** https://github.com/greytube23-byte/greytube23-byte.github.io (public, GitHub Pages user site, branch `main` / root)
+- **Live URL:** https://koreaunpacked.github.io/
+- **Repository:** https://github.com/koreaunpacked/koreaunpacked.github.io (public, GitHub Pages user site, branch `main` / root)
 - **Hosting:** GitHub Pages. Any push to `main` redeploys automatically (usually within 1–2 minutes).
 
 ### Connecting a custom domain later
 
-Replace `https://greytube23-byte.github.io` with the new URL in `index.html`, `about.html`, `privacy.html`, `robots.txt` and `sitemap.xml`, add a `CNAME` file containing the domain, then set the domain under Repository **Settings → Pages → Custom domain**:
+Replace `https://koreaunpacked.github.io` with the new URL in `index.html`, `about.html`, `privacy.html`, `robots.txt` and `sitemap.xml`, add a `CNAME` file containing the domain, then set the domain under Repository **Settings → Pages → Custom domain**:
 
 ```bash
-grep -rl "greytube23-byte.github.io" . --exclude="*.png" | xargs sed -i 's|https://greytube23-byte.github.io|https://YOUR-DOMAIN|g'
+grep -rl "koreaunpacked.github.io" . --exclude="*.png" | xargs sed -i 's|https://koreaunpacked.github.io|https://YOUR-DOMAIN|g'
 ```
 
 ### Local test
@@ -128,7 +128,7 @@ Fares and rules change — re-check before each travel season.
 
 ## 6. Korea Unpacked Community (community.html)
 
-- **Live URL:** https://greytube23-byte.github.io/community.html — linked from the top nav, hero, footer and the **Trending Community Q&A** preview section (`#community-preview` on `index.html`).
+- **Live URL:** https://koreaunpacked.github.io/community.html — linked from the top nav, hero, footer and the **Trending Community Q&A** preview section (`#community-preview` on `index.html`).
 - **Categories:** All, Q&A, Live Updates, Itineraries, Food & Apps, Transit & Tax. **Sort:** Hot (upvotes + 2 × answers), Latest, Needs Answer. **Search** filters title, body, author and answers.
 - **Sharing an itinerary:** the planner (`#planner` on `index.html`) ends with **“Share this itinerary to Community”**, which opens `community.html?share=<encoded JSON>` with the itinerary pre-filled in the Ask / Share modal (category: Itineraries).
 - **Deep links:** `community.html#post-seed-15` opens a thread; `?cat=live`, `?sort=unanswered`, `?q=tax`, `?ask=1` pre-set the board.

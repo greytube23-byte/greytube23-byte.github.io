@@ -1,5 +1,5 @@
 # Korea Unpacked Toolkit — robots.txt (Korea 2026 travel hub: guides, tools, tours & eSIM)
-# Live URL: https://greytube23-byte.github.io/ (update here and in sitemap.xml if you connect a custom domain)
+# Live URL: https://koreaunpacked.github.io/ (update here and in sitemap.xml if you connect a custom domain)
 
 User-agent: *
 Allow: /
@@ -10,4 +10,4 @@ Allow: /
 User-agent: AdsBot-Google
 Allow: /
 
-Sitemap: https://greytube23-byte.github.io/sitemap.xml
+Sitemap: https://koreaunpacked.github.io/sitemap.xml
