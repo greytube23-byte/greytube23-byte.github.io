@@ -148,7 +148,7 @@
 
   /* ------------------------------------------------------------------------
      1b) Seoul 1–5 Day Smart Itinerary & Area Matcher (Tool 04)
-     Plans built from the 9 Korea Unpacked guides (facts checked Dec 2026).
+     Plans built from the 10 Korea Unpacked guides (facts checked Dec 2026).
      ------------------------------------------------------------------------ */
 
   var GUIDE_URLS = {
@@ -160,6 +160,7 @@
     campuses: 'https://koreaunpacked1.blogspot.com/2026/12/seoul-beautiful-university-campuses-guide.html',
     apps: 'https://koreaunpacked1.blogspot.com/2026/12/essential-korea-travel-apps-2026.html',
     stay: 'https://koreaunpacked1.blogspot.com/2026/12/where-to-stay-in-seoul-2026.html',
+    myeongdong: 'https://koreaunpacked1.blogspot.com/2026/12/myeongdong-euljiro-seoul-guide-2026.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -172,6 +173,7 @@
     campuses: 'Seoul University Campuses guide',
     apps: 'Essential Korea Travel Apps',
     stay: 'Where to Stay in Seoul 2026',
+    myeongdong: 'Myeongdong & Euljiro Guide',
     tax: 'Korea Tax Refund Guide'
   };
 
@@ -354,7 +356,7 @@
             ['Late night', 'N Seoul Tower Observatory — 360° night view and love locks (last entry 22:00 weekdays / 22:30 weekends).']
           ],
           tip: 'Collect the N Seoul Tower combo ticket at Sola Spa in Myeongdong (Exit 4) before heading to the cable car.',
-          guide: 'classic',
+          guide: 'myeongdong',
           offers: ['ntower']
         },
         {

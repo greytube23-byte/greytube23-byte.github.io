@@ -8,7 +8,7 @@ Pure HTML/CSS/JS — no build step, no dependencies. Hosted on GitHub Pages.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The hub: sticky category nav (All Guides / Airport & Transit / Seoul Areas / Food & Apps / Shopping & Tax / Interactive Tools / Tours & eSIM), hero + quick-start chips, **Most Booked Essentials** (6 offers near the fold), **Start Here** 4-step cards, **Guide Hub** (9 posts with category filter, live search, key takeaways, read time), **5 tools** (`#transit`, `#tax`, `#order`, `#planner`, `#checklist`), **Recommended Essentials & Tours** (`#essentials`), **FAQ** (`#faq`). |
+| `index.html` | The hub: sticky category nav (All Guides / Airport & Transit / Seoul Areas / Food & Apps / Shopping & Tax / Interactive Tools / Tours & eSIM), hero + quick-start chips, **Most Booked Essentials** (6 offers near the fold), **Start Here** 4-step cards, **Guide Hub** (10 posts with category filter, live search, key takeaways, read time), **5 tools** (`#transit`, `#tax`, `#order`, `#planner`, `#checklist`), **Recommended Essentials & Tours** (`#essentials`), **FAQ** (`#faq`). |
 | `styles.css` | Theme + all v2 hub components (sticky header, guide cards, offer cards, planner day cards, checklist, FAQ). Mobile-first, responsive at 1024 / 1000 / 860 / 720 / 380 px. |
 | `app.js` | Guide hub filter + search (`?q=` landing too), Transit Card Finder, Tax Refund & FX converter, Restaurant Allergy Card generator, **1–5 Day Itinerary Planner** (3 vibes × 5 days), **Pre-Flight Checklist** (localStorage), rates editor, card overlay. |
 | `about.html` | About page, sources, editorial & affiliate disclosure, disclaimer (AdSense review). |
@@ -44,7 +44,7 @@ python3 -m http.server 8000
 
 - `<title>`: `Korea Travel 2026 Tools: Seoul Transit Card & Tax Refund Calculator + Seoul Guides | Korea Unpacked`
 - Keyword-rich `<meta name="description">`, Open Graph + Twitter cards, canonical, favicon.
-- JSON-LD `@graph` in `index.html`: `WebSite` (with `SearchAction` → `/?q={search_term_string}`), **5 × `WebApplication`**, `ItemList` (9 guides), `FAQPage` (8 Q&As matching the visible FAQ).
+- JSON-LD `@graph` in `index.html`: `WebSite` (with `SearchAction` → `/?q={search_term_string}`), **5 × `WebApplication`**, `ItemList` (10 guides), `FAQPage` (8 Q&As matching the visible FAQ).
 - `sitemap.xml` (home, about, privacy — lastmod 2026-12-20) and `robots.txt` (allows Googlebot, Mediapartners-Google and AdsBot-Google, points to the sitemap).
 - Every one of the 9 Korea Unpacked posts is linked at least twice: from its guide card and from the footer; most are also linked from tool extras, the planner and the `ItemList` JSON-LD.
 - Guide search supports `?q=…` (e.g. `/?q=hanbok`) for shareable filtered links and the `SearchAction`.
