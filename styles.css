@@ -799,14 +799,14 @@ table.cmp { width: 100%; min-width: 640px; border-collapse: collapse; font-size:
 .brand-text { font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tb-navy); }
 .brand-text em { font-style: normal; font-weight: 500; color: var(--tb-muted); }
 .site-nav {
-  margin-left: auto; display: flex; align-items: stretch; gap: 0;
+  margin-left: auto; display: flex; align-items: stretch; gap: 4px;
   overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
 }
 .site-nav::-webkit-scrollbar { display: none; }
 .site-nav-link {
   display: inline-flex; align-items: center;
-  padding: 17px 8px 14px;
-  font-size: 10.5px; font-weight: 800; letter-spacing: .055em; text-transform: uppercase;
+  padding: 17px 13px 14px;
+  font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
   color: var(--tb-muted); text-decoration: none; white-space: nowrap;
   border-bottom: 3px solid transparent;
   transition: color .15s, border-color .15s;
@@ -826,22 +826,39 @@ table.cmp { width: 100%; min-width: 640px; border-collapse: collapse; font-size:
 .btn-ghost-light { background: transparent; color: #fff !important; border-color: rgba(255, 255, 255, .55); }
 .btn-ghost-light:hover { background: var(--tb-red); border-color: var(--tb-red); color: #fff !important; }
 .quick-start {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 7px;
-  max-width: 960px; margin: 18px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 960px; margin: 22px auto 0;
+  text-align: left;
 }
 .qs-chip {
-  display: inline-flex; align-items: center; gap: 7px;
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, .1);
-  border: 1px solid rgba(255, 255, 255, .36);
-  border-radius: var(--radius);
+  display: flex; align-items: center; gap: 11px;
+  min-height: 48px;
+  padding: 11px 14px;
+  background: rgba(27, 36, 70, .3);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 8px;
   color: #fff; text-decoration: none;
-  font-size: 12px; font-weight: 700; letter-spacing: .02em;
-  transition: background .15s, color .15s, border-color .15s;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .01em; line-height: 1.3;
+  transition: transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
-.qs-chip span { font-size: 10px; font-weight: 800; letter-spacing: .1em; color: var(--tb-red-soft); }
-.qs-chip:hover { background: #fff; color: var(--tb-navy); border-color: #fff; }
-.qs-chip:hover span { color: var(--tb-red); }
+.qs-icon {
+  width: 20px; height: 20px; flex: none;
+  color: rgba(255, 255, 255, .9);
+  transition: color .18s ease;
+}
+.qs-label { min-width: 0; }
+.qs-chip:hover, .qs-chip:focus-visible {
+  background: #fff; color: var(--tb-navy); border-color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(15, 17, 25, .22);
+}
+.qs-chip:hover .qs-icon, .qs-chip:focus-visible .qs-icon { color: var(--tb-red); }
+@media (prefers-reduced-motion: reduce) {
+  .qs-chip { transition: none; }
+  .qs-chip:hover, .qs-chip:focus-visible { transform: none; }
+}
 .hero-note { display: block; margin: 14px 0 0; }
 
 /* ---------- Section headings on gray ---------- */
@@ -1155,8 +1172,8 @@ table.cmp { width: 100%; min-width: 640px; border-collapse: collapse; font-size:
 
 @media (max-width: 720px) {
   .hero { padding: 24px 14px 20px; }
-  .quick-start { gap: 6px; }
-  .qs-chip { padding: 7px 10px; font-size: 11.5px; }
+  .quick-start { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+  .qs-chip { padding: 10px 11px; gap: 9px; min-height: 46px; font-size: 11.5px; }
   .portal-section { margin-top: 22px; }
   .start-grid { grid-template-columns: 1fr; }
   .offer-grid { grid-template-columns: 1fr; }
@@ -1192,10 +1209,7 @@ table.cmp { width: 100%; min-width: 640px; border-collapse: collapse; font-size:
 
 .site-nav-link.is-current { color: var(--tb-navy); border-bottom-color: var(--tb-red); }
 
-/* Keep the 8-item primary nav (with Community Q&A) on one line on desktop and wrap it to its own row below 1180px */
-@media (min-width: 1181px) {
-  .site-nav-link { padding-left: 5px; padding-right: 5px; letter-spacing: .03em; font-size: 10px; }
-}
+/* Wrap the primary nav onto its own row below 1180px */
 @media (max-width: 1180px) {
   html { scroll-padding-top: 122px; }
   #guides, #tools, #essentials, #faq, #most-booked, #start-here, #transit, #tax, #order, #planner, #checklist, #community-preview { scroll-margin-top: 122px; }
