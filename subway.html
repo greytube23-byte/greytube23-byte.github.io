@@ -106,104 +106,110 @@
   </script>
 
   <style>
-    /* ---------- Subway page (sw-) ---------- */
-    .sw-hero { padding-bottom: 22px; }
-    .sw-kicker { margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.84); }
-    .sw-wrap { padding-top: 18px; }
-    .sw-card { padding: 26px 28px 28px; }
-    .sw-title { margin: 0 0 8px; padding: 0 0 10px 14px; border-left: 5px solid var(--tb-red); border-bottom: 1px solid var(--tb-line); color: var(--tb-navy); font-size: clamp(21px, 2.6vw, 27px); font-weight: 800; line-height: 1.25; }
-    .sw-desc { margin: 0 0 18px; max-width: 820px; color: var(--tb-muted); font-size: 14px; line-height: 1.62; }
+    /* ---------- Subway page — simplified Kakao-metro style (sw-) ---------- */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .sw-hero { padding: 20px 20px 16px; }
+    .sw-hero .tri-mark { margin-bottom: 10px; width: 44px; height: 4px; }
+    .sw-kicker { margin: 0 0 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.84); }
+    .sw-hero .hero-title { margin: 0; font-size: clamp(24px, 3.4vw, 34px); letter-spacing: .01em; }
+    .sw-wrap { padding-top: 12px; }
 
-    .sw-controls { display: grid; grid-template-columns: minmax(0,1fr) 42px minmax(0,1fr) auto; gap: 10px; align-items: end; }
+    /* --- search bar (single row) --- */
+    .sw-searchbar { position: relative; z-index: 30; display: grid; grid-template-columns: minmax(0,1fr) 44px minmax(0,1fr) auto; gap: 8px; align-items: end; background: #fff; border-radius: 12px; box-shadow: var(--shadow-card); padding: 12px 14px; }
     .sw-field { position: relative; min-width: 0; }
-    .sw-label { display: block; margin: 0 0 5px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--tb-muted); }
-    .sw-label b { color: var(--tb-red); }
-    .sw-combo { position: relative; }
-    .sw-input { width: 100%; height: 44px; padding: 0 12px; border: 1.5px solid var(--tb-line); border-radius: 2px; background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: var(--tb-navy); }
+    .sw-label { display: block; margin: 0 0 4px; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--tb-muted); }
+    .sw-combo.is-from .sw-label { color: var(--tb-navy); }
+    .sw-combo.is-to .sw-label { color: var(--tb-red); }
+    .sw-input { width: 100%; height: 46px; padding: 0 12px; border: 1.5px solid var(--tb-line); border-radius: 8px; background: #fff; font: inherit; font-size: 15px; font-weight: 700; color: var(--tb-navy); }
     .sw-input::placeholder { color: #9AA0AC; font-weight: 500; }
     .sw-input:focus { outline: none; border-color: var(--tb-navy); box-shadow: 0 0 0 3px rgba(27,36,70,.12); }
     .sw-combo.is-from .sw-input.has-value { border-color: #1B2446; }
     .sw-combo.is-to .sw-input.has-value { border-color: var(--tb-red); }
-    .sw-list { position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; max-height: 280px; overflow-y: auto; background: #fff; border: 1px solid var(--tb-line); border-radius: 2px; box-shadow: 0 18px 38px rgba(15,17,25,.22); }
-    .sw-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 9px; cursor: pointer; border-radius: 2px; font-size: 13px; }
+    .sw-list { position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; max-height: 290px; overflow-y: auto; background: #fff; border: 1px solid var(--tb-line); border-radius: 8px; box-shadow: 0 18px 38px rgba(15,17,25,.22); }
+    .sw-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 9px; cursor: pointer; border-radius: 5px; font-size: 13px; }
     .sw-list li:hover, .sw-list li.is-active { background: var(--tb-tint); }
     .sw-list .sw-opt-main { font-weight: 700; color: var(--tb-navy); }
     .sw-list .sw-opt-ko { font-weight: 500; color: var(--tb-muted); font-size: 12px; margin-left: 4px; }
     .sw-list .sw-opt-lines { display: inline-flex; gap: 3px; flex: none; }
-    .sw-minus { height: 44px; width: 42px; border: 1.5px solid var(--tb-line); background: #fff; color: var(--tb-navy); font-weight: 800; font-size: 15px; cursor: pointer; border-radius: 2px; }
-    .sw-minus:hover { border-color: var(--tb-navy); }
-    .sw-btn { height: 44px; padding: 0 15px; border: 1.5px solid var(--tb-navy); background: var(--tb-navy); color: #fff; font: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; cursor: pointer; border-radius: 2px; white-space: nowrap; }
-    .sw-btn:hover { background: var(--tb-red); border-color: var(--tb-red); }
-    .sw-btn-ghost { background: #fff; color: var(--tb-navy); }
-    .sw-btn-ghost:hover { background: var(--tb-navy); border-color: var(--tb-navy); color: #fff; }
-
-    .sw-options { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 12px 0 0; }
-    .sw-select-wrap { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--tb-muted); }
-    .sw-select { height: 36px; border: 1.5px solid var(--tb-line); border-radius: 2px; background: #fff; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--tb-navy); padding: 0 8px; }
-    .sw-check { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--tb-muted); cursor: pointer; }
-    .sw-check input { width: 17px; height: 17px; accent-color: var(--tb-red); }
-
-    .sw-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; }
-    .sw-presets-label { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--tb-muted); margin-right: 2px; }
-    .sw-chip { border: 1px solid var(--tb-line); background: #fff; color: var(--tb-navy); font: inherit; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 2px; cursor: pointer; line-height: 1.25; }
-    .sw-chip:hover { border-color: var(--tb-navy); }
-    .sw-chip.is-active { background: var(--tb-navy); border-color: var(--tb-navy); color: #fff; box-shadow: inset 0 -3px 0 var(--tb-red); }
+    .sw-swap { height: 46px; width: 44px; border: 1.5px solid var(--tb-line); background: #fff; color: var(--tb-navy); font-weight: 800; font-size: 17px; cursor: pointer; border-radius: 8px; }
+    .sw-swap:hover { border-color: var(--tb-navy); }
+    .sw-reset { height: 46px; padding: 0 16px; border: 1.5px solid var(--tb-line); background: #fff; color: var(--tb-navy); font: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; cursor: pointer; border-radius: 8px; white-space: nowrap; }
+    .sw-reset:hover { border-color: var(--tb-navy); }
 
     .sw-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px; font-size: 10.5px; font-weight: 800; color: #fff; letter-spacing: 0; line-height: 1; flex: none; }
 
-    /* result summary */
-    .sw-summary { margin: 16px 0 14px; border: 1px solid var(--tb-line); border-left: 5px solid var(--tb-red); background: var(--tb-tint); border-radius: 2px; padding: 14px 16px; }
-    .sw-empty { font-size: 13px; color: var(--tb-muted); font-weight: 600; }
-    .sw-sum-grid { display: grid; grid-template-columns: 1.15fr 1.15fr .9fr .9fr; gap: 10px; }
-    .sw-stat { background: #fff; border: 1px solid var(--tb-line); border-radius: 2px; padding: 10px 12px; min-width: 0; }
-    .sw-stat span { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tb-muted); margin-bottom: 3px; }
-    .sw-stat strong { display: block; font-size: clamp(19px, 2.2vw, 25px); font-weight: 800; color: var(--tb-navy); line-height: 1.15; }
-    .sw-stat small { display: block; font-size: 10.5px; color: var(--tb-muted); line-height: 1.35; margin-top: 2px; }
-    .sw-stat.is-fare strong { color: var(--tb-red); }
-    .sw-sum-note { margin: 9px 0 0; font-size: 11.5px; color: var(--tb-muted); line-height: 1.5; }
-    .sw-sum-note b { color: var(--tb-navy); }
+    /* --- popular route chips --- */
+    .sw-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 4px 12px; }
+    .sw-chip { border: 1px solid var(--tb-line); background: #fff; color: var(--tb-navy); font: inherit; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; line-height: 1.2; }
+    .sw-chip:hover { border-color: var(--tb-navy); }
+    .sw-chip.is-active { background: var(--tb-navy); border-color: var(--tb-navy); color: #fff; }
 
-    /* map */
-    .sw-map-card { border: 1px solid var(--tb-line); border-radius: 2px; background: #fff; overflow: hidden; }
-    .sw-map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 10px 14px; border-bottom: 1px solid var(--tb-line); background: var(--tb-tint); }
-    .sw-map-head strong { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tb-navy); }
-    .sw-map-head span { font-size: 11.5px; color: var(--tb-muted); }
-    .sw-map-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #FCFCFD; }
-    #subwayMap { display: block; width: 100%; height: auto; min-width: 900px; font-family: var(--font-sans); user-select: none; -webkit-user-select: none; }
-    .sw-lines, .sw-lines polyline, .sw-river, .sw-river-label, .sw-highlight line, .sw-highlight circle { pointer-events: none; }
+    /* --- map --- */
+    .sw-map-card { background: #fff; border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; }
+    .sw-map-viewport { position: relative; width: 100%; height: clamp(330px, 56vh, 620px); background: #FCFCFD; overflow: hidden; touch-action: none; cursor: grab; }
+    .sw-map-viewport.is-dragging { cursor: grabbing; }
+    #subwayMap { display: block; width: 100%; height: 100%; font-family: var(--font-sans); user-select: none; -webkit-user-select: none; }
+    .sw-bg-river { fill: none; stroke: #DCEBF6; stroke-width: 30; stroke-linecap: round; }
+    .sw-line-casing { fill: none; stroke: #fff; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; opacity: .95; transition: opacity .18s; }
     .sw-line { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity .18s; }
-    .sw-line.is-dim { opacity: .13; }
-    .sw-river { fill: none; stroke: #DCEBF6; stroke-width: 26; stroke-linecap: round; }
-    .sw-river-label { fill: #A9C4DA; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
-    .sw-st-label { font-size: 13px; font-weight: 600; fill: #2B2E36; paint-order: stroke; stroke: #FCFCFD; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+    .sw-line.is-dim, .sw-line-casing.is-dim { opacity: .1; }
+    .sw-st-label { font-size: 15px; font-weight: 600; fill: #2B2E36; paint-order: stroke; stroke: #FCFCFD; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
     .sw-st-label.is-hub { font-weight: 800; fill: #1B2446; }
     .sw-st-label.is-dim { opacity: .15; }
     .sw-station { cursor: pointer; outline: none; }
-    .sw-st-dot { fill: #fff; stroke: #22242B; stroke-width: 2.6; transition: r .12s; }
-    .sw-st-dot.is-hub { stroke-width: 3.2; fill: #fff; }
+    .sw-st-hit { fill: transparent; stroke: transparent; }
+    .sw-st-dot { fill: #fff; transition: stroke .12s, r .12s; }
     .sw-station:hover .sw-st-dot, .sw-station:focus-visible .sw-st-dot { stroke: var(--tb-red); }
-    .sw-station:focus-visible .sw-st-hit { stroke: var(--tb-red); }
-    .sw-st-hit { fill: transparent; stroke: transparent; stroke-width: 1.5; }
-    .sw-station.is-origin .sw-st-dot { fill: var(--tb-navy); stroke: #fff; stroke-width: 3.4; }
-    .sw-station.is-dest .sw-st-dot { fill: var(--tb-red); stroke: #fff; stroke-width: 3.4; }
-    .sw-station.is-onroute .sw-st-dot { stroke: #1B2446; stroke-width: 3; }
-    .sw-station.is-dim { opacity: .22; }
+    .sw-station:focus-visible .sw-st-hit { stroke: var(--tb-red); stroke-width: 2; }
+    .sw-station.is-origin .sw-st-dot, .sw-station.is-dest .sw-st-dot { fill: #fff; stroke-width: 5.4; }
+    .sw-station.is-origin .sw-st-dot { stroke: var(--tb-navy); }
+    .sw-station.is-dest .sw-st-dot { stroke: var(--tb-red); }
+    .sw-station.is-onroute .sw-st-dot { stroke: var(--tb-red); }
+    .sw-station.is-dim { opacity: .2; }
     .sw-route-casing { fill: none; stroke: #fff; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
     .sw-route-line { fill: none; stroke: #E31837; stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-    .sw-route-line.is-secondary { stroke: #1B2446; }
     .sw-marker circle { fill: #1B2446; stroke: #fff; stroke-width: 2.5; }
     .sw-marker.is-dest circle { fill: #E31837; }
     .sw-marker text { fill: #fff; font-size: 12px; font-weight: 800; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 
-    .sw-legend { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 12px; border-top: 1px solid var(--tb-line); }
-    .sw-legend-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--tb-line); background: #fff; border-radius: 2px; padding: 4px 8px; font: inherit; font-size: 11px; font-weight: 700; color: var(--tb-navy); cursor: pointer; }
-    .sw-legend-btn:hover { border-color: var(--tb-navy); }
-    .sw-legend-btn.is-active { background: var(--tb-navy); color: #fff; border-color: var(--tb-navy); }
-    .sw-legend-btn i { width: 16px; height: 5px; border-radius: 3px; display: inline-block; }
+    .sw-zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; z-index: 5; }
+    .sw-zoom-btn { width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--tb-line); background: #fff; color: var(--tb-navy); font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(15,17,25,.14); display: flex; align-items: center; justify-content: center; padding: 0; }
+    .sw-zoom-btn:hover { border-color: var(--tb-navy); }
+    .sw-zoom-btn.sw-zoom-reset { font-size: 15px; }
+    .sw-map-hint { position: absolute; left: 10px; bottom: 10px; margin: 0; max-width: calc(100% - 70px); font-size: 10.5px; font-weight: 600; color: var(--tb-muted); background: rgba(255,255,255,.88); padding: 4px 8px; border-radius: 6px; pointer-events: none; }
 
-    /* details */
-    .sw-details { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
-    .sw-panel { border: 1px solid var(--tb-line); border-radius: 2px; background: #fff; padding: 14px 16px; min-width: 0; }
+    .sw-legend { display: flex; flex-wrap: wrap; gap: 3px 4px; padding: 8px 12px 9px; border-top: 1px solid var(--tb-line); }
+    .sw-legend-btn { display: inline-flex; align-items: center; gap: 5px; border: 1px solid transparent; background: #fff; border-radius: 999px; padding: 3px 8px; font: inherit; font-size: 10.5px; font-weight: 700; color: var(--tb-muted); cursor: pointer; }
+    .sw-legend-btn:hover { border-color: var(--tb-line); color: var(--tb-navy); }
+    .sw-legend-btn.is-active { background: var(--tb-navy); color: #fff; }
+    .sw-legend-btn i { width: 14px; height: 5px; border-radius: 3px; display: inline-block; }
+
+    /* --- one-line result summary --- */
+    .sw-summary { margin-top: 12px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-card); padding: 16px 18px; border-left: 6px solid var(--tb-red); }
+    .sw-empty { font-size: 13.5px; font-weight: 600; color: var(--tb-muted); }
+    .sw-empty b { color: var(--tb-navy); }
+    .sw-sum-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: clamp(19px, 2.4vw, 27px); font-weight: 800; color: var(--tb-navy); line-height: 1.25; letter-spacing: -.01em; }
+    .sw-sum-sep { color: #B6BAC6; font-weight: 600; }
+    .sw-sum-fare { color: var(--tb-red); }
+    .sw-sum-item small { font-size: .62em; font-weight: 700; color: var(--tb-muted); }
+    .sw-sum-route { margin: 6px 0 0; font-size: 12.5px; color: var(--tb-muted); line-height: 1.5; }
+    .sw-sum-route b { color: var(--tb-navy); }
+
+    /* --- collapsible details --- */
+    .sw-details { margin-top: 12px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; }
+    .sw-details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--tb-navy); }
+    .sw-details > summary::-webkit-details-marker { display: none; }
+    .sw-details > summary::after { content: "▾"; color: var(--tb-red); font-size: 15px; transition: transform .15s; }
+    .sw-details[open] > summary { border-bottom: 1px solid var(--tb-line); }
+    .sw-details[open] > summary::after { transform: rotate(180deg); }
+    .sw-details-body { padding: 14px 18px 18px; }
+    .sw-options { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+    .sw-select-wrap { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--tb-muted); }
+    .sw-select { height: 36px; border: 1.5px solid var(--tb-line); border-radius: 6px; background: #fff; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--tb-navy); padding: 0 8px; }
+    .sw-check { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--tb-muted); cursor: pointer; }
+    .sw-check input { width: 17px; height: 17px; accent-color: var(--tb-red); }
+    .sw-details-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 16px; margin-top: 14px; align-items: start; }
+    .sw-panel { border: 1px solid var(--tb-line); border-radius: 8px; background: #fff; padding: 14px 16px; min-width: 0; }
     .sw-panel h3 { margin: 0 0 10px; padding-bottom: 7px; border-bottom: 1px solid var(--tb-line); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tb-navy); }
     .sw-leg { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--tb-line); }
     .sw-leg:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -215,9 +221,8 @@
     .sw-leg-via { font-size: 11px; color: var(--tb-muted); margin-top: 3px; line-height: 1.5; }
     .sw-leg-transfer { display: flex; gap: 9px; align-items: flex-start; padding: 7px 10px; margin: 2px 0; background: var(--tb-tint); border-left: 3px solid var(--tb-navy); font-size: 12px; font-weight: 700; color: var(--tb-navy); }
     .sw-leg-transfer small { display: block; font-weight: 500; color: var(--tb-muted); font-size: 11px; margin-top: 1px; }
-
     .sw-fare-big { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 2px 0 4px; }
-    .sw-fare-big strong { font-size: 32px; font-weight: 800; color: var(--tb-red); line-height: 1; }
+    .sw-fare-big strong { font-size: 30px; font-weight: 800; color: var(--tb-red); line-height: 1; }
     .sw-fare-big span { font-size: 12px; font-weight: 700; color: var(--tb-muted); }
     .sw-fare-rows { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 12px; }
     .sw-fare-rows th, .sw-fare-rows td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--tb-line); }
@@ -230,10 +235,10 @@
     .sw-alt { margin-top: 9px; padding: 8px 10px; border: 1px dashed var(--tb-line); font-size: 11.5px; line-height: 1.5; color: var(--tb-muted); }
     .sw-alt b { color: var(--tb-navy); }
 
-    /* info sections */
-    .sw-info { margin-top: 20px; }
-    .sw-info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-    .sw-info-card { background: #fff; border-radius: 2px; box-shadow: var(--shadow-soft); padding: 22px 24px 24px; position: relative; overflow: hidden; }
+    /* --- info accordions, FAQ, CTA --- */
+    .sw-info { margin-top: 22px; }
+    .sw-info-title { margin: 0 0 10px; font-size: 15px; font-weight: 800; letter-spacing: .01em; color: var(--tb-navy); }
+    .sw-info-card { background: #fff; border-radius: 10px; box-shadow: var(--shadow-card); padding: 20px 22px 22px; position: relative; overflow: hidden; }
     .sw-info-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--stripe); }
     .sw-info-card h2 { margin: 0 0 10px; padding: 0 0 8px 12px; border-left: 5px solid var(--tb-red); border-bottom: 1px solid var(--tb-line); color: var(--tb-navy); font-size: 19px; font-weight: 800; line-height: 1.3; }
     .sw-info-card h3 { margin: 16px 0 6px; font-size: 14px; font-weight: 800; color: var(--tb-navy); }
@@ -243,6 +248,13 @@
     .sw-info-card li { margin-bottom: 5px; }
     .sw-info-card li::marker { color: var(--tb-red); }
     .sw-info-card a { color: var(--tb-navy); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(227,24,55,.45); text-underline-offset: 2px; }
+    .sw-acc { padding: 0; margin-bottom: 10px; }
+    .sw-acc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; font-size: 15.5px; font-weight: 800; color: var(--tb-navy); }
+    .sw-acc > summary::-webkit-details-marker { display: none; }
+    .sw-acc > summary::after { content: "+"; color: var(--tb-red); font-size: 21px; line-height: 1; flex: none; }
+    .sw-acc[open] > summary::after { content: "−"; }
+    .sw-acc > summary:focus-visible { outline: 2px solid var(--tb-red); outline-offset: -2px; }
+    .sw-acc-body { padding: 0 22px 20px; }
     .sw-table-wrap { overflow-x: auto; margin: 8px 0 12px; }
     .sw-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 360px; }
     .sw-table th, .sw-table td { border: 1px solid var(--tb-line); padding: 7px 9px; text-align: left; }
@@ -250,14 +262,14 @@
     .sw-table tbody tr:nth-child(even) td { background: var(--tb-tint); }
     .sw-table td:first-child { font-weight: 700; color: var(--tb-navy); }
     .sw-cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
-    .sw-cta { display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; background: var(--tb-navy); color: #fff !important; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; text-decoration: none !important; border-radius: 2px; }
+    .sw-cta { display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; background: var(--tb-navy); color: #fff !important; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; text-decoration: none !important; border-radius: 6px; }
     .sw-cta:hover { background: var(--tb-red); }
     .sw-cta.is-alt { background: #fff; color: var(--tb-navy) !important; border: 1.5px solid var(--tb-navy); }
     .sw-cta.is-alt:hover { background: var(--tb-navy); color: #fff !important; }
     .sw-disclosure { font-size: 10.5px !important; color: var(--tb-muted) !important; margin-top: 8px !important; }
-    .sw-faq { margin-top: 20px; background: #fff; border-radius: 2px; box-shadow: var(--shadow-soft); padding: 22px 24px; }
+    .sw-faq { margin-top: 14px; background: #fff; border-radius: 10px; box-shadow: var(--shadow-card); padding: 20px 22px; }
     .sw-faq > h2 { margin: 0 0 12px; padding: 0 0 8px 12px; border-left: 5px solid var(--tb-red); border-bottom: 1px solid var(--tb-line); color: var(--tb-navy); font-size: 19px; font-weight: 800; }
-    .sw-faq .faq-item { border: 1px solid var(--tb-line); border-radius: 2px; margin-bottom: 8px; background: #fff; }
+    .sw-faq .faq-item { border: 1px solid var(--tb-line); border-radius: 6px; margin-bottom: 8px; background: #fff; }
     .sw-faq .faq-item summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 13px 16px; font-size: 13.5px; font-weight: 800; color: var(--tb-navy); }
     .sw-faq .faq-item summary::-webkit-details-marker { display: none; }
     .sw-faq .faq-item summary::after { content: "+"; color: var(--tb-red); font-size: 19px; line-height: 1; flex: none; }
@@ -265,25 +277,28 @@
     .sw-faq .faq-a { padding: 0 16px 14px; font-size: 13px; line-height: 1.62; color: var(--tb-text); }
     .sw-faq .faq-a p { margin: 0; }
     .sw-faq .faq-a a { color: var(--tb-navy); font-weight: 700; }
-    .sw-cta-band { margin-top: 20px; background: var(--tb-navy); color: #fff; border-radius: 2px; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: relative; overflow: hidden; }
+    .sw-cta-band { margin-top: 14px; background: var(--tb-navy); color: #fff; border-radius: 10px; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: relative; overflow: hidden; }
     .sw-cta-band::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--stripe); }
     .sw-cta-band strong { display: block; font-size: 17px; font-weight: 800; }
     .sw-cta-band span { font-size: 12.5px; color: rgba(255,255,255,.8); }
-    .sw-cta-band .sw-btn { background: #fff; color: var(--tb-navy); border-color: #fff; }
-    .sw-cta-band .sw-btn:hover { background: var(--tb-red); border-color: var(--tb-red); color: #fff; }
-    .sw-updated { font-size: 11px; color: var(--tb-muted); margin: 0 0 12px; }
+    .sw-cta-band .sw-btn { display: inline-flex; align-items: center; height: 40px; padding: 0 15px; background: #fff; color: var(--tb-navy) !important; border: 1px solid #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; text-decoration: none !important; border-radius: 6px; }
+    .sw-cta-band .sw-btn:hover { background: var(--tb-red); border-color: var(--tb-red); color: #fff !important; }
+    .sw-updated { font-size: 11px; color: var(--tb-muted); margin: 0 0 10px; }
 
-    @media (max-width: 900px) {
-      .sw-controls { grid-template-columns: minmax(0,1fr) 42px minmax(0,1fr); }
-      .sw-controls .sw-reset { grid-column: 1 / -1; height: 38px; }
-      .sw-sum-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-      .sw-details, .sw-info-grid { grid-template-columns: 1fr; }
-      .sw-card { padding: 20px 16px 22px; }
-      .sw-info-card, .sw-faq, .sw-cta-band { padding: 18px 16px; }
+    @media (max-width: 800px) {
+      .sw-details-grid { grid-template-columns: 1fr; }
+      .sw-acc-body { padding: 0 16px 18px; }
+      .sw-faq, .sw-cta-band { padding: 18px 16px; }
     }
-    @media (max-width: 520px) {
-      .sw-controls { grid-template-columns: minmax(0,1fr); }
-      .sw-controls .sw-minus { display: none; }
+    @media (max-width: 640px) {
+      .sw-searchbar { grid-template-columns: minmax(0,1fr) 42px minmax(0,1fr); padding: 10px 10px 12px; }
+      .sw-searchbar .sw-reset { grid-column: 1 / -1; height: 36px; }
+      .sw-map-viewport { height: clamp(320px, 52vh, 520px); }
+      .sw-map-hint { display: none; }
+      .sw-zoom { top: auto; bottom: 10px; right: 10px; flex-direction: row; }
+      .sw-zoom-btn { width: 40px; height: 40px; }
+      .sw-summary { padding: 14px 14px; }
+      .sw-acc > summary { padding: 14px 16px; font-size: 14.5px; }
     }
   </style>
 </head>
@@ -311,89 +326,90 @@
     <div class="tri-mark" aria-hidden="true"></div>
     <p class="sw-kicker">Korea Unpacked · Seoul Subway 2026</p>
     <h1 class="hero-title">Seoul Subway <span>Map &amp; Fare</span></h1>
-    <p class="hero-tagline">Click any two stations on the map — or search by English or Korean name — to see the fastest route, transfers, travel time and the exact 2026 T-money fare, single-ticket price and early-bird discount. 78 stations · 12 lines · Lines 1–9, AREX, Shinbundang, Gyeongui–Jungang &amp; Suin–Bundang.</p>
-    <div class="hero-actions">
-      <a class="btn-blog btn-ghost-light" href="index.html#transit">Transit Card Finder</a>
-      <a class="btn-blog btn-ghost-light" href="community.html">Community Q&amp;A</a>
-      <a class="btn-blog btn-ghost-light" href="https://koreaunpacked1.blogspot.com/2026/12/seoul-transit-card-guide-2026.html" target="_blank" rel="noopener">T-money vs Climate Card guide <span aria-hidden="true">↗</span></a>
-    </div>
   </div>
 </header>
 
 <main id="main" class="wrap sw-wrap">
-  <article class="card sw-card" aria-labelledby="swTitle">
-    <p class="eyebrow">Interactive tool · Free · No sign-up</p>
-    <h2 class="sw-title" id="swTitle">Seoul Subway Map, Route Time &amp; Fare Calculator</h2>
-    <p class="sw-desc">Tap a station for <strong>From</strong>, then tap a second station for <strong>To</strong> (or tap a third station to start a new trip). Times include about 5 minutes per transfer. Fares follow the 2026 Seoul Metropolitan Government distance-based table, with AREX airport fares and Shinbundang separate fares included.</p>
-
-    <form class="sw-controls" id="swControls" autocomplete="off" novalidate>
+  <section class="sw-app" aria-label="Seoul subway route and fare calculator">
+    <form class="sw-searchbar" id="swControls" autocomplete="off" novalidate>
       <div class="sw-field sw-combo is-from" data-combo="from">
-        <label class="sw-label" for="swFrom"><b>A</b> · From (출발역)</label>
+        <label class="sw-label" for="swFrom">From · 출발역</label>
         <input id="swFrom" class="sw-input" type="text" role="combobox" aria-expanded="false" aria-controls="swFromList" aria-autocomplete="list" placeholder="Search station — English or 한글">
         <ul id="swFromList" class="sw-list" role="listbox" aria-label="From station suggestions" hidden></ul>
       </div>
-      <button type="button" class="sw-minus" id="swSwap" aria-label="Swap From and To stations" title="Swap From and To">⇄</button>
+      <button type="button" class="sw-swap" id="swSwap" aria-label="Swap From and To stations" title="Swap From and To">⇄</button>
       <div class="sw-field sw-combo is-to" data-combo="to">
-        <label class="sw-label" for="swTo"><b>B</b> · To (도착역)</label>
+        <label class="sw-label" for="swTo">To · 도착역</label>
         <input id="swTo" class="sw-input" type="text" role="combobox" aria-expanded="false" aria-controls="swToList" aria-autocomplete="list" placeholder="Search station — English or 한글">
         <ul id="swToList" class="sw-list" role="listbox" aria-label="To station suggestions" hidden></ul>
       </div>
-      <button type="button" class="sw-btn sw-btn-ghost sw-reset" id="swReset">Reset</button>
+      <button type="button" class="sw-reset" id="swReset">Reset</button>
     </form>
 
-    <div class="sw-options">
-      <label class="sw-select-wrap" for="swPax">Rider
-        <select id="swPax" class="sw-select">
-          <option value="adult">Adult (19+) · ₩1,550 base</option>
-          <option value="youth">Youth (13–18) · ₩900 base</option>
-          <option value="child">Child (6–12) · ₩550 base</option>
-        </select>
-      </label>
-      <label class="sw-check"><input type="checkbox" id="swEarly"> Early bird — first tap before 06:30 (−20% base fare)</label>
-      <label class="sw-check"><input type="checkbox" id="swExpress"> Show AREX Express (₩13,000) alternative</label>
-    </div>
-
     <div class="sw-presets" id="swPresets" aria-label="Popular routes">
-      <span class="sw-presets-label">Popular routes</span>
-      <button type="button" class="sw-chip" data-from="incheon-airport-t1" data-to="myeongdong">Incheon Airport T1 → Myeongdong</button>
-      <button type="button" class="sw-chip" data-from="seoul-station" data-to="hongik-univ">Seoul Station → Hongik Univ.</button>
+      <button type="button" class="sw-chip" data-from="incheon-airport-t1" data-to="myeongdong">Airport → Myeongdong</button>
+      <button type="button" class="sw-chip" data-from="hongik-univ" data-to="gangnam">Hongdae → Gangnam</button>
       <button type="button" class="sw-chip" data-from="myeongdong" data-to="seongsu">Myeongdong → Seongsu</button>
-      <button type="button" class="sw-chip" data-from="hongik-univ" data-to="gangnam">Hongik Univ. → Gangnam</button>
-      <button type="button" class="sw-chip" data-from="gyeongbokgung" data-to="itaewon">Gyeongbokgung → Itaewon</button>
-    </div>
-
-    <div class="sw-summary" id="swSummary" aria-live="polite">
-      <div class="sw-empty">Pick a start and destination station on the map — or choose a popular route above.</div>
+      <button type="button" class="sw-chip" data-from="seoul-station" data-to="hongik-univ">Seoul Stn → Hongdae</button>
     </div>
 
     <div class="sw-map-card">
-      <div class="sw-map-head">
-        <strong>Interactive Seoul Subway Map</strong>
-        <span>Tap a station = From · tap a second station = To · click a line in the legend to focus it</span>
-      </div>
-      <div class="sw-map-scroll">
-        <svg id="subwayMap" viewBox="0 235 1160 645" role="img" aria-label="Interactive Seoul subway map with clickable stations"></svg>
+      <div class="sw-map-viewport" id="swMapViewport">
+        <svg id="subwayMap" role="img" aria-label="Interactive Seoul subway map with clickable stations"></svg>
+        <div class="sw-zoom" role="group" aria-label="Map zoom controls">
+          <button type="button" class="sw-zoom-btn" id="swZoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" class="sw-zoom-btn" id="swZoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" class="sw-zoom-btn sw-zoom-reset" id="swZoomReset" aria-label="Reset map view" title="Reset map view">⟲</button>
+        </div>
+        <p class="sw-map-hint">Tap a station for From, then a second for To · drag to pan · scroll or + / − to zoom</p>
       </div>
       <div class="sw-legend" id="swLegend" aria-label="Subway lines"></div>
     </div>
 
-    <div class="sw-details">
-      <section class="sw-panel" id="swRoutePanel" aria-labelledby="swRouteTitle">
-        <h3 id="swRouteTitle">Route details</h3>
-        <div id="swLegs"><p class="sw-fine">Your route, transfers and every stop will appear here.</p></div>
-      </section>
-      <section class="sw-panel" id="swFarePanel" aria-labelledby="swFareTitle">
-        <h3 id="swFareTitle">Fare breakdown · 2026</h3>
-        <div id="swFare"><p class="sw-fine">Fare shows here once you pick two stations. Adult T-money base fare is ₩1,550 for 10 km.</p></div>
-      </section>
+    <div class="sw-summary" id="swSummary" aria-live="polite">
+      <div class="sw-empty">Choose a <b>From</b> and <b>To</b> station — tap two stations on the map, search above, or pick a popular route.</div>
     </div>
-  </article>
+
+    <details class="sw-details" id="swDetails">
+      <summary><span>View route &amp; fare details</span></summary>
+      <div class="sw-details-body">
+        <div class="sw-options">
+          <label class="sw-select-wrap" for="swPax">Rider
+            <select id="swPax" class="sw-select">
+              <option value="adult">Adult (19+) · ₩1,550 base</option>
+              <option value="youth">Youth (13–18) · ₩900 base</option>
+              <option value="child">Child (6–12) · ₩550 base</option>
+            </select>
+          </label>
+          <label class="sw-check"><input type="checkbox" id="swEarly"> Early bird — first tap before 06:30 (−20% base fare)</label>
+          <label class="sw-check"><input type="checkbox" id="swExpress"> Show AREX Express (₩13,000) alternative</label>
+        </div>
+        <div class="sw-details-grid">
+          <section class="sw-panel" id="swRoutePanel" aria-labelledby="swRouteTitle">
+            <h3 id="swRouteTitle">Route details</h3>
+            <div id="swLegs"><p class="sw-fine">Your route, transfers and every stop will appear here.</p></div>
+          </section>
+          <section class="sw-panel" id="swFarePanel" aria-labelledby="swFareTitle">
+            <h3 id="swFareTitle">Fare breakdown · 2026</h3>
+            <div id="swFare"><p class="sw-fine">Fare shows here once you pick two stations. Adult T-money base fare is ₩1,550 for 10 km.</p></div>
+          </section>
+        </div>
+        <div class="sw-cta-row">
+          <a class="sw-cta" href="https://affiliate.klook.com/redirect?aid=149048&amp;aff_adid=1683377&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon" target="_blank" rel="noopener sponsored" data-affiliate-slot="subway-arex">Book AREX ticket · Klook ↗</a>
+          <a class="sw-cta is-alt" href="https://affiliate.klook.com/redirect?aid=149048&amp;aff_adid=1683369&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F109354-south-korea-esim-high-speed-internet-qr-code-voucher" target="_blank" rel="noopener sponsored" data-affiliate-slot="subway-esim">Korea eSIM · Klook ↗</a>
+        </div>
+        <p class="sw-disclosure">Partner links: we may earn a small commission if you book through these links, at no extra cost to you. Prices are shown on the partner site.</p>
+      </div>
+    </details>
+  </section>
 
   <div class="sw-info">
-    <div class="sw-info-grid">
-      <section class="sw-info-card">
-        <p class="sw-updated">Last updated: December 21, 2026 · Fares checked against Seoul Metropolitan Government and operator tables</p>
-        <h2>Seoul subway fares in 2026</h2>
+    <p class="sw-updated">Last updated: December 21, 2026 · Fares checked against Seoul Metropolitan Government and operator tables</p>
+    <h2 class="sw-info-title">Seoul subway fares, AREX &amp; rider rules (2026)</h2>
+
+    <details class="sw-info-card sw-acc">
+      <summary>Seoul subway fares in 2026</summary>
+      <div class="sw-acc-body">
         <p>Seoul subway fares are distance-based across the whole metropolitan network, including transfers between subway lines. The adult base fare rose to <strong>₩1,550</strong> on June 28, 2025 and remains the same in December 2026.</p>
         <div class="sw-table-wrap">
           <table class="sw-table">
@@ -416,10 +432,12 @@
           <li><strong>AREX airport section:</strong> Incheon Airport T1 → Seoul Station is ₩4,750 on the all-stop train with T-money (T2 ₩5,350); the AREX Express is a separate ₩13,000 ticket.</li>
           <li><strong>Shinbundang Line:</strong> adds a separate fare — ₩700 for Sinsa–Gangnam, ₩1,000 for Gangnam–Pangyo/Jeongja, or ₩1,700 when you ride both sections.</li>
         </ul>
-      </section>
+      </div>
+    </details>
 
-      <section class="sw-info-card">
-        <h2>Incheon Airport → Seoul by AREX in 2026</h2>
+    <details class="sw-info-card sw-acc">
+      <summary>Incheon Airport → Seoul by AREX in 2026</summary>
+      <div class="sw-acc-body">
         <p>The Airport Railroad (AREX) is the fastest rail link from Incheon International Airport into Seoul. Both trains leave from the same B1 platforms, but they work differently:</p>
         <div class="sw-table-wrap">
           <table class="sw-table">
@@ -433,17 +451,16 @@
           </table>
         </div>
         <p>The all-stop train costs about ₩800–1,100 more than a plain subway ride because of the airport section, but it takes T-money, stops at Hongik Univ. (for Hongdae) and Gongdeok, and runs every 8–12 minutes. From T1 it leaves at 05:14 and the last train reaches Seoul Station at 23:38; from T2 the first is 05:08 and the last is 23:32. The Express has reserved seats and no transfers, but you pay separately and it only stops at Seoul Station.</p>
-        <p>Use the map above to check your exact connection: try <strong>Incheon Airport T1 → Myeongdong</strong> (AREX to Seoul Station, then Line 4 for two stops: about 65 minutes and ₩4,750).</p>
+        <p>Use the map above to check your exact connection: try the <strong>Airport → Myeongdong</strong> chip (AREX to Seoul Station, then Line 4 for two stops: about 65 minutes and ₩4,750).</p>
         <div class="sw-cta-row">
-          <a class="sw-cta" href="https://affiliate.klook.com/redirect?aid=149048&amp;aff_adid=1683377&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F1163-airport-to-seoul-city-center-arex-train-incheon" target="_blank" rel="noopener sponsored" data-affiliate-slot="subway-arex">Book AREX ticket · Klook ↗</a>
-          <a class="sw-cta is-alt" href="https://affiliate.klook.com/redirect?aid=149048&amp;aff_adid=1683369&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F109354-south-korea-esim-high-speed-internet-qr-code-voucher" target="_blank" rel="noopener sponsored" data-affiliate-slot="subway-esim">Korea eSIM · Klook ↗</a>
           <a class="sw-cta is-alt" href="https://koreaunpacked1.blogspot.com/2026/12/incheon-airport-to-seoul-guide.html" target="_blank" rel="noopener">Airport → Seoul guide ↗</a>
         </div>
-        <p class="sw-disclosure">Partner links: we may earn a small commission if you book through these links, at no extra cost to you. Prices are shown on the partner site.</p>
-      </section>
+      </div>
+    </details>
 
-      <section class="sw-info-card">
-        <h2>Climate Card vs T-money for subway rides</h2>
+    <details class="sw-info-card sw-acc">
+      <summary>Climate Card vs T-money for subway rides</summary>
+      <div class="sw-acc-body">
         <p>Paying per ride with T-money is simplest for short trips. If you plan to ride three or more times a day entirely inside Seoul, the <strong>Climate Card short-term pass</strong> is usually cheaper: 1 day ₩5,000 · 2 days ₩8,000 · 3 days ₩10,000 · 5 days ₩15,000 · 7 days ₩20,000, plus a one-off ₩3,000 for the physical card.</p>
         <ul>
           <li><strong>Not covered:</strong> the Shinbundang Line, stations outside Seoul, the AREX Express, airport/express buses, GTX and the Hangang Bus.</li>
@@ -453,22 +470,24 @@
         <div class="sw-cta-row">
           <a class="sw-cta is-alt" href="index.html#transit">Compare cards with the Transit Card Finder →</a>
         </div>
-      </section>
+      </div>
+    </details>
 
-      <section class="sw-info-card">
-        <h2>2026 rules every rider should know</h2>
+    <details class="sw-info-card sw-acc">
+      <summary>2026 rules every rider should know</summary>
+      <div class="sw-acc-body">
         <h3>Tap out or pay a penalty — since March 7, 2026</h3>
         <p>If you tap in with a transit card but leave the subway without tapping out, the system records it and adds your basic fare the next time you board: <strong>₩1,550 for adults</strong>, ₩900 for youth and ₩550 for children. This applies across the whole metropolitan subway, not just Seoul lines. Single-journey tickets, period passes and discount tickets are exempt. The fix is simple: always tap the reader on the way out, even when the gate is open.</p>
         <h3>What this calculator includes</h3>
         <ul>
-          <li>78 major stations across 12 lines (Lines 1–9 core, AREX, Shinbundang, Gyeongui–Jungang and Suin–Bundang) drawn as a simplified diagram — real station distances, average ride times and real station-hop counts (minor stops between mapped stations are counted in the "stops" number).</li>
+          <li>78 major stations across 12 lines (Lines 1–9 core, AREX, Shinbundang, Gyeongui–Jungang and Suin–Bundang) — real station distances, average ride times and real station-hop counts (minor stops between mapped stations are counted in the "stops" number). The map draws the key tourist and transfer stations; use + / − , scroll or drag to explore, and search any of the 78 stations above.</li>
           <li><strong>Transfer time:</strong> about 5 minutes per line change, added to the total.</li>
           <li><strong>Fastest route</strong> by total travel time, not fewest stops — so a longer line with fewer transfers can win.</li>
           <li><strong>Fares:</strong> 2026 distance-based T-money fare, Shinbundang separate fare and AREX airport all-stop fare. AREX Express, buses and taxis are not included.</li>
         </ul>
         <p>Times are planning estimates. For live departures, last trains and exact exits, check <strong>Naver Map</strong> (works in English, no login) or Seoul Metro's Cyber Station. See our <a href="https://koreaunpacked1.blogspot.com/2026/12/essential-korea-travel-apps-2026.html" target="_blank" rel="noopener">Essential Korea Travel Apps guide ↗</a> to set up Naver Map before you fly.</p>
-      </section>
-    </div>
+      </div>
+    </details>
 
     <section class="sw-faq" aria-labelledby="swFaqTitle">
       <h2 id="swFaqTitle">Seoul subway FAQ (2026)</h2>
@@ -549,7 +568,7 @@
   </div>
 </footer>
 
-<script id="subwayData" type="application/json">{"stations":[{"id":"incheon-airport-t2","en":"Incheon Airport T2","ko":"인천공항2터미널","x":70,"y":290,"dx":0,"dy":-12,"anchor":"middle","label":"Incheon Airport T2","lines":["arex"]},{"id":"incheon-airport-t1","en":"Incheon Airport T1","ko":"인천공항1터미널","x":140,"y":320,"dx":0,"dy":20,"anchor":"middle","label":"Incheon Airport T1","lines":["arex"]},{"id":"gimpo-airport","en":"Gimpo Airport","ko":"김포공항","x":240,"y":360,"dx":0,"dy":-12,"anchor":"middle","label":"Gimpo Airport","lines":["5","9","arex"]},{"id":"incheon","en":"Incheon","ko":"인천","x":95,"y":520,"dx":0,"dy":-12,"anchor":"middle","label":"Incheon","lines":["1"]},{"id":"sindorim","en":"Sindorim","ko":"신도림","x":370,"y":595,"dx":0,"dy":20,"anchor":"middle","label":"Sindorim","lines":["1","2"]},{"id":"yeongdeungpo","en":"Yeongdeungpo","ko":"영등포","x":425,"y":560,"dx":0,"dy":20,"anchor":"middle","label":"Yeongdeungpo","lines":["1"]},{"id":"singil","en":"Singil","ko":"신길","x":480,"y":530,"dx":-6,"dy":16,"anchor":"end","label":"Singil","lines":["1","5"]},{"id":"noryangjin","en":"Noryangjin","ko":"노량진","x":535,"y":505,"dx":-6,"dy":-8,"anchor":"end","label":"Noryangjin","lines":["1","9"]},{"id":"yongsan","en":"Yongsan","ko":"용산","x":575,"y":455,"dx":-10,"dy":4,"anchor":"end","label":"Yongsan","lines":["1","gj"]},{"id":"seoul-station","en":"Seoul Station","ko":"서울역","x":625,"y":425,"dx":-12,"dy":28,"anchor":"end","label":"Seoul Station","lines":["1","4","arex"]},{"id":"city-hall","en":"City Hall","ko":"시청","x":655,"y":372,"dx":-8,"dy":-6,"anchor":"end","label":"City Hall","lines":["1","2"]},{"id":"jonggak","en":"Jonggak","ko":"종각","x":700,"y":360,"dx":0,"dy":-12,"anchor":"middle","label":"Jonggak","lines":["1"]},{"id":"jongno-3ga","en":"Jongno 3-ga","ko":"종로3가","x":745,"y":352,"dx":0,"dy":18,"anchor":"middle","label":"Jongno 3-ga","lines":["1","3","5"]},{"id":"dongdaemun","en":"Dongdaemun","ko":"동대문","x":795,"y":365,"dx":0,"dy":-12,"anchor":"middle","label":"Dongdaemun","lines":["1","4"]},{"id":"dongmyo","en":"Dongmyo","ko":"동묘앞","x":845,"y":385,"dx":0,"dy":18,"anchor":"middle","label":"Dongmyo","lines":["1","6"]},{"id":"cheongnyangni","en":"Cheongnyangni","ko":"청량리","x":900,"y":350,"dx":8,"dy":-6,"anchor":"start","label":"Cheongnyangni","lines":["1","gj","suin"]},{"id":"seokgye","en":"Seokgye","ko":"석계","x":965,"y":265,"dx":10,"dy":4,"anchor":"start","label":"Seokgye","lines":["1","6"]},{"id":"euljiro-1ga","en":"Euljiro 1-ga","ko":"을지로입구","x":700,"y":415,"dx":0,"dy":-12,"anchor":"middle","label":"Euljiro 1-ga","lines":["2"]},{"id":"euljiro-3ga","en":"Euljiro 3-ga","ko":"을지로3가","x":750,"y":420,"dx":0,"dy":20,"anchor":"middle","label":"Euljiro 3-ga","lines":["2","3"]},{"id":"euljiro-4ga","en":"Euljiro 4-ga","ko":"을지로4가","x":795,"y":425,"dx":0,"dy":-12,"anchor":"middle","label":"Euljiro 4-ga","lines":["2","5"]},{"id":"ddp","en":"Dongdaemun History & Culture Park","ko":"동대문역사문화공원","x":822,"y":445,"dx":6,"dy":16,"anchor":"start","label":"Dongdaemun H&C Park","lines":["2","4","5"]},{"id":"sindang","en":"Sindang","ko":"신당","x":885,"y":442,"dx":-8,"dy":-6,"anchor":"end","label":"Sindang","lines":["2","6"]},{"id":"wangsimni","en":"Wangsimni","ko":"왕십리","x":945,"y":455,"dx":0,"dy":-12,"anchor":"middle","label":"Wangsimni","lines":["2","5","gj","suin"]},{"id":"hanyang-univ","en":"Hanyang Univ.","ko":"한양대","x":990,"y":505,"dx":8,"dy":4,"anchor":"start","label":"Hanyang Univ.","lines":["2"]},{"id":"seongsu","en":"Seongsu","ko":"성수","x":1005,"y":555,"dx":8,"dy":4,"anchor":"start","label":"Seongsu","lines":["2"]},{"id":"konkuk-univ","en":"Konkuk Univ.","ko":"건대입구","x":1005,"y":610,"dx":8,"dy":4,"anchor":"start","label":"Konkuk Univ.","lines":["2","7"]},{"id":"jamsil","en":"Jamsil","ko":"잠실","x":1010,"y":685,"dx":8,"dy":4,"anchor":"start","label":"Jamsil","lines":["2"]},{"id":"sports-complex","en":"Sports Complex","ko":"종합운동장","x":905,"y":748,"dx":0,"dy":18,"anchor":"middle","label":"Sports Complex","lines":["2","9"]},{"id":"samseong","en":"Samseong","ko":"삼성","x":845,"y":748,"dx":0,"dy":-12,"anchor":"middle","label":"Samseong","lines":["2"]},{"id":"seolleung","en":"Seolleung","ko":"선릉","x":785,"y":730,"dx":-8,"dy":16,"anchor":"end","label":"Seolleung","lines":["2","suin"]},{"id":"yeoksam","en":"Yeoksam","ko":"역삼","x":730,"y":705,"dx":-8,"dy":14,"anchor":"end","label":"Yeoksam","lines":["2"]},{"id":"gangnam","en":"Gangnam","ko":"강남","x":685,"y":668,"dx":0,"dy":20,"anchor":"middle","label":"Gangnam","lines":["2","sinbundang"]},{"id":"gyodae","en":"Seoul Nat'l Univ. of Education","ko":"교대","x":620,"y":668,"dx":-8,"dy":18,"anchor":"end","label":"Seoul Nat'l Univ. of Ed.","lines":["2","3"]},{"id":"sadang","en":"Sadang","ko":"사당","x":560,"y":695,"dx":0,"dy":18,"anchor":"middle","label":"Sadang","lines":["2","4"]},{"id":"daerim","en":"Daerim","ko":"대림","x":460,"y":648,"dx":0,"dy":18,"anchor":"middle","label":"Daerim","lines":["2","7"]},{"id":"yeongdeungpo-gu-office","en":"Yeongdeungpo-gu Office","ko":"영등포구청","x":400,"y":535,"dx":-8,"dy":4,"anchor":"end","label":"Yeongdeungpo-gu Office","lines":["2","5"]},{"id":"dangsan","en":"Dangsan","ko":"당산","x":400,"y":480,"dx":-8,"dy":4,"anchor":"end","label":"Dangsan","lines":["2","9"]},{"id":"hapjeong","en":"Hapjeong","ko":"합정","x":430,"y":430,"dx":6,"dy":16,"anchor":"start","label":"Hapjeong","lines":["2","6"]},{"id":"hongik-univ","en":"Hongik Univ.","ko":"홍대입구","x":475,"y":395,"dx":-6,"dy":-10,"anchor":"end","label":"Hongik Univ.","lines":["2","arex","gj"]},{"id":"sinchon","en":"Sinchon","ko":"신촌","x":520,"y":400,"dx":-6,"dy":18,"anchor":"end","label":"Sinchon","lines":["2"]},{"id":"ewha-womans-univ","en":"Ewha Womans Univ.","ko":"이대","x":562,"y":402,"dx":0,"dy":-12,"anchor":"middle","label":"Ewha Womans Univ.","lines":["2"]},{"id":"chungjeongno","en":"Chungjeongno","ko":"충정로","x":605,"y":400,"dx":0,"dy":18,"anchor":"middle","label":"Chungjeongno","lines":["2","5"]},{"id":"gyeongbokgung","en":"Gyeongbokgung","ko":"경복궁","x":680,"y":270,"dx":0,"dy":-12,"anchor":"middle","label":"Gyeongbokgung","lines":["3"]},{"id":"anguk","en":"Anguk","ko":"안국","x":725,"y":300,"dx":0,"dy":-12,"anchor":"middle","label":"Anguk","lines":["3"]},{"id":"chungmuro","en":"Chungmuro","ko":"충무로","x":765,"y":475,"dx":8,"dy":4,"anchor":"start","label":"Chungmuro","lines":["3","4"]},{"id":"yaksu","en":"Yaksu","ko":"약수","x":755,"y":515,"dx":0,"dy":-12,"anchor":"middle","label":"Yaksu","lines":["3","6"]},{"id":"oksu","en":"Oksu","ko":"옥수","x":705,"y":555,"dx":-8,"dy":-6,"anchor":"end","label":"Oksu","lines":["3","gj"]},{"id":"apgujeong","en":"Apgujeong","ko":"압구정","x":780,"y":580,"dx":-8,"dy":4,"anchor":"end","label":"Apgujeong","lines":["3"]},{"id":"sinsa","en":"Sinsa","ko":"신사","x":765,"y":610,"dx":0,"dy":18,"anchor":"middle","label":"Sinsa","lines":["3","sinbundang"]},{"id":"express-bus-terminal","en":"Express Bus Terminal","ko":"고속터미널","x":630,"y":620,"dx":-8,"dy":4,"anchor":"end","label":"Express Bus Terminal","lines":["3","7","9"]},{"id":"yangjae","en":"Yangjae","ko":"양재","x":590,"y":750,"dx":-8,"dy":4,"anchor":"end","label":"Yangjae","lines":["3","sinbundang"]},{"id":"dogok","en":"Dogok","ko":"도곡","x":725,"y":790,"dx":0,"dy":18,"anchor":"middle","label":"Dogok","lines":["3","suin"]},{"id":"suseo","en":"Suseo","ko":"수서","x":835,"y":790,"dx":0,"dy":18,"anchor":"middle","label":"Suseo","lines":["3","suin"]},{"id":"hyehwa","en":"Hyehwa","ko":"혜화","x":810,"y":290,"dx":0,"dy":-12,"anchor":"middle","label":"Hyehwa","lines":["4"]},{"id":"myeongdong","en":"Myeongdong","ko":"명동","x":712,"y":448,"dx":0,"dy":18,"anchor":"middle","label":"Myeongdong","lines":["4"]},{"id":"samgakji","en":"Samgakji","ko":"삼각지","x":588,"y":482,"dx":-8,"dy":-8,"anchor":"end","label":"Samgakji","lines":["4","6"]},{"id":"ichon","en":"Ichon","ko":"이촌","x":555,"y":548,"dx":-8,"dy":4,"anchor":"end","label":"Ichon","lines":["4","gj"]},{"id":"dongjak","en":"Dongjak","ko":"동작","x":605,"y":575,"dx":8,"dy":4,"anchor":"start","label":"Dongjak","lines":["4","9"]},{"id":"chongsin-univ","en":"Chongsin Univ. (Isu)","ko":"총신대입구","x":575,"y":640,"dx":-8,"dy":4,"anchor":"end","label":"Chongsin Univ. (Isu)","lines":["4","7"]},{"id":"yeouido","en":"Yeouido","ko":"여의도","x":455,"y":492,"dx":-6,"dy":16,"anchor":"end","label":"Yeouido","lines":["5","9"]},{"id":"mapo","en":"Mapo","ko":"마포","x":470,"y":452,"dx":-8,"dy":18,"anchor":"end","label":"Mapo","lines":["5"]},{"id":"gongdeok","en":"Gongdeok","ko":"공덕","x":495,"y":430,"dx":8,"dy":2,"anchor":"start","label":"Gongdeok","lines":["5","6","arex","gj"]},{"id":"gwanghwamun","en":"Gwanghwamun","ko":"광화문","x":662,"y":328,"dx":0,"dy":-12,"anchor":"middle","label":"Gwanghwamun","lines":["5"]},{"id":"cheonggu","en":"Cheonggu","ko":"청구","x":845,"y":495,"dx":0,"dy":18,"anchor":"middle","label":"Cheonggu","lines":["5","6"]},{"id":"gunja","en":"Gunja","ko":"군자","x":950,"y":525,"dx":8,"dy":4,"anchor":"start","label":"Gunja","lines":["5"]},{"id":"gangdong","en":"Gangdong","ko":"강동","x":1075,"y":555,"dx":8,"dy":4,"anchor":"start","label":"Gangdong","lines":["5"]},{"id":"digital-media-city","en":"Digital Media City","ko":"디지털미디어시티","x":330,"y":390,"dx":-8,"dy":16,"anchor":"end","label":"Digital Media City","lines":["6","gj"]},{"id":"mangwon","en":"Mangwon","ko":"망원","x":395,"y":408,"dx":0,"dy":-12,"anchor":"middle","label":"Mangwon","lines":["6"]},{"id":"noksapyeong","en":"Noksapyeong","ko":"녹사평","x":642,"y":512,"dx":0,"dy":-12,"anchor":"middle","label":"Noksapyeong","lines":["6"]},{"id":"itaewon","en":"Itaewon","ko":"이태원","x":692,"y":512,"dx":0,"dy":18,"anchor":"middle","label":"Itaewon","lines":["6"]},{"id":"korea-univ","en":"Korea Univ.","ko":"고려대","x":905,"y":305,"dx":8,"dy":4,"anchor":"start","label":"Korea Univ.","lines":["6"]},{"id":"nonhyeon","en":"Nonhyeon","ko":"논현","x":725,"y":595,"dx":-8,"dy":16,"anchor":"end","label":"Nonhyeon","lines":["7","sinbundang"]},{"id":"gangnam-gu-office","en":"Gangnam-gu Office","ko":"강남구청","x":795,"y":590,"dx":8,"dy":-10,"anchor":"start","label":"Gangnam-gu Office","lines":["7","suin"]},{"id":"sinnonhyeon","en":"Sinnonhyeon","ko":"신논현","x":700,"y":630,"dx":-8,"dy":14,"anchor":"end","label":"Sinnonhyeon","lines":["9","sinbundang"]},{"id":"seonjeongneung","en":"Seonjeongneung","ko":"선정릉","x":800,"y":665,"dx":8,"dy":-8,"anchor":"start","label":"Seonjeongneung","lines":["9","suin"]},{"id":"bongeunsa","en":"Bongeunsa","ko":"봉은사","x":850,"y":700,"dx":8,"dy":4,"anchor":"start","label":"Bongeunsa","lines":["9"]},{"id":"pangyo","en":"Pangyo","ko":"판교","x":560,"y":840,"dx":0,"dy":18,"anchor":"middle","label":"Pangyo","lines":["sinbundang"]},{"id":"seoul-forest","en":"Seoul Forest","ko":"서울숲","x":885,"y":525,"dx":0,"dy":20,"anchor":"middle","label":"Seoul Forest","lines":["suin"]}],"lines":[{"id":"1","name":"Line 1","ko":"1호선","badge":"1","color":"#0052A4","text":"#FFFFFF","seq":["incheon","sindorim","yeongdeungpo","singil","noryangjin","yongsan","seoul-station","city-hall","jonggak","jongno-3ga","dongdaemun","dongmyo","cheongnyangni","seokgye"],"edges":[{"km":28.0,"min":44,"stops":23},{"km":1.5,"min":3,"stops":1},{"km":1.4,"min":3,"stops":1},{"km":2.3,"min":4,"stops":2},{"km":2.5,"min":4,"stops":1},{"km":3.1,"min":5,"stops":2},{"km":1.1,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":1.4,"min":4,"stops":2},{"km":1.0,"min":2,"stops":1},{"km":2.6,"min":6,"stops":3},{"km":5.2,"min":9,"stops":4}]},{"id":"2","name":"Line 2","ko":"2호선","badge":"2","color":"#00A84D","text":"#FFFFFF","seq":["city-hall","euljiro-1ga","euljiro-3ga","euljiro-4ga","ddp","sindang","wangsimni","hanyang-univ","seongsu","konkuk-univ","jamsil","sports-complex","samseong","seolleung","yeoksam","gangnam","gyodae","sadang","daerim","sindorim","yeongdeungpo-gu-office","dangsan","hapjeong","hongik-univ","sinchon","ewha-womans-univ","chungjeongno","city-hall"],"edges":[{"km":0.7,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":1.6,"min":4,"stops":2},{"km":1.2,"min":3,"stops":1},{"km":2.4,"min":4,"stops":2},{"km":1.6,"min":3,"stops":1},{"km":4.3,"min":8,"stops":4},{"km":2.3,"min":4,"stops":2},{"km":1.0,"min":2,"stops":1},{"km":1.1,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":3.9,"min":7,"stops":3},{"km":8.2,"min":14,"stops":7},{"km":1.1,"min":2,"stops":1},{"km":2.0,"min":4,"stops":2},{"km":1.1,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":1.1,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":1.6,"min":3,"stops":2},{"km":1.0,"min":2,"stops":1}]},{"id":"3","name":"Line 3","ko":"3호선","badge":"3","color":"#EF7C1C","text":"#FFFFFF","seq":["gyeongbokgung","anguk","jongno-3ga","euljiro-3ga","chungmuro","yaksu","oksu","apgujeong","sinsa","express-bus-terminal","gyodae","yangjae","dogok","suseo"],"edges":[{"km":1.1,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":1.7,"min":4,"stops":2},{"km":2.2,"min":4,"stops":2},{"km":1.6,"min":3,"stops":1},{"km":1.5,"min":3,"stops":1},{"km":2.5,"min":4,"stops":2},{"km":1.2,"min":2,"stops":1},{"km":2.4,"min":4,"stops":2},{"km":2.4,"min":4,"stops":2},{"km":5.3,"min":9,"stops":5}]},{"id":"4","name":"Line 4","ko":"4호선","badge":"4","color":"#00A4E3","text":"#062B3D","seq":["hyehwa","dongdaemun","ddp","chungmuro","myeongdong","seoul-station","samgakji","ichon","dongjak","chongsin-univ","sadang"],"edges":[{"km":1.0,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.7,"min":2,"stops":1},{"km":1.4,"min":3,"stops":2},{"km":2.0,"min":4,"stops":2},{"km":1.3,"min":3,"stops":1},{"km":2.3,"min":4,"stops":1},{"km":1.5,"min":3,"stops":1},{"km":1.7,"min":3,"stops":1}]},{"id":"5","name":"Line 5","ko":"5호선","badge":"5","color":"#996CAC","text":"#FFFFFF","seq":["gimpo-airport","yeongdeungpo-gu-office","singil","yeouido","mapo","gongdeok","chungjeongno","gwanghwamun","jongno-3ga","euljiro-4ga","ddp","cheonggu","wangsimni","gunja","gangdong"],"edges":[{"km":12.0,"min":20,"stops":11},{"km":1.9,"min":4,"stops":2},{"km":1.0,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":1.1,"min":2,"stops":1},{"km":1.6,"min":3,"stops":2},{"km":1.7,"min":4,"stops":2},{"km":1.2,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":2.5,"min":5,"stops":3},{"km":3.6,"min":7,"stops":4},{"km":3.6,"min":7,"stops":4}]},{"id":"6","name":"Line 6","ko":"6호선","badge":"6","color":"#CD7C2F","text":"#FFFFFF","seq":["digital-media-city","mangwon","hapjeong","gongdeok","samgakji","noksapyeong","itaewon","yaksu","cheonggu","sindang","dongmyo","korea-univ","seokgye"],"edges":[{"km":1.9,"min":4,"stops":2},{"km":0.9,"min":2,"stops":1},{"km":3.2,"min":7,"stops":4},{"km":2.0,"min":4,"stops":2},{"km":1.1,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":2.7,"min":6,"stops":3},{"km":1.1,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":4.0,"min":8,"stops":4},{"km":4.1,"min":8,"stops":4}]},{"id":"7","name":"Line 7","ko":"7호선","badge":"7","color":"#747F00","text":"#FFFFFF","seq":["konkuk-univ","gangnam-gu-office","nonhyeon","express-bus-terminal","chongsin-univ","daerim"],"edges":[{"km":3.7,"min":6,"stops":3},{"km":1.7,"min":4,"stops":2},{"km":2.1,"min":4,"stops":2},{"km":1.9,"min":4,"stops":2},{"km":6.8,"min":14,"stops":8}]},{"id":"9","name":"Line 9","ko":"9호선","badge":"9","color":"#BDB092","text":"#1F1B10","seq":["gimpo-airport","dangsan","yeouido","noryangjin","dongjak","express-bus-terminal","sinnonhyeon","seonjeongneung","bongeunsa","sports-complex"],"edges":[{"km":12.0,"min":18,"stops":10},{"km":1.6,"min":3,"stops":2},{"km":1.9,"min":4,"stops":2},{"km":3.6,"min":6,"stops":3},{"km":3.6,"min":6,"stops":3},{"km":2.1,"min":4,"stops":2},{"km":2.0,"min":4,"stops":2},{"km":2.0,"min":4,"stops":2},{"km":1.4,"min":3,"stops":1}]},{"id":"arex","name":"Airport Railroad (AREX)","ko":"공항철도","badge":"A","color":"#0090D2","text":"#FFFFFF","seq":["incheon-airport-t2","incheon-airport-t1","gimpo-airport","hongik-univ","gongdeok","seoul-station"],"edges":[{"km":3.2,"min":5,"stops":1},{"km":37.5,"min":32,"stops":7},{"km":13.5,"min":16,"stops":3},{"km":3.0,"min":4,"stops":1},{"km":3.3,"min":5,"stops":1}]},{"id":"sinbundang","name":"Shinbundang Line","ko":"신분당선","badge":"S","color":"#D4003B","text":"#FFFFFF","seq":["sinsa","nonhyeon","sinnonhyeon","gangnam","yangjae","pangyo"],"edges":[{"km":0.8,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":1.1,"min":3,"stops":1},{"km":2.7,"min":5,"stops":1},{"km":10.0,"min":13,"stops":3}]},{"id":"gj","name":"Gyeongui–Jungang Line","ko":"경의중앙선","badge":"GJ","color":"#77C4A3","text":"#0B2A22","seq":["digital-media-city","hongik-univ","gongdeok","yongsan","ichon","oksu","wangsimni","cheongnyangni"],"edges":[{"km":3.1,"min":6,"stops":2},{"km":2.7,"min":5,"stops":2},{"km":3.3,"min":6,"stops":2},{"km":1.9,"min":4,"stops":1},{"km":5.0,"min":9,"stops":3},{"km":2.6,"min":5,"stops":2},{"km":2.4,"min":4,"stops":1}]},{"id":"suin","name":"Suin–Bundang Line","ko":"수인분당선","badge":"SB","color":"#F5A200","text":"#2B1D00","seq":["cheongnyangni","wangsimni","seoul-forest","gangnam-gu-office","seonjeongneung","seolleung","dogok","suseo"],"edges":[{"km":2.4,"min":4,"stops":1},{"km":1.8,"min":3,"stops":1},{"km":3.2,"min":6,"stops":2},{"km":1.4,"min":3,"stops":1},{"km":1.1,"min":2,"stops":1},{"km":2.0,"min":4,"stops":2},{"km":4.2,"min":8,"stops":4}]}],"arexAnchors":{"gimpo-airport":{"t1":4350,"t2":4950},"hongik-univ":{"t1":4650,"t2":5250},"gongdeok":{"t1":4650,"t2":5250},"seoul-station":{"t1":4750,"t2":5350}}}</script>
+<script id="subwayData" type="application/json">{"stations":[{"id":"incheon-airport-t2","en":"Incheon Airport T2","ko":"인천공항2터미널","x":70,"y":150,"dx":-28,"dy":24,"anchor":"start","label":"Incheon Airport T2","show":true,"lines":["arex"]},{"id":"incheon-airport-t1","en":"Incheon Airport T1","ko":"인천공항1터미널","x":140,"y":150,"dx":-58,"dy":-14,"anchor":"start","label":"Incheon Airport T1","show":true,"lines":["arex"]},{"id":"gimpo-airport","en":"Gimpo Airport","ko":"김포공항","x":300,"y":240,"dx":-12,"dy":5,"anchor":"end","label":"Gimpo Airport","show":true,"lines":["5","9","arex"]},{"id":"incheon","en":"Incheon","ko":"인천","x":90,"y":645,"dx":0,"dy":24,"anchor":"middle","label":"Incheon","show":false,"lines":["1"]},{"id":"sindorim","en":"Sindorim","ko":"신도림","x":480,"y":645,"dx":0,"dy":30,"anchor":"middle","label":"Sindorim","show":true,"lines":["1","2"]},{"id":"yeongdeungpo","en":"Yeongdeungpo","ko":"영등포","x":505,"y":620,"dx":0,"dy":20,"anchor":"middle","label":"Yeongdeungpo","show":false,"lines":["1"]},{"id":"singil","en":"Singil","ko":"신길","x":505,"y":585,"dx":0,"dy":20,"anchor":"middle","label":"Singil","show":false,"lines":["1","5"]},{"id":"noryangjin","en":"Noryangjin","ko":"노량진","x":600,"y":585,"dx":0,"dy":20,"anchor":"middle","label":"Noryangjin","show":false,"lines":["1","9"]},{"id":"yongsan","en":"Yongsan","ko":"용산","x":600,"y":525,"dx":-12,"dy":5,"anchor":"end","label":"Yongsan","show":true,"lines":["1","gj"]},{"id":"seoul-station","en":"Seoul Station","ko":"서울역","x":600,"y":420,"dx":12,"dy":22,"anchor":"start","label":"Seoul Station","show":true,"lines":["1","4","arex"]},{"id":"city-hall","en":"City Hall","ko":"시청","x":600,"y":300,"dx":-10,"dy":-26,"anchor":"end","label":"City Hall","show":true,"lines":["1","2"]},{"id":"jonggak","en":"Jonggak","ko":"종각","x":660,"y":240,"dx":0,"dy":-12,"anchor":"middle","label":"Jonggak","show":false,"lines":["1"]},{"id":"jongno-3ga","en":"Jongno 3-ga","ko":"종로3가","x":720,"y":240,"dx":-12,"dy":18,"anchor":"end","label":"Jongno 3-ga","show":true,"lines":["1","3","5"]},{"id":"dongdaemun","en":"Dongdaemun","ko":"동대문","x":785,"y":240,"dx":10,"dy":-16,"anchor":"start","label":"Dongdaemun","show":true,"lines":["1","4"]},{"id":"dongmyo","en":"Dongmyo","ko":"동묘앞","x":855,"y":240,"dx":10,"dy":20,"anchor":"start","label":"Dongmyo","show":true,"lines":["1","6"]},{"id":"cheongnyangni","en":"Cheongnyangni","ko":"청량리","x":965,"y":240,"dx":12,"dy":5,"anchor":"start","label":"Cheongnyangni","show":true,"lines":["1","gj","suin"]},{"id":"seokgye","en":"Seokgye","ko":"석계","x":1025,"y":180,"dx":10,"dy":4,"anchor":"start","label":"Seokgye","show":false,"lines":["1","6"]},{"id":"euljiro-1ga","en":"Euljiro 1-ga","ko":"을지로입구","x":660,"y":300,"dx":0,"dy":-12,"anchor":"middle","label":"Euljiro 1-ga","show":false,"lines":["2"]},{"id":"euljiro-3ga","en":"Euljiro 3-ga","ko":"을지로3가","x":720,"y":300,"dx":-10,"dy":22,"anchor":"end","label":"Euljiro 3-ga","show":true,"lines":["2","3"]},{"id":"euljiro-4ga","en":"Euljiro 4-ga","ko":"을지로4가","x":785,"y":300,"dx":0,"dy":20,"anchor":"middle","label":"Euljiro 4-ga","show":false,"lines":["2","5"]},{"id":"ddp","en":"Dongdaemun History & Culture Park","ko":"동대문역사문화공원","x":845,"y":300,"dx":14,"dy":5,"anchor":"start","label":"Dongdaemun H&C Park","show":true,"lines":["2","4","5"]},{"id":"sindang","en":"Sindang","ko":"신당","x":905,"y":360,"dx":0,"dy":20,"anchor":"middle","label":"Sindang","show":false,"lines":["2","6"]},{"id":"wangsimni","en":"Wangsimni","ko":"왕십리","x":965,"y":420,"dx":-14,"dy":10,"anchor":"end","label":"Wangsimni","show":true,"lines":["2","5","gj","suin"]},{"id":"hanyang-univ","en":"Hanyang Univ.","ko":"한양대","x":1018,"y":473,"dx":8,"dy":4,"anchor":"start","label":"Hanyang Univ.","show":false,"lines":["2"]},{"id":"seongsu","en":"Seongsu","ko":"성수","x":1070,"y":525,"dx":0,"dy":40,"anchor":"middle","label":"Seongsu","show":true,"lines":["2"]},{"id":"konkuk-univ","en":"Konkuk Univ.","ko":"건대입구","x":1140,"y":525,"dx":0,"dy":-13,"anchor":"middle","label":"Konkuk Univ.","show":true,"lines":["2","7"]},{"id":"jamsil","en":"Jamsil","ko":"잠실","x":1200,"y":585,"dx":12,"dy":5,"anchor":"start","label":"Jamsil","show":true,"lines":["2"]},{"id":"sports-complex","en":"Sports Complex","ko":"종합운동장","x":1140,"y":645,"dx":0,"dy":28,"anchor":"middle","label":"Sports Complex","show":true,"lines":["2","9"]},{"id":"samseong","en":"Samseong","ko":"삼성","x":1080,"y":645,"dx":-10,"dy":28,"anchor":"end","label":"Samseong","show":true,"lines":["2"]},{"id":"seolleung","en":"Seolleung","ko":"선릉","x":1020,"y":645,"dx":0,"dy":20,"anchor":"middle","label":"Seolleung","show":false,"lines":["2","suin"]},{"id":"yeoksam","en":"Yeoksam","ko":"역삼","x":960,"y":645,"dx":0,"dy":20,"anchor":"middle","label":"Yeoksam","show":false,"lines":["2"]},{"id":"gangnam","en":"Gangnam","ko":"강남","x":900,"y":645,"dx":-12,"dy":28,"anchor":"end","label":"Gangnam","show":true,"lines":["2","sinbundang"]},{"id":"gyodae","en":"Seoul Nat'l Univ. of Education","ko":"교대","x":830,"y":645,"dx":-8,"dy":18,"anchor":"end","label":"Seoul Nat'l Univ. of Ed.","show":false,"lines":["2","3"]},{"id":"sadang","en":"Sadang","ko":"사당","x":750,"y":645,"dx":0,"dy":28,"anchor":"middle","label":"Sadang","show":true,"lines":["2","4"]},{"id":"daerim","en":"Daerim","ko":"대림","x":600,"y":645,"dx":0,"dy":18,"anchor":"middle","label":"Daerim","show":false,"lines":["2","7"]},{"id":"yeongdeungpo-gu-office","en":"Yeongdeungpo-gu Office","ko":"영등포구청","x":480,"y":585,"dx":-8,"dy":4,"anchor":"end","label":"Yeongdeungpo-gu Office","show":false,"lines":["2","5"]},{"id":"dangsan","en":"Dangsan","ko":"당산","x":480,"y":528,"dx":-8,"dy":4,"anchor":"end","label":"Dangsan","show":false,"lines":["2","9"]},{"id":"hapjeong","en":"Hapjeong","ko":"합정","x":480,"y":470,"dx":-12,"dy":5,"anchor":"end","label":"Hapjeong","show":true,"lines":["2","6"]},{"id":"hongik-univ","en":"Hongik Univ.","ko":"홍대입구","x":480,"y":420,"dx":-12,"dy":5,"anchor":"end","label":"Hongik Univ.","show":true,"lines":["2","arex","gj"]},{"id":"sinchon","en":"Sinchon","ko":"신촌","x":500,"y":400,"dx":0,"dy":18,"anchor":"middle","label":"Sinchon","show":false,"lines":["2"]},{"id":"ewha-womans-univ","en":"Ewha Womans Univ.","ko":"이대","x":520,"y":380,"dx":0,"dy":-12,"anchor":"middle","label":"Ewha Womans Univ.","show":false,"lines":["2"]},{"id":"chungjeongno","en":"Chungjeongno","ko":"충정로","x":545,"y":355,"dx":0,"dy":18,"anchor":"middle","label":"Chungjeongno","show":false,"lines":["2","5"]},{"id":"gyeongbokgung","en":"Gyeongbokgung","ko":"경복궁","x":625,"y":145,"dx":-10,"dy":4,"anchor":"end","label":"Gyeongbokgung","show":true,"lines":["3"]},{"id":"anguk","en":"Anguk","ko":"안국","x":675,"y":195,"dx":10,"dy":4,"anchor":"start","label":"Anguk","show":true,"lines":["3"]},{"id":"chungmuro","en":"Chungmuro","ko":"충무로","x":780,"y":360,"dx":12,"dy":5,"anchor":"start","label":"Chungmuro","show":true,"lines":["3","4"]},{"id":"yaksu","en":"Yaksu","ko":"약수","x":760,"y":420,"dx":0,"dy":-12,"anchor":"middle","label":"Yaksu","show":false,"lines":["3","6"]},{"id":"oksu","en":"Oksu","ko":"옥수","x":690,"y":490,"dx":-8,"dy":-6,"anchor":"end","label":"Oksu","show":false,"lines":["3","gj"]},{"id":"apgujeong","en":"Apgujeong","ko":"압구정","x":690,"y":520,"dx":12,"dy":5,"anchor":"start","label":"Apgujeong","show":true,"lines":["3"]},{"id":"sinsa","en":"Sinsa","ko":"신사","x":690,"y":575,"dx":-12,"dy":32,"anchor":"end","label":"Sinsa","show":true,"lines":["3","sinbundang"]},{"id":"express-bus-terminal","en":"Express Bus Terminal","ko":"고속터미널","x":770,"y":585,"dx":-10,"dy":-26,"anchor":"end","label":"Express Bus Terminal","show":true,"lines":["3","7","9"]},{"id":"yangjae","en":"Yangjae","ko":"양재","x":880,"y":700,"dx":-8,"dy":4,"anchor":"end","label":"Yangjae","show":false,"lines":["3","sinbundang"]},{"id":"dogok","en":"Dogok","ko":"도곡","x":960,"y":700,"dx":0,"dy":18,"anchor":"middle","label":"Dogok","show":false,"lines":["3","suin"]},{"id":"suseo","en":"Suseo","ko":"수서","x":1040,"y":700,"dx":0,"dy":18,"anchor":"middle","label":"Suseo","show":false,"lines":["3","suin"]},{"id":"hyehwa","en":"Hyehwa","ko":"혜화","x":785,"y":170,"dx":0,"dy":-12,"anchor":"middle","label":"Hyehwa","show":true,"lines":["4"]},{"id":"myeongdong","en":"Myeongdong","ko":"명동","x":725,"y":420,"dx":12,"dy":30,"anchor":"start","label":"Myeongdong","show":true,"lines":["4"]},{"id":"samgakji","en":"Samgakji","ko":"삼각지","x":560,"y":460,"dx":-18,"dy":-14,"anchor":"middle","label":"Samgakji","show":true,"lines":["4","6"]},{"id":"ichon","en":"Ichon","ko":"이촌","x":620,"y":520,"dx":-8,"dy":4,"anchor":"end","label":"Ichon","show":false,"lines":["4","gj"]},{"id":"dongjak","en":"Dongjak","ko":"동작","x":685,"y":585,"dx":8,"dy":4,"anchor":"start","label":"Dongjak","show":false,"lines":["4","9"]},{"id":"chongsin-univ","en":"Chongsin Univ. (Isu)","ko":"총신대입구","x":725,"y":625,"dx":-8,"dy":4,"anchor":"end","label":"Chongsin Univ. (Isu)","show":false,"lines":["4","7"]},{"id":"yeouido","en":"Yeouido","ko":"여의도","x":545,"y":585,"dx":0,"dy":28,"anchor":"middle","label":"Yeouido","show":true,"lines":["5","9"]},{"id":"mapo","en":"Mapo","ko":"마포","x":545,"y":500,"dx":-8,"dy":18,"anchor":"end","label":"Mapo","show":false,"lines":["5"]},{"id":"gongdeok","en":"Gongdeok","ko":"공덕","x":545,"y":420,"dx":10,"dy":-16,"anchor":"start","label":"Gongdeok","show":true,"lines":["5","6","arex","gj"]},{"id":"gwanghwamun","en":"Gwanghwamun","ko":"광화문","x":585,"y":200,"dx":0,"dy":-12,"anchor":"middle","label":"Gwanghwamun","show":true,"lines":["5"]},{"id":"cheonggu","en":"Cheonggu","ko":"청구","x":880,"y":385,"dx":0,"dy":18,"anchor":"middle","label":"Cheonggu","show":false,"lines":["5","6"]},{"id":"gunja","en":"Gunja","ko":"군자","x":1075,"y":420,"dx":8,"dy":4,"anchor":"start","label":"Gunja","show":false,"lines":["5"]},{"id":"gangdong","en":"Gangdong","ko":"강동","x":1210,"y":470,"dx":8,"dy":4,"anchor":"start","label":"Gangdong","show":false,"lines":["5"]},{"id":"digital-media-city","en":"Digital Media City","ko":"디지털미디어시티","x":400,"y":300,"dx":12,"dy":-8,"anchor":"start","label":"Digital Media City","show":true,"lines":["6","gj"]},{"id":"mangwon","en":"Mangwon","ko":"망원","x":400,"y":390,"dx":0,"dy":-12,"anchor":"middle","label":"Mangwon","show":false,"lines":["6"]},{"id":"noksapyeong","en":"Noksapyeong","ko":"녹사평","x":610,"y":500,"dx":0,"dy":-12,"anchor":"middle","label":"Noksapyeong","show":false,"lines":["6"]},{"id":"itaewon","en":"Itaewon","ko":"이태원","x":650,"y":490,"dx":-4,"dy":-14,"anchor":"end","label":"Itaewon","show":true,"lines":["6"]},{"id":"korea-univ","en":"Korea Univ.","ko":"고려대","x":920,"y":180,"dx":8,"dy":4,"anchor":"start","label":"Korea Univ.","show":false,"lines":["6"]},{"id":"nonhyeon","en":"Nonhyeon","ko":"논현","x":770,"y":545,"dx":0,"dy":-12,"anchor":"middle","label":"Nonhyeon","show":false,"lines":["7","sinbundang"]},{"id":"gangnam-gu-office","en":"Gangnam-gu Office","ko":"강남구청","x":990,"y":545,"dx":8,"dy":-10,"anchor":"start","label":"Gangnam-gu Office","show":false,"lines":["7","suin"]},{"id":"sinnonhyeon","en":"Sinnonhyeon","ko":"신논현","x":840,"y":585,"dx":-8,"dy":14,"anchor":"end","label":"Sinnonhyeon","show":false,"lines":["9","sinbundang"]},{"id":"seonjeongneung","en":"Seonjeongneung","ko":"선정릉","x":960,"y":585,"dx":8,"dy":-8,"anchor":"start","label":"Seonjeongneung","show":false,"lines":["9","suin"]},{"id":"bongeunsa","en":"Bongeunsa","ko":"봉은사","x":1080,"y":585,"dx":8,"dy":4,"anchor":"start","label":"Bongeunsa","show":false,"lines":["9"]},{"id":"pangyo","en":"Pangyo","ko":"판교","x":840,"y":760,"dx":0,"dy":18,"anchor":"middle","label":"Pangyo","show":false,"lines":["sinbundang"]},{"id":"seoul-forest","en":"Seoul Forest","ko":"서울숲","x":985,"y":470,"dx":-12,"dy":-16,"anchor":"end","label":"Seoul Forest","show":true,"lines":["suin"]}],"lines":[{"id":"1","name":"Line 1","ko":"1호선","badge":"1","color":"#0052A4","text":"#FFFFFF","seq":["incheon","sindorim","yeongdeungpo","singil","noryangjin","yongsan","seoul-station","city-hall","jonggak","jongno-3ga","dongdaemun","dongmyo","cheongnyangni","seokgye"],"edges":[{"km":28.0,"min":44,"stops":23},{"km":1.5,"min":3,"stops":1},{"km":1.4,"min":3,"stops":1},{"km":2.3,"min":4,"stops":2},{"km":2.5,"min":4,"stops":1},{"km":3.1,"min":5,"stops":2},{"km":1.1,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":1.4,"min":4,"stops":2},{"km":1.0,"min":2,"stops":1},{"km":2.6,"min":6,"stops":3},{"km":5.2,"min":9,"stops":4}],"eg":[[[90,645],[480,645]],[[480,645],[505,620]],[[505,620],[505,585]],[[505,585],[600,585]],[[600,585],[600,525]],[[600,525],[600,420]],[[600,420],[600,300]],[[600,300],[660,240]],[[660,240],[720,240]],[[720,240],[785,240]],[[785,240],[855,240]],[[855,240],[965,240]],[[965,240],[1025,180]]]},{"id":"2","name":"Line 2","ko":"2호선","badge":"2","color":"#00A84D","text":"#FFFFFF","seq":["city-hall","euljiro-1ga","euljiro-3ga","euljiro-4ga","ddp","sindang","wangsimni","hanyang-univ","seongsu","konkuk-univ","jamsil","sports-complex","samseong","seolleung","yeoksam","gangnam","gyodae","sadang","daerim","sindorim","yeongdeungpo-gu-office","dangsan","hapjeong","hongik-univ","sinchon","ewha-womans-univ","chungjeongno","city-hall"],"edges":[{"km":0.7,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":1.6,"min":4,"stops":2},{"km":1.2,"min":3,"stops":1},{"km":2.4,"min":4,"stops":2},{"km":1.6,"min":3,"stops":1},{"km":4.3,"min":8,"stops":4},{"km":2.3,"min":4,"stops":2},{"km":1.0,"min":2,"stops":1},{"km":1.1,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":3.9,"min":7,"stops":3},{"km":8.2,"min":14,"stops":7},{"km":1.1,"min":2,"stops":1},{"km":2.0,"min":4,"stops":2},{"km":1.1,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":1.1,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":1.6,"min":3,"stops":2},{"km":1.0,"min":2,"stops":1}],"eg":[[[600,300],[660,300]],[[660,300],[720,300]],[[720,300],[785,300]],[[785,300],[845,300]],[[845,300],[905,360]],[[905,360],[965,420]],[[965,420],[1018,473]],[[1018,473],[1070,525]],[[1070,525],[1140,525]],[[1140,525],[1200,585]],[[1200,585],[1140,645]],[[1140,645],[1080,645]],[[1080,645],[1020,645]],[[1020,645],[960,645]],[[960,645],[900,645]],[[900,645],[830,645]],[[830,645],[750,645]],[[750,645],[600,645]],[[600,645],[480,645]],[[480,645],[480,585]],[[480,585],[480,528]],[[480,528],[480,470]],[[480,470],[480,420]],[[480,420],[500,400]],[[500,400],[520,380]],[[520,380],[545,355]],[[545,355],[600,300]]]},{"id":"3","name":"Line 3","ko":"3호선","badge":"3","color":"#EF7C1C","text":"#FFFFFF","seq":["gyeongbokgung","anguk","jongno-3ga","euljiro-3ga","chungmuro","yaksu","oksu","apgujeong","sinsa","express-bus-terminal","gyodae","yangjae","dogok","suseo"],"edges":[{"km":1.1,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":1.7,"min":4,"stops":2},{"km":2.2,"min":4,"stops":2},{"km":1.6,"min":3,"stops":1},{"km":1.5,"min":3,"stops":1},{"km":2.5,"min":4,"stops":2},{"km":1.2,"min":2,"stops":1},{"km":2.4,"min":4,"stops":2},{"km":2.4,"min":4,"stops":2},{"km":5.3,"min":9,"stops":5}],"eg":[[[625,145],[675,195]],[[675,195],[720,240]],[[720,240],[720,300]],[[720,300],[780,360]],[[780,360],[760,420]],[[760,420],[690,490]],[[690,490],[690,520]],[[690,520],[690,575]],[[690,575],[690,585],[770,585]],[[770,585],[830,645]],[[830,645],[880,700]],[[880,700],[960,700]],[[960,700],[1040,700]]]},{"id":"4","name":"Line 4","ko":"4호선","badge":"4","color":"#00A4E3","text":"#062B3D","seq":["hyehwa","dongdaemun","ddp","chungmuro","myeongdong","seoul-station","samgakji","ichon","dongjak","chongsin-univ","sadang"],"edges":[{"km":1.0,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.7,"min":2,"stops":1},{"km":1.4,"min":3,"stops":2},{"km":2.0,"min":4,"stops":2},{"km":1.3,"min":3,"stops":1},{"km":2.3,"min":4,"stops":1},{"km":1.5,"min":3,"stops":1},{"km":1.7,"min":3,"stops":1}],"eg":[[[785,170],[785,240]],[[785,240],[845,300]],[[845,300],[780,360]],[[780,360],[725,420]],[[725,420],[600,420]],[[600,420],[560,460]],[[560,460],[620,520]],[[620,520],[685,585]],[[685,585],[725,625]],[[725,625],[750,645]]]},{"id":"5","name":"Line 5","ko":"5호선","badge":"5","color":"#996CAC","text":"#FFFFFF","seq":["gimpo-airport","yeongdeungpo-gu-office","singil","yeouido","mapo","gongdeok","chungjeongno","gwanghwamun","jongno-3ga","euljiro-4ga","ddp","cheonggu","wangsimni","gunja","gangdong"],"edges":[{"km":12.0,"min":20,"stops":11},{"km":1.9,"min":4,"stops":2},{"km":1.0,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":1.1,"min":2,"stops":1},{"km":1.6,"min":3,"stops":2},{"km":1.7,"min":4,"stops":2},{"km":1.2,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":2.5,"min":5,"stops":3},{"km":3.6,"min":7,"stops":4},{"km":3.6,"min":7,"stops":4}],"eg":[[[300,240],[300,470],[415,585],[480,585]],[[480,585],[505,585]],[[505,585],[545,585]],[[545,585],[545,500]],[[545,500],[545,420]],[[545,420],[545,355]],[[545,355],[500,310],[500,285],[585,200]],[[585,200],[720,240]],[[720,240],[785,300]],[[785,300],[797,288],[833,288],[845,300]],[[845,300],[845,350],[880,385]],[[880,385],[965,420]],[[965,420],[1075,420]],[[1075,420],[1140,420],[1190,470],[1210,470]]]},{"id":"6","name":"Line 6","ko":"6호선","badge":"6","color":"#CD7C2F","text":"#FFFFFF","seq":["digital-media-city","mangwon","hapjeong","gongdeok","samgakji","noksapyeong","itaewon","yaksu","cheonggu","sindang","dongmyo","korea-univ","seokgye"],"edges":[{"km":1.9,"min":4,"stops":2},{"km":0.9,"min":2,"stops":1},{"km":3.2,"min":7,"stops":4},{"km":2.0,"min":4,"stops":2},{"km":1.1,"min":2,"stops":1},{"km":1.0,"min":2,"stops":1},{"km":2.7,"min":6,"stops":3},{"km":1.1,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":0.9,"min":2,"stops":1},{"km":4.0,"min":8,"stops":4},{"km":4.1,"min":8,"stops":4}],"eg":[[[400,300],[400,390]],[[400,390],[480,470]],[[480,470],[545,420]],[[545,420],[560,460]],[[560,460],[610,500]],[[610,500],[650,490]],[[650,490],[760,420]],[[760,420],[855,410],[880,385]],[[880,385],[905,360]],[[905,360],[855,310],[855,240]],[[855,240],[920,180]],[[920,180],[1025,180]]]},{"id":"7","name":"Line 7","ko":"7호선","badge":"7","color":"#747F00","text":"#FFFFFF","seq":["konkuk-univ","gangnam-gu-office","nonhyeon","express-bus-terminal","chongsin-univ","daerim"],"edges":[{"km":3.7,"min":6,"stops":3},{"km":1.7,"min":4,"stops":2},{"km":2.1,"min":4,"stops":2},{"km":1.9,"min":4,"stops":2},{"km":6.8,"min":14,"stops":8}],"eg":[[[1140,525],[1120,545],[990,545]],[[990,545],[770,545]],[[770,545],[770,585]],[[770,585],[725,625]],[[725,625],[600,645]]]},{"id":"9","name":"Line 9","ko":"9호선","badge":"9","color":"#BDB092","text":"#1F1B10","seq":["gimpo-airport","dangsan","yeouido","noryangjin","dongjak","express-bus-terminal","sinnonhyeon","seonjeongneung","bongeunsa","sports-complex"],"edges":[{"km":12.0,"min":18,"stops":10},{"km":1.6,"min":3,"stops":2},{"km":1.9,"min":4,"stops":2},{"km":3.6,"min":6,"stops":3},{"km":3.6,"min":6,"stops":3},{"km":2.1,"min":4,"stops":2},{"km":2.0,"min":4,"stops":2},{"km":2.0,"min":4,"stops":2},{"km":1.4,"min":3,"stops":1}],"eg":[[[300,240],[312,252],[312,360],[480,528]],[[480,528],[545,585]],[[545,585],[600,585]],[[600,585],[685,585]],[[685,585],[770,585]],[[770,585],[840,585]],[[840,585],[960,585]],[[960,585],[1080,585]],[[1080,585],[1140,645]]]},{"id":"arex","name":"Airport Railroad (AREX)","ko":"공항철도","badge":"A","color":"#0090D2","text":"#FFFFFF","seq":["incheon-airport-t2","incheon-airport-t1","gimpo-airport","hongik-univ","gongdeok","seoul-station"],"edges":[{"km":3.2,"min":5,"stops":1},{"km":37.5,"min":32,"stops":7},{"km":13.5,"min":16,"stops":3},{"km":3.0,"min":4,"stops":1},{"km":3.3,"min":5,"stops":1}],"eg":[[[70,150],[140,150]],[[140,150],[210,150],[300,240]],[[300,240],[340,240],[400,300],[480,380],[480,420]],[[480,420],[545,420]],[[545,420],[600,420]]]},{"id":"sinbundang","name":"Shinbundang Line","ko":"신분당선","badge":"S","color":"#D4003B","text":"#FFFFFF","seq":["sinsa","nonhyeon","sinnonhyeon","gangnam","yangjae","pangyo"],"edges":[{"km":0.8,"min":2,"stops":1},{"km":0.8,"min":2,"stops":1},{"km":1.1,"min":3,"stops":1},{"km":2.7,"min":5,"stops":1},{"km":10.0,"min":13,"stops":3}],"eg":[[[690,575],[720,545],[770,545]],[[770,545],[810,585],[840,585]],[[840,585],[900,645]],[[900,645],[900,680],[880,700]],[[880,700],[880,720],[840,760]]]},{"id":"gj","name":"Gyeongui–Jungang Line","ko":"경의중앙선","badge":"GJ","color":"#77C4A3","text":"#0B2A22","seq":["digital-media-city","hongik-univ","gongdeok","yongsan","ichon","oksu","wangsimni","cheongnyangni"],"edges":[{"km":3.1,"min":6,"stops":2},{"km":2.7,"min":5,"stops":2},{"km":3.3,"min":6,"stops":2},{"km":1.9,"min":4,"stops":1},{"km":5.0,"min":9,"stops":3},{"km":2.6,"min":5,"stops":2},{"km":2.4,"min":4,"stops":1}],"eg":[[[400,300],[410,310],[486,386],[486,414],[480,420]],[[480,420],[480,432],[533,432],[545,420]],[[545,420],[600,525]],[[600,525],[620,520]],[[620,520],[690,490]],[[690,490],[915,470],[965,420]],[[965,420],[965,240]]]},{"id":"suin","name":"Suin–Bundang Line","ko":"수인분당선","badge":"SB","color":"#F5A200","text":"#2B1D00","seq":["cheongnyangni","wangsimni","seoul-forest","gangnam-gu-office","seonjeongneung","seolleung","dogok","suseo"],"edges":[{"km":2.4,"min":4,"stops":1},{"km":1.8,"min":3,"stops":1},{"km":3.2,"min":6,"stops":2},{"km":1.4,"min":3,"stops":1},{"km":1.1,"min":2,"stops":1},{"km":2.0,"min":4,"stops":2},{"km":4.2,"min":8,"stops":4}],"eg":[[[965,240],[950,255],[950,405],[965,420]],[[965,420],[985,470]],[[985,470],[990,545]],[[990,545],[960,585]],[[960,585],[1020,645]],[[1020,645],[960,700]],[[960,700],[970,712],[1030,712],[1040,700]]]}],"arexAnchors":{"gimpo-airport":{"t1":4350,"t2":4950},"hongik-univ":{"t1":4650,"t2":5250},"gongdeok":{"t1":4650,"t2":5250},"seoul-station":{"t1":4750,"t2":5350}}}</script>
 <script>
 (function () {
   'use strict';
@@ -561,6 +580,9 @@
 
   var SVGNS = 'http://www.w3.org/2000/svg';
   var TRANSFER_MIN = 5;
+  var MAP_W = 1340, MAP_H = 840;
+  var FIT = { x: 28, y: 92, w: 1260, h: 712 };
+  var FIT_ASPECT = FIT.w / FIT.h;
 
   /* ------------------------------------------------------------------
      Graph + Dijkstra (state = station + current line)
@@ -654,7 +676,6 @@
      ------------------------------------------------------------------ */
   var BASE = { adult: 1550, youth: 900, child: 550 };
   var STEP = { adult: 100, youth: 80, child: 50 };
-  // fix floating point in distance steps
   function distanceFare(km, pax) {
     var fare = BASE[pax], step = STEP[pax];
     if (km > 10) fare += Math.ceil((Math.min(km, 50) - 10) / 5 - 1e-9) * step;
@@ -687,9 +708,7 @@
     function shinScaled(p) { return p === 'youth' ? Math.round(shinPct * 0.8) : p === 'child' ? Math.round(shinPct * 0.5) : shinPct; }
 
     if (airport) {
-      // stations in order visited
       var seq = [route.steps[0].from].concat(route.steps.map(function (s) { return s.to; }));
-      // T1 <-> T2 only
       if ((from === 'incheon-airport-t1' && to === 'incheon-airport-t2') || (from === 'incheon-airport-t2' && to === 'incheon-airport-t1')) {
         out.cards = { adult: 1000, youth: 800, child: 500 };
         out.note = 'AREX T1 ↔ T2 fare. A free terminal shuttle bus also runs between the two terminals.';
@@ -724,24 +743,23 @@
       });
       if (shinPct) out.note = 'Includes the Shinbundang separate fare (+₩' + shinPct.toLocaleString('en-US') + ' adult).';
     }
-    // early bird: 20% off the base fare portion (transit card only)
     out.fare = out.cards[pax];
     out.earlySave = 0;
     if (early) {
       out.earlySave = Math.round(BASE[pax] * 0.2);
       out.fare -= out.earlySave;
     }
-    // single-journey ticket: adult +100; youth pays adult single price; child same as card
-    var adultSingle = out.airport ? out.cards.adult + 100 : out.cards.adult + 100;
+    var adultSingle = out.cards.adult + 100;
     out.single = pax === 'adult' ? out.cards.adult + 100 : pax === 'youth' ? Math.max(adultSingle, 1650) : out.cards.child;
     return out;
   }
+  function baseFare(km, pax) { return distanceFare(km, pax); }
 
   /* ------------------------------------------------------------------
-     Map rendering
+     Map rendering (schematic diagram, key stations only + pan/zoom)
      ------------------------------------------------------------------ */
   var svg = document.getElementById('subwayMap');
-  var mapW = 1160, mapH = 645;
+  var viewport = document.getElementById('swMapViewport');
   function el(name, attrs, parent) {
     var n = document.createElementNS(SVGNS, name);
     for (var a in attrs) if (attrs.hasOwnProperty(a)) n.setAttribute(a, attrs[a]);
@@ -754,61 +772,196 @@
   var gStations = el('g', { 'class': 'sw-stations' }, svg);
   var gMarkers = el('g', { 'class': 'sw-markers', 'aria-hidden': 'true' }, svg);
 
-  // Han River ribbon (decorative)
-  el('path', { 'class': 'sw-river', d: 'M 1120 515 C 1030 512 975 540 900 552 C 830 563 760 585 700 585 C 640 585 600 560 560 550 C 515 538 470 512 415 500 C 385 493 355 488 330 486' }, gRiver);
-  var rl = el('text', { 'class': 'sw-river-label', x: 940, y: 578, transform: 'rotate(-4 940 578)' }, gRiver);
-  rl.textContent = 'HAN RIVER';
+  // Han River (decorative ribbon, west → east through the city centre)
+  el('path', { 'class': 'sw-bg-river', d: 'M -20 250 C 120 300 220 420 360 440 L 700 445 C 800 450 900 470 1000 455 C 1120 438 1240 420 1360 400' }, gRiver);
 
-  var lineGroup = {}, linePath = {};
-  DATA.lines.forEach(function (l) {
-    var pts = l.seq.map(function (id) { return S[id].x + ',' + S[id].y; }).join(' ');
-    var g = el('g', { 'data-line': l.id }, gLines);
-    var p = el('polyline', { 'class': 'sw-line', points: pts, stroke: l.color, 'stroke-width': 9.5, fill: 'none' }, g);
-    lineGroup[l.id] = g;
-    linePath[l.id] = p;
-    // station dots per line on non-interchange? handled in stations layer
+  var LINE_ORDER = ['gj', 'suin', 'sinbundang', 'arex', '9', '7', '6', '5', '4', '3', '1', '2'];
+  var lineGroup = {}, lineEls = {};
+  LINE_ORDER.forEach(function (id) {
+    var l = L[id];
+    if (!l) return;
+    var pts = [];
+    l.eg.forEach(function (seg) {
+      seg.forEach(function (p, i) {
+        if (pts.length && i === 0) return;
+        pts.push(p[0] + ',' + p[1]);
+      });
+    });
+    var g = el('g', { 'data-line': id }, gLines);
+    var casing = el('polyline', { 'class': 'sw-line-casing', points: pts.join(' ') }, g);
+    var line = el('polyline', { 'class': 'sw-line', points: pts.join(' '), stroke: l.color, 'stroke-width': 10, fill: 'none' }, g);
+    lineGroup[id] = g;
+    lineEls[id] = [casing, line];
   });
 
+  // Stations: only the `show` stations get a dot + label on the diagram.
+  var dragMoved = false;
   var stEls = {};
   DATA.stations.forEach(function (s) {
+    if (!s.show) return;
     var g = el('g', { 'class': 'sw-station', 'data-id': s.id, tabindex: '0', role: 'button', 'aria-label': s.en + ' (' + s.ko + '), ' + s.lines.map(function (id) { return L[id].name; }).join(', ') }, gStations);
     var title = el('title', {}, g);
     title.textContent = s.en + ' · ' + s.ko + ' — ' + s.lines.map(function (id) { return L[id].name; }).join(', ');
-    el('circle', { 'class': 'sw-st-hit', cx: s.x, cy: s.y, r: 15 }, g);
+    el('circle', { 'class': 'sw-st-hit', cx: s.x, cy: s.y, r: 18 }, g);
     var hub = s.lines.length > 1;
-    var dot = el('circle', { 'class': 'sw-st-dot' + (hub ? ' is-hub' : ''), cx: s.x, cy: s.y, r: hub ? 6.2 : 4.2 }, g);
-    if (!hub) dot.setAttribute('stroke', L[s.lines[0]].color);
+    var dot = el('circle', { 'class': 'sw-st-dot', cx: s.x, cy: s.y, r: hub ? 9 : 6.5, stroke: hub ? '#1B2446' : L[s.lines[0]].color, 'stroke-width': hub ? 3.2 : 3.6, fill: '#fff' }, g);
+    if (hub) el('circle', { 'class': 'sw-st-core', cx: s.x, cy: s.y, r: 2.6, fill: '#1B2446', 'pointer-events': 'none' }, g);
     var txt = el('text', { 'class': 'sw-st-label' + (hub ? ' is-hub' : ''), x: s.x + s.dx, y: s.y + s.dy, 'text-anchor': s.anchor }, g);
     txt.textContent = s.label;
-    g.addEventListener('click', function () { onStationClick(s.id); });
+    g.addEventListener('click', function () { if (dragMoved) return; onStationClick(s.id); });
     g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onStationClick(s.id); } });
     stEls[s.id] = { g: g, dot: dot, txt: txt };
   });
 
-  // legend
+  // legend + line focus
   var legend = document.getElementById('swLegend');
   var activeLine = null;
+  var legendButtons = {};
   DATA.lines.forEach(function (l) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'sw-legend-btn';
     b.setAttribute('data-line', l.id);
-    b.innerHTML = '<i style="background:' + l.color + '"></i>' + l.name + ' <span style="opacity:.65">' + l.ko + '</span>';
+    b.innerHTML = '<i style="background:' + l.color + '"></i>' + l.name;
     b.addEventListener('click', function () {
       activeLine = activeLine === l.id ? null : l.id;
       applyLineFocus();
     });
     legend.appendChild(b);
+    legendButtons[l.id] = b;
   });
   function applyLineFocus() {
-    DATA.lines.forEach(function (l) { linePath[l.id].classList.toggle('is-dim', !!activeLine && activeLine !== l.id); });
-    Array.prototype.forEach.call(legend.children, function (b) { b.classList.toggle('is-active', b.getAttribute('data-line') === activeLine); });
+    LINE_ORDER.forEach(function (id) {
+      if (!lineEls[id]) return;
+      lineEls[id].forEach(function (elm) { elm.classList.toggle('is-dim', !!activeLine && activeLine !== id); });
+    });
+    DATA.lines.forEach(function (l) { if (legendButtons[l.id]) legendButtons[l.id].classList.toggle('is-active', l.id === activeLine); });
     DATA.stations.forEach(function (s) {
+      if (!stEls[s.id]) return;
       var on = !activeLine || s.lines.indexOf(activeLine) >= 0;
       stEls[s.id].g.classList.toggle('is-dim', !on);
       stEls[s.id].txt.classList.toggle('is-dim', !on);
     });
   }
+
+  /* ------------------------------------------------------------------
+     Pan & zoom (viewBox based)
+     ------------------------------------------------------------------ */
+  var vb = { x: FIT.x, y: FIT.y, w: FIT.w, h: FIT.h };
+  var MIN_W = 300;
+  function applyVB() {
+    svg.setAttribute('viewBox', vb.x.toFixed(1) + ' ' + vb.y.toFixed(1) + ' ' + vb.w.toFixed(1) + ' ' + vb.h.toFixed(1));
+  }
+  function clampVB() {
+    vb.w = Math.max(MIN_W, Math.min(FIT.w, vb.w));
+    vb.h = vb.w / FIT_ASPECT;
+    vb.x = Math.max(0, Math.min(MAP_W - vb.w, vb.x));
+    vb.y = Math.max(0, Math.min(MAP_H - vb.h, vb.y));
+  }
+  function setVB(n) { vb.x = n.x; vb.y = n.y; vb.w = n.w; vb.h = n.w / FIT_ASPECT; clampVB(); applyVB(); }
+  function defaultVB() {
+    var cw = viewport.clientWidth || 1000;
+    if (cw < 640) {
+      // Phones: open zoomed into the city centre so labels are readable right away
+      var w = 470, h = w / FIT_ASPECT;
+      return { x: 700 - w / 2, y: 395 - h / 2, w: w, h: h };
+    }
+    return { x: FIT.x, y: FIT.y, w: FIT.w, h: FIT.h };
+  }
+  function resetView() { setVB(defaultVB()); }
+  function clientToWorld(cx, cy) {
+    var ctm = svg.getScreenCTM();
+    if (!ctm) return { x: vb.x + vb.w / 2, y: vb.y + vb.h / 2 };
+    var pt = svg.createSVGPoint();
+    pt.x = cx; pt.y = cy;
+    var p = pt.matrixTransform(ctm.inverse());
+    return { x: p.x, y: p.y };
+  }
+  function zoomAt(cx, cy, factor) {
+    var p = clientToWorld(cx, cy);
+    var fx = (p.x - vb.x) / vb.w, fy = (p.y - vb.y) / vb.h;
+    var nw = Math.max(MIN_W, Math.min(FIT.w, vb.w / factor));
+    var nh = nw / FIT_ASPECT;
+    vb.w = nw; vb.h = nh;
+    vb.x = p.x - fx * nw;
+    vb.y = p.y - fy * nh;
+    clampVB(); applyVB();
+  }
+  svg.addEventListener('wheel', function (ev) {
+    ev.preventDefault();
+    var f = Math.exp(-ev.deltaY * 0.0015);
+    zoomAt(ev.clientX, ev.clientY, f);
+  }, { passive: false });
+
+  var pointers = {}, dragStart = null, lastPinch = null;
+  svg.addEventListener('pointerdown', function (ev) {
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var ids = Object.keys(pointers);
+    if (ids.length === 1) {
+      dragStart = { x: ev.clientX, y: ev.clientY, vx: vb.x, vy: vb.y };
+      dragMoved = false;
+    } else if (ids.length === 2) {
+      lastPinch = null;
+      // capture both fingers once a pinch begins so dragging outside the map keeps working
+      ids.forEach(function (id) { try { svg.setPointerCapture(+id); } catch (e) {} });
+    }
+  });
+  svg.addEventListener('pointermove', function (ev) {
+    if (!pointers[ev.pointerId]) return;
+    var prev = pointers[ev.pointerId];
+    var cur = { x: ev.clientX, y: ev.clientY };
+    pointers[ev.pointerId] = cur;
+    var ids = Object.keys(pointers);
+    if (ids.length >= 2) {
+      var a = pointers[ids[0]], b = pointers[ids[1]];
+      var dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (lastPinch && lastPinch.dist > 0 && dist > 0) {
+        zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, dist / lastPinch.dist);
+        dragMoved = true;
+      }
+      lastPinch = { dist: dist };
+      return;
+    }
+    if (dragStart) {
+      var dx = cur.x - dragStart.x, dy = cur.y - dragStart.y;
+      if (!dragMoved && Math.hypot(dx, dy) > 5) {
+        dragMoved = true;
+        viewport.classList.add('is-dragging');
+        try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
+      }
+      if (dragMoved) {
+        var ctm = svg.getScreenCTM();
+        var sc = ctm ? ctm.a : 1;
+        vb.x = dragStart.vx - dx / sc;
+        vb.y = dragStart.vy - dy / sc;
+        clampVB(); applyVB();
+      }
+    }
+  });
+  function endPointer(ev) {
+    delete pointers[ev.pointerId];
+    var ids = Object.keys(pointers);
+    if (ids.length < 2) lastPinch = null;
+    if (ids.length === 0) {
+      dragStart = null;
+      viewport.classList.remove('is-dragging');
+      if (dragMoved) setTimeout(function () { dragMoved = false; }, 80);
+    }
+  }
+  svg.addEventListener('pointerup', endPointer);
+  svg.addEventListener('pointercancel', endPointer);
+  svg.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse' && !dragStart) delete pointers[ev.pointerId]; });
+
+  document.getElementById('swZoomIn').addEventListener('click', function () {
+    var r = svg.getBoundingClientRect();
+    zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.35);
+  });
+  document.getElementById('swZoomOut').addEventListener('click', function () {
+    var r = svg.getBoundingClientRect();
+    zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.35);
+  });
+  document.getElementById('swZoomReset').addEventListener('click', resetView);
 
   /* ------------------------------------------------------------------
      State, controls, presets, URL params
@@ -819,30 +972,22 @@
   var fromList = document.getElementById('swFromList');
   var toList = document.getElementById('swToList');
 
-  var PRESETS = [
-    ['incheon-airport-t1', 'myeongdong'],
-    ['seoul-station', 'hongik-univ'],
-    ['myeongdong', 'seongsu'],
-    ['hongik-univ', 'gangnam'],
-    ['gyeongbokgung', 'itaewon']
-  ];
-
   function norm(s) { return (s || '').toLowerCase().replace(/[\s·'’\-()]/g, ''); }
   function displayName(s) { return s.en + ' (' + s.ko + ')'; }
+  function shortName(id) { return id === 'seoul-station' ? 'Seoul Stn' : (S[id].label || S[id].en); }
 
   function initCombobox(input, list, which) {
     var items = [], active = -1;
     function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; }
     function open() {
       var q = norm(input.value);
-      // if input equals selected station display, show all when focused? show matching otherwise
       items = DATA.stations.filter(function (s) {
         if (!q) return true;
         return norm(s.en).indexOf(q) >= 0 || norm(s.ko).indexOf(q) >= 0 || norm(s.id).indexOf(q) >= 0;
       }).sort(function (a, b) { return a.en.localeCompare(b.en); });
       list.innerHTML = '';
       if (!items.length) { list.hidden = true; return; }
-      items.forEach(function (s, i) {
+      items.forEach(function (s) {
         var li = document.createElement('li');
         li.setAttribute('role', 'option');
         li.setAttribute('data-id', s.id);
@@ -883,7 +1028,6 @@
     });
     input.addEventListener('blur', function () { setTimeout(close, 120); });
     input.addEventListener('blur', function () {
-      // if text no longer matches selected station, sync display
       setTimeout(function () {
         if (which === 'from' && state.from && norm(input.value) !== norm(displayName(S[state.from]))) {
           if (norm(input.value) === '') { state.from = null; render(); }
@@ -942,7 +1086,7 @@
       state.from = parts[0]; state.to = parts[1];
       setStation('from', state.from); setStation('to', state.to);
       render();
-      document.querySelector('.sw-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelector('.sw-app').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
@@ -979,7 +1123,6 @@
   var lastRoute = null, lastLegs = null;
 
   function render() {
-    // URL params
     try {
       var p = new URLSearchParams(location.search);
       if (state.from) p.set('from', state.from); else p.delete('from');
@@ -987,7 +1130,6 @@
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p.toString() : '') + location.hash);
     } catch (e) {}
 
-    // preset active state
     document.querySelectorAll('#swPresets .sw-chip').forEach(function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-from') === state.from && b.getAttribute('data-to') === state.to);
     });
@@ -999,7 +1141,7 @@
 
     if (!state.from || !state.to) {
       lastRoute = null;
-      summary.innerHTML = '<div class="sw-empty">' + (state.from ? '<b>' + S[state.from].en + '</b> selected as <b>From</b>. Now tap a second station for <b>To</b> — or search above.' : 'Pick a start and destination station on the map — or choose a popular route above.') + '</div>';
+      summary.innerHTML = '<div class="sw-empty">' + (state.from ? '<b>' + S[state.from].en + '</b> selected as <b>From</b>. Now choose a <b>To</b> station — tap the map or search above.' : 'Choose a <b>From</b> and <b>To</b> station — tap two stations on the map, search above, or pick a popular route.') + '</div>';
       legsBox.innerHTML = '<p class="sw-fine">Your route, transfers and every stop will appear here.</p>';
       fareBox.innerHTML = '<p class="sw-fine">Fare shows here once you pick two stations. Adult T-money base fare is ₩1,550 for 10 km.</p>';
       updateStationMarks();
@@ -1026,17 +1168,20 @@
     var fi = fareInfo(route, state.from, state.to, state.pax, state.early);
     lastRoute = route; lastLegs = legs;
 
-    var transferStations = legs.filter(function (l) { return l.kind === 'transfer'; }).map(function (l) { return S[l.station].en; });
+    var transferStations = legs.filter(function (l) { return l.kind === 'transfer'; }).map(function (l) { return shortName(l.station); });
     var paxLabel = { adult: 'Adult', youth: 'Youth (13–18)', child: 'Child (6–12)' }[state.pax];
+    var transferHTML = route.transfers
+      ? route.transfers + ' transfer' + (route.transfers > 1 ? 's' : '') + ' <small>(' + transferStations.join(', ') + ')</small>'
+      : 'direct';
 
     summary.innerHTML =
-      '<div class="sw-sum-grid">' +
-        '<div class="sw-stat"><span>Travel time</span><strong>' + route.min + ' min</strong><small>' + (route.transfers ? 'incl. ' + route.transfers + ' transfer' + (route.transfers > 1 ? 's' : '') + ' (' + (route.transfers * TRANSFER_MIN) + ' min)' : 'direct, no transfer') + '</small></div>' +
-        '<div class="sw-stat is-fare"><span>' + paxLabel + ' · T-money</span><strong>₩' + fmtNum(fi.fare) + '</strong><small>' + (state.early ? 'early-bird −₩' + fmtNum(fi.earlySave) + ' applied' : 'single ticket ₩' + fmtNum(fi.single) + ' + ₩500 deposit') + '</small></div>' +
-        '<div class="sw-stat"><span>Stops / distance</span><strong>' + route.stops + ' stops</strong><small>' + route.km.toFixed(1) + ' km</small></div>' +
-        '<div class="sw-stat"><span>Transfers</span><strong>' + route.transfers + '</strong><small>' + (transferStations.length ? 'at ' + transferStations.join(', ') : 'same line') + '</small></div>' +
+      '<div class="sw-sum-line">' +
+        '<span class="sw-sum-item">' + route.min + ' min</span><span class="sw-sum-sep">·</span>' +
+        '<span class="sw-sum-item sw-sum-fare">₩' + fmtNum(fi.fare) + '</span><span class="sw-sum-sep">·</span>' +
+        '<span class="sw-sum-item">' + transferHTML + '</span><span class="sw-sum-sep">·</span>' +
+        '<span class="sw-sum-item">' + route.stops + ' stops</span>' +
       '</div>' +
-      '<p class="sw-sum-note"><b>' + S[state.from].en + ' → ' + S[state.to].en + '</b> · ' + legs.filter(function (l) { return l.kind === 'ride'; }).map(function (l) { return L[l.line].name; }).join(' → ') + (fi.note ? ' · ' + fi.note : '') + '</p>';
+      '<p class="sw-sum-route"><b>' + S[state.from].en + ' → ' + S[state.to].en + '</b> · ' + legs.filter(function (l) { return l.kind === 'ride'; }).map(function (l) { return L[l.line].name; }).join(' → ') + ' · ' + paxLabel + ' T-money' + (state.early ? ' · early bird' : '') + ' · ' + route.km.toFixed(1) + ' km' + (fi.note ? ' · ' + fi.note : '') + '</p>';
 
     // route details
     var html = '';
@@ -1071,10 +1216,7 @@
       '<div class="sw-alert"><b>Tap out every time.</b> Since March 7, 2026, forgetting to tap your card on the exit reader adds the basic fare (₩1,550 adult) to your next subway ride.</div>';
 
     if (fi.airport) {
-      var t1 = state.from === 'incheon-airport-t1' || state.to === 'incheon-airport-t1';
-      var t2 = state.from === 'incheon-airport-t2' || state.to === 'incheon-airport-t2';
-      var isT1 = t1 && !t2;
-      fareHtml += '<div class="sw-alt"><b>AREX Express alternative:</b> non-stop Incheon Airport ↔ Seoul Station, ₩13,000 adult (₩9,500 child), 43 min from T1 / 51 min from T2. It needs a separate ticket or QR code — T-money and the Climate Card cannot be used on the Express. ' + (state.express ? 'From Seoul Station, allow about 5–10 min to transfer to Line 1 or Line 4.' : 'Tick “Show AREX Express alternative” above to keep this comparison visible.') + '</div>';
+      fareHtml += '<div class="sw-alt"><b>AREX Express alternative:</b> non-stop Incheon Airport ↔ Seoul Station, ₩13,000 adult (₩9,500 child), 43 min from T1 / 51 min from T2. It needs a separate ticket or QR code — T-money and the Climate Card cannot be used on the Express. ' + (state.express ? 'From Seoul Station, allow about 5–10 min to transfer to Line 1 or Line 4.' : 'Tick “Show AREX Express (₩13,000) alternative” above to keep this comparison visible.') + '</div>';
     }
     if (fi.usedShin) {
       fareHtml += '<div class="sw-alt"><b>Shinbundang Line:</b> a separate fare applies on top of the distance fare — ₩700 for Sinsa–Gangnam, ₩1,000 for Gangnam–Pangyo/Jeongja, or ₩1,700 when both sections are ridden. The Climate Card short-term pass is not valid on this line.</div>';
@@ -1093,54 +1235,72 @@
     gMarkers.innerHTML = '';
     DATA.stations.forEach(function (s) {
       var e = stEls[s.id];
-      e.g.classList.remove('is-origin', 'is-dest', 'is-onroute');
+      if (e) e.g.classList.remove('is-origin', 'is-dest', 'is-onroute');
     });
   }
   function updateStationMarks() {
     if (state.from && stEls[state.from]) stEls[state.from].g.classList.add('is-origin');
     if (state.to && stEls[state.to]) stEls[state.to].g.classList.add('is-dest');
   }
+
+  // Sub-polyline of a line between two stations, following bends (via points)
+  function edgeRun(l, from, to) {
+    var seq = l.seq;
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i] !== from) continue;
+      for (var j = i + 1; j < seq.length; j++) if (seq[j] === to) return { a: i, b: j };
+      for (var k = i - 1; k >= 0; k--) if (seq[k] === to) return { a: i, b: k };
+    }
+    return null;
+  }
+  function legPoints(lineId, from, to) {
+    var l = L[lineId], run = edgeRun(l, from, to);
+    if (!run) return [];
+    var pts = [];
+    if (run.a < run.b) {
+      for (var e = run.a; e < run.b; e++) {
+        l.eg[e].forEach(function (p, idx) { if (pts.length && idx === 0) return; pts.push(p); });
+      }
+    } else {
+      for (var e2 = run.a - 1; e2 >= run.b; e2--) {
+        var seg = l.eg[e2];
+        for (var q = seg.length - 1; q >= 0; q--) { if (pts.length && q === seg.length - 1) continue; pts.push(seg[q]); }
+      }
+    }
+    return pts;
+  }
+
   function drawHighlight(legs) {
     gHigh.innerHTML = '';
     gMarkers.innerHTML = '';
     var onRoute = {};
-    var prevSt = null;
+    var runs = [];
     legs.forEach(function (lg) {
       if (lg.kind === 'ride') {
-        var line = L[lg.line];
-        // draw each station-to-station hop along the line sequence
-        for (var i = 0; i < lg.stations.length; i++) {
-          var sid = lg.stations[i];
-          onRoute[sid] = true;
-          if (i > 0) {
-            var a = S[lg.stations[i - 1]], b = S[sid];
-            el('line', { 'class': 'sw-route-casing', x1: a.x, y1: a.y, x2: b.x, y2: b.y }, gHigh);
-          }
-        }
-        // main route stroke on top (from first to last, per-station segments)
-        for (var j = 1; j < lg.stations.length; j++) {
-          var a2 = S[lg.stations[j - 1]], b2 = S[lg.stations[j]];
-          el('line', { 'class': 'sw-route-line', x1: a2.x, y1: a2.y, x2: b2.x, y2: b2.y, stroke: '#E31837' }, gHigh);
-        }
+        lg.stations.forEach(function (id) { onRoute[id] = true; });
+        var pts = legPoints(lg.line, lg.from, lg.to);
+        if (pts.length > 1) runs.push(pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '));
       } else {
-        // transfer: draw small ring at transfer station
-        var t = S[lg.station];
         onRoute[lg.station] = true;
-        el('circle', { cx: t.x, cy: t.y, r: 10, fill: 'none', stroke: '#1B2446', 'stroke-width': 2.5, 'stroke-dasharray': '3 3' }, gHigh);
+        var t = S[lg.station];
+        el('circle', { cx: t.x, cy: t.y, r: 12, fill: 'none', stroke: '#1B2446', 'stroke-width': 2.5, 'stroke-dasharray': '3 3' }, gHigh);
       }
     });
+    runs.forEach(function (ptstr) {
+      el('polyline', { 'class': 'sw-route-casing', points: ptstr }, gHigh);
+      el('polyline', { 'class': 'sw-route-line', points: ptstr }, gHigh);
+    });
     Object.keys(onRoute).forEach(function (id) { if (stEls[id]) stEls[id].g.classList.add('is-onroute'); });
-    // A / B markers
     if (state.from) {
       var a = S[state.from];
       var mg = el('g', { 'class': 'sw-marker' }, gMarkers);
-      el('circle', { cx: a.x, cy: a.y, r: 11 }, mg);
+      el('circle', { cx: a.x, cy: a.y, r: 12 }, mg);
       var tx = el('text', { x: a.x, y: a.y + 0.5 }, mg); tx.textContent = 'A';
     }
     if (state.to) {
       var b = S[state.to];
       var mg2 = el('g', { 'class': 'sw-marker is-dest' }, gMarkers);
-      el('circle', { cx: b.x, cy: b.y, r: 11 }, mg2);
+      el('circle', { cx: b.x, cy: b.y, r: 12 }, mg2);
       var tx2 = el('text', { x: b.x, y: b.y + 0.5 }, mg2); tx2.textContent = 'B';
     }
   }
@@ -1150,8 +1310,8 @@
      ------------------------------------------------------------------ */
   initCombobox(fromInput, fromList, 'from');
   initCombobox(toInput, toList, 'to');
+  resetView();
 
-  // URL params ?from=&to=
   try {
     var params = new URLSearchParams(location.search);
     var f = params.get('from'), t = params.get('to');
