@@ -46,6 +46,88 @@
   }
 
   /* ------------------------------------------------------------------------
+     0) Tool tabs: compact tabbed tools hub + deep links
+        (#transit #tax #order #planner #checklist open their own tab)
+     ------------------------------------------------------------------------ */
+
+  var TOOL_IDS = ['transit', 'tax', 'order', 'planner', 'checklist'];
+
+  function initToolTabs() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tool-tab]'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[data-tool-panel]'));
+    if (!tabs.length || !panels.length) return;
+
+    function idFromHash(hash) {
+      var h = String(hash || '').replace(/^#/, '');
+      return TOOL_IDS.indexOf(h) !== -1 ? h : null;
+    }
+
+    function activate(id, opts) {
+      if (TOOL_IDS.indexOf(id) === -1) id = TOOL_IDS[0];
+      panels.forEach(function (p) {
+        var on = p.getAttribute('data-tool-panel') === id;
+        p.classList.toggle('is-active', on);
+        if (on) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
+      });
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-tool-tab') === id;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      opts = opts || {};
+      if (opts.focus) {
+        for (var i = 0; i < tabs.length; i++) {
+          if (tabs[i].getAttribute('data-tool-tab') === id) { tabs[i].focus(); break; }
+        }
+      }
+      if (opts.scroll) {
+        var target = document.getElementById(id) || document.getElementById('tools');
+        if (target) target.scrollIntoView({ behavior: opts.smooth ? 'smooth' : 'auto', block: 'start' });
+      }
+      if (opts.hash) {
+        try { history.replaceState(null, '', '#' + id); } catch (e) { /* ignore */ }
+      }
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () {
+        activate(tab.getAttribute('data-tool-tab'), { hash: true });
+      });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          activate(next.getAttribute('data-tool-tab'), { focus: true, hash: true });
+        }
+      });
+    });
+
+    // In-page links to a tool (hero chips, guide cards, footer, checklist CTAs, planner results)
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = idFromHash(a.getAttribute('href'));
+      if (!id) return;
+      e.preventDefault();
+      try { history.pushState(null, '', '#' + id); } catch (err) { /* ignore */ }
+      activate(id, { scroll: true, smooth: true });
+    });
+
+    window.addEventListener('hashchange', function () {
+      var id = idFromHash(location.hash);
+      if (id) activate(id, { scroll: true });
+    });
+
+    var initial = idFromHash(location.hash);
+    if (initial) activate(initial, { scroll: true });
+  }
+
+  /* ------------------------------------------------------------------------
      1) Guide hub: category filter + live search (+ ?q= search landing)
      ------------------------------------------------------------------------ */
 
@@ -1474,6 +1556,7 @@
      ------------------------------------------------------------------------ */
 
   function init() {
+    initToolTabs();
     initGuideHub();
     initTransit();
     initTax();

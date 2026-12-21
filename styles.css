@@ -1594,3 +1594,219 @@ table.cmp { width: 100%; min-width: 640px; border-collapse: collapse; font-size:
   font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; border-radius: var(--radius);
 }
 .subway-promo:hover em { background: var(--tb-red); color: #fff; }
+
+/* ==========================================================================
+   V4 — SIMPLE · COMPACT HUB
+   Applies only to pages with <body class="page-hub"> (index, about, community,
+   privacy). subway.html has no page-hub class, so its layout stays untouched.
+   ========================================================================== */
+
+body.page-hub { font-size: 15px; line-height: 1.5; }
+body.page-hub .site-header-inner { min-height: 50px; }
+body.page-hub .site-nav-link { padding: 15px 13px 12px; }
+body.page-hub .wrap { padding: 14px 16px 40px; }
+
+/* ---------- Compact hero ---------- */
+body.page-hub .hero { padding: 24px 20px 20px; }
+body.page-hub .tri-mark { width: 40px; height: 40px; margin-bottom: 10px; }
+body.page-hub .hero-kicker { margin-bottom: 4px; }
+body.page-hub .hero-title { margin-bottom: 8px; font-size: clamp(30px, 4.6vw, 42px); }
+body.page-hub .hero-tagline { max-width: 620px; margin-bottom: 14px; font-size: 14px; line-height: 1.55; }
+body.page-hub .hero-actions { gap: 8px 12px; }
+body.page-hub .btn-blog { padding: 9px 16px; font-size: 11.5px; }
+body.page-hub .quick-start { margin-top: 16px; gap: 8px; }
+body.page-hub .qs-chip { min-height: 42px; padding: 8px 12px; gap: 9px; font-size: 12px; }
+body.page-hub .hero-note { margin: 10px 0 0; font-size: 10.5px; }
+
+/* ---------- Compact sections ---------- */
+body.page-hub .portal-section { margin-top: 22px; }
+body.page-hub .section-head { margin-bottom: 10px; }
+body.page-hub .section-head-row { margin-bottom: 10px; }
+body.page-hub .section-head .eyebrow, body.page-hub .section-head-row .eyebrow { margin-bottom: 4px; font-size: 10px; }
+body.page-hub .section-title { margin-bottom: 4px; padding-bottom: 6px; font-size: clamp(20px, 2.6vw, 25px); }
+body.page-hub .section-lead { max-width: 760px; margin-top: 4px; font-size: 13px; line-height: 1.5; }
+body.page-hub .section-more { padding: 6px 10px; font-size: 10.5px; }
+
+/* ---------- Compact offer cards (most booked + essentials) ---------- */
+body.page-hub .offer-grid { gap: 8px; }
+body.page-hub .offer-card { padding: 12px 13px 10px; }
+body.page-hub .offer-card-lg { padding: 14px 15px 12px; }
+body.page-hub .offer-title { margin: 3px 0 2px; font-size: 13.5px; }
+body.page-hub .offer-card-lg .offer-title { font-size: 15px; }
+body.page-hub .offer-desc { font-size: 11.5px; line-height: 1.4; }
+body.page-hub .offer-card-lg .offer-desc { font-size: 12px; line-height: 1.45; }
+body.page-hub .offer-value { margin-top: 5px; padding-top: 5px; font-size: 10px; }
+body.page-hub .offer-card-lg .offer-value { font-size: 10.5px; }
+body.page-hub .offer-cta { padding-top: 7px; font-size: 10.5px; }
+body.page-hub .offer-card-lg .offer-cta { padding-top: 8px; font-size: 11px; }
+body.page-hub .offer-group-label { margin: 12px 0 6px; font-size: 11px; }
+body.page-hub .affiliate-note { font-size: 10px; line-height: 1.45; }
+body.page-hub .portal-section > .affiliate-note { margin-top: 8px; }
+
+/* ---------- Compact start-here cards ---------- */
+body.page-hub .start-grid { gap: 8px; }
+body.page-hub .start-card { padding: 14px 14px 12px; }
+body.page-hub .start-title { margin: 3px 0 4px; font-size: 15.5px; }
+body.page-hub .start-desc { margin-bottom: 8px; font-size: 12px; line-height: 1.45; }
+body.page-hub .start-offers { gap: 4px; margin-bottom: 7px; }
+body.page-hub .pill-offer { padding: 4px 7px; font-size: 10px; }
+body.page-hub .start-links { gap: 5px; }
+body.page-hub .start-link { padding: 7px 9px; font-size: 11.5px; }
+
+/* ---------- Compact guide hub ---------- */
+body.page-hub .guide-toolbar { margin-bottom: 6px; }
+body.page-hub .filter-chip { padding: 6px 10px; font-size: 11.5px; }
+body.page-hub .guide-search { padding: 8px 12px 8px 32px; font-size: 12.5px; }
+body.page-hub .guide-count { margin: 0 0 8px; font-size: 11px; }
+body.page-hub .guide-grid { gap: 8px; }
+body.page-hub .guide-card { padding: 13px 16px 11px; }
+body.page-hub .guide-title { margin: 6px 0 5px; font-size: 15.5px; line-height: 1.3; }
+body.page-hub .guide-summary {
+  margin: 0 0 10px; padding-left: 10px; border-left: 3px solid var(--tb-red);
+  font-size: 12.5px; line-height: 1.45; color: var(--tb-muted);
+}
+body.page-hub .guide-actions { gap: 5px; padding-top: 8px; }
+body.page-hub .guide-read-link { padding: 6px 10px; font-size: 10.5px; }
+body.page-hub .mini-offer, body.page-hub .mini-tool { padding: 5px 8px; font-size: 10.5px; }
+
+/* ---------- Compact community Q&A preview ---------- */
+body.page-hub .community-preview-grid { gap: 8px; }
+body.page-hub .preview-card { padding: 12px 13px 10px; }
+body.page-hub .preview-title { margin: 4px 0 4px; font-size: 14px; }
+body.page-hub .preview-answer { margin-top: 6px; padding-top: 6px; font-size: 11px; }
+body.page-hub .preview-actions { margin-top: 10px; gap: 6px; }
+
+/* ---------- Tools: tab bar + one visible panel ---------- */
+.tool-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.tool-tab {
+  appearance: none; display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 12px; background: #fff; border: 1px solid #fff; border-radius: var(--radius);
+  box-shadow: var(--shadow-soft); color: var(--tb-navy);
+  font: inherit; font-size: 11.5px; font-weight: 800; letter-spacing: .04em;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.tool-tab span { font-size: 10px; font-weight: 800; letter-spacing: .08em; color: var(--tb-red); }
+.tool-tab em { font-style: normal; color: var(--tb-red); }
+.tool-tab:hover { border-color: var(--tb-navy); color: var(--tb-navy); }
+.tool-tab.is-active {
+  background: var(--tb-navy); border-color: var(--tb-navy); color: #fff;
+  box-shadow: inset 0 -3px 0 var(--tb-red), var(--shadow-soft);
+}
+.tool-tab.is-active span, .tool-tab.is-active em { color: var(--tb-red-soft); }
+.tool-tab-link { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .5); color: #fff; box-shadow: none; }
+.tool-tab-link span, .tool-tab-link em { color: var(--tb-red-soft); }
+.tool-tab-link:hover { background: #fff; border-color: #fff; color: var(--tb-navy); }
+.tool-tab-link:hover span, .tool-tab-link:hover em { color: var(--tb-red); }
+
+.tool-panel[hidden] { display: none; }
+body.page-hub .tool-panel .tool-card { padding: 20px 24px 22px; }
+body.page-hub .tool-panel .eyebrow { margin-bottom: 4px; font-size: 10px; }
+body.page-hub .tool-panel .tool-title { margin-bottom: 6px; padding-bottom: 7px; font-size: clamp(18px, 2.3vw, 22px); }
+body.page-hub .tool-panel .tool-desc { margin-bottom: 14px; font-size: 13px; line-height: 1.5; }
+body.page-hub .tool-panel .tool-grid, body.page-hub .tool-panel .planner-grid { gap: 20px; }
+body.page-hub .controls, body.page-hub .results-col, body.page-hub .results { gap: 12px; }
+body.page-hub .tool-panel .chk-groups { gap: 10px; }
+body.page-hub .tool-panel .chk-group { padding: 10px 12px 8px; }
+body.page-hub .tool-panel .chk-list { gap: 4px; }
+body.page-hub .tool-panel .chk-item { padding: 6px 8px; }
+body.page-hub .tool-panel .chk-label small { font-size: 10.5px; line-height: 1.4; }
+body.page-hub .tool-panel .chk-cta { margin: 2px 0 0 26px; font-size: 10.5px; }
+body.page-hub .tool-panel .chk-top { margin-bottom: 12px; }
+body.page-hub .tool-panel .day-card { padding: 13px 15px 12px 18px; }
+body.page-hub .tool-panel .rec { padding: 18px 20px 18px 24px; }
+body.page-hub .tool-panel .rec ul { margin-top: 10px; gap: 6px; }
+body.page-hub .tool-panel .order-preview { padding: 18px 18px 16px; }
+
+/* Folded note cards inside tools */
+.note-fold { padding: 0; box-shadow: var(--shadow-soft); }
+.note-fold > summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 12px 16px; font-size: 12.5px; font-weight: 800; color: var(--tb-navy);
+}
+.note-fold > summary::-webkit-details-marker { display: none; }
+.note-fold > summary::after { content: "+"; flex: none; font-size: 18px; line-height: 1; color: var(--tb-red); }
+.note-fold[open] > summary::after { content: "−"; }
+body.page-hub .note-fold ul { margin: 0; padding: 0 16px 14px 30px; gap: 5px; font-size: 12px; line-height: 1.5; }
+
+/* Compact extras under each tool tab */
+body.page-hub .tool-panel .panel-extras { margin-top: 10px; gap: 10px; }
+body.page-hub .tool-panel .extras-card { padding: 12px 14px; }
+body.page-hub .extras-title { margin-bottom: 4px; font-size: 10px; }
+body.page-hub .guide-link { padding: 7px 0; }
+body.page-hub .guide-link strong { font-size: 12px; }
+body.page-hub .guide-link span { font-size: 10px; }
+body.page-hub .affiliate-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; margin-top: 6px; }
+body.page-hub .affiliate-card { padding: 8px 10px; }
+body.page-hub .affiliate-tag { font-size: 9px; }
+body.page-hub .affiliate-card strong { font-size: 12px; }
+body.page-hub .affiliate-desc { font-size: 10.5px; }
+
+/* ---------- FAQ: 2-column folded accordions ---------- */
+body.page-hub .faq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-items: start; }
+body.page-hub .faq-item { border-top-width: 3px; box-shadow: var(--shadow-soft); }
+body.page-hub .faq-item summary { padding: 11px 14px; font-size: 13px; }
+body.page-hub .faq-item summary::after { font-size: 18px; }
+body.page-hub .faq-a { padding: 0 14px 12px; font-size: 12.5px; line-height: 1.55; }
+
+/* ---------- Compact footer ---------- */
+body.page-hub .site-footer { margin-top: 28px; padding: 26px 20px 18px; }
+body.page-hub .footer-brand strong { font-size: 15px; }
+body.page-hub .footer-brand p { font-size: 12px; line-height: 1.55; }
+body.page-hub .footer-list { gap: 4px; }
+body.page-hub .footer-list a { font-size: 11.5px; }
+body.page-hub .footer-legal { margin-top: 14px; padding-top: 12px; font-size: 10.5px; line-height: 1.55; }
+
+/* ---------- Compact sub pages (about / privacy) ---------- */
+body.page-hub .mini-hero { padding: 24px 20px 18px; }
+body.page-hub .mini-hero .hero-title { margin-bottom: 4px; font-size: clamp(26px, 3.4vw, 32px); }
+body.page-hub .mini-hero .hero-tagline { font-size: 13.5px; }
+body.page-hub .page-card { padding: 22px 26px 24px; }
+body.page-hub .prose { max-width: 880px; font-size: 14px; line-height: 1.6; }
+body.page-hub .prose h2 { margin: 1.35em 0 .5em; padding-bottom: 6px; font-size: 19px; }
+body.page-hub .prose p { margin: .5em 0 .8em; }
+body.page-hub .prose ul, body.page-hub .prose ol { margin: .4em 0 .8em; }
+body.page-hub .prose li { margin-bottom: .3em; }
+body.page-hub .prose .updated { margin-bottom: 12px; font-size: 11px; }
+body.page-hub .prose .tool-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: .7em 0 .9em; }
+body.page-hub .prose .tool-links a { padding: 8px 10px; }
+body.page-hub .prose .tool-links strong { font-size: 13px; }
+body.page-hub .prose .tool-links span { font-size: 11.5px; line-height: 1.4; }
+body.page-hub .prose details.fold { margin: .6em 0; padding: 0; border: 1px solid var(--tb-line); border-radius: var(--radius); background: #fff; }
+body.page-hub .prose details.fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 13px; font-size: 12.5px; font-weight: 800; color: var(--tb-navy); }
+body.page-hub .prose details.fold > summary::-webkit-details-marker { display: none; }
+body.page-hub .prose details.fold > summary::after { content: "+"; font-size: 18px; line-height: 1; color: var(--tb-red); }
+body.page-hub .prose details.fold[open] > summary::after { content: "−"; }
+body.page-hub .prose details.fold > .fold-body { padding: 0 13px 12px; }
+
+/* ---------- Compact community page ---------- */
+body.page-hub .community-wrap { padding-top: 12px; }
+body.page-hub .community-panel { padding: 18px 20px 20px; }
+body.page-hub .community-widget { padding: 14px 14px 12px; }
+body.page-hub .community-widget-title { margin-bottom: 8px; padding-bottom: 6px; font-size: 15px; }
+body.page-hub .essentials-card { padding: 8px 10px 8px 11px; }
+body.page-hub .essentials-title { font-size: 12.5px; }
+body.page-hub .essentials-desc { font-size: 10.5px; line-height: 1.4; }
+body.page-hub .community-tips { gap: 5px; font-size: 12px; line-height: 1.45; }
+body.page-hub .community-links a { padding: 7px 2px; font-size: 12px; }
+body.page-hub .thread-card { padding: 11px 12px; }
+body.page-hub .thread-title { font-size: 15px; }
+body.page-hub .thread-excerpt { font-size: 12px; }
+
+/* ---------- V4 responsive ---------- */
+@media (max-width: 720px) {
+  body.page-hub .hero { padding: 20px 14px 16px; }
+  body.page-hub .quick-start { gap: 6px; margin-top: 14px; }
+  body.page-hub .qs-chip { min-height: 42px; padding: 8px 9px; gap: 8px; font-size: 11px; }
+  body.page-hub .hero-tagline { font-size: 13px; }
+  body.page-hub .tool-tabs { gap: 5px; }
+  body.page-hub .tool-tab { padding: 8px 10px; font-size: 11px; }
+  body.page-hub .tool-panel .tool-card { padding: 16px 14px 18px; }
+  body.page-hub .tool-panel .tool-title { font-size: 18px; }
+  body.page-hub .prose .tool-links { grid-template-columns: 1fr; }
+  body.page-hub .faq-list { grid-template-columns: 1fr; }
+  body.page-hub .guide-card { padding: 12px 13px 10px; }
+  body.page-hub .guide-title { font-size: 15px; }
+  body.page-hub .page-card { padding: 18px 14px 20px; }
+  body.page-hub .preview-card { padding: 11px 12px 10px; }
+}
