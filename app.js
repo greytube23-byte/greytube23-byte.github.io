@@ -230,7 +230,7 @@
 
   /* ------------------------------------------------------------------------
      1b) Seoul 1–5 Day Smart Itinerary & Area Matcher (Tool 04)
-     Plans built from the 14 Korea Unpacked guides (facts checked Dec 2026).
+     Plans built from the 15 Korea Unpacked guides (facts checked Dec 2026).
      ------------------------------------------------------------------------ */
 
   var GUIDE_URLS = {
@@ -247,6 +247,7 @@
     entry: 'https://koreaunpacked1.blogspot.com/2026/12/korea-entry-requirements-k-eta-e-arrival-card-2026.html',
     oliveyoung: 'https://koreaunpacked1.blogspot.com/2026/12/olive-young-korea-shopping-guide-2026.html',
     catchtable: 'https://koreaunpacked1.blogspot.com/2026/12/catchtable-global-seoul-reservations-2026.html',
+    dmz: 'https://koreaunpacked1.blogspot.com/2026/12/dmz-tour-from-seoul-2026.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -264,6 +265,7 @@
     entry: 'Korea Entry Requirements 2026–2027 (K-ETA & arrival card)',
     oliveyoung: 'Olive Young Shopping Guide 2026',
     catchtable: 'CatchTable Global & Seoul Restaurant Reservations 2026',
+    dmz: 'DMZ Tour from Seoul 2026–2027 (JSA status, 3rd Tunnel & booking)',
     tax: 'Korea Tax Refund Guide'
   };
 
@@ -309,7 +311,7 @@
             ['Evening', 'Back in Seoul — Myeongdong street food and cosmetics, or a quiet dinner near your hotel.']
           ],
           tip: 'Bring your passport. The tour runs year-round, including Mondays and public holidays.',
-          guide: 'apps',
+          guide: 'dmz',
           offers: ['dmz']
         },
         {
