@@ -230,7 +230,7 @@
 
   /* ------------------------------------------------------------------------
      1b) Seoul 1–5 Day Smart Itinerary & Area Matcher (Tool 04)
-     Plans built from the 10 Korea Unpacked guides (facts checked Dec 2026).
+     Plans built from the 13 Korea Unpacked guides (facts checked Dec 2026).
      ------------------------------------------------------------------------ */
 
   var GUIDE_URLS = {
@@ -245,6 +245,7 @@
     myeongdong: 'https://koreaunpacked1.blogspot.com/2026/12/myeongdong-euljiro-seoul-guide-2026.html',
     payment: 'https://koreaunpacked1.blogspot.com/2026/12/korea-payment-cash-guide-2026.html',
     entry: 'https://koreaunpacked1.blogspot.com/2026/12/korea-entry-requirements-k-eta-e-arrival-card-2026.html',
+    oliveyoung: 'https://koreaunpacked1.blogspot.com/2026/12/olive-young-korea-shopping-guide-2026.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -260,6 +261,7 @@
     myeongdong: 'Myeongdong & Euljiro Guide',
     payment: 'Korea Payment & Cash Guide',
     entry: 'Korea Entry Requirements 2026–2027 (K-ETA & arrival card)',
+    oliveyoung: 'Olive Young Shopping Guide 2026',
     tax: 'Korea Tax Refund Guide'
   };
 
