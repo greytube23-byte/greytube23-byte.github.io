@@ -1,6 +1,6 @@
 # Korea Unpacked Toolkit — Korea 2026 Travel Hub
 
-The all-in-one companion site to the **Korea Unpacked** blog (https://koreaunpacked1.blogspot.com): a filtered **Guide Hub** for all 17 Korea Unpacked guides, **5 free interactive tools**, a **Most Booked Essentials** strip and a **Recommended Essentials & Tours** section — matching the blog's Thom Browne-inspired look (matte gray `#67686D`, navy `#1B2446`, red `#E31837`, crisp white cards, modern rotating taegeuk mark (navy + crimson + white)).
+The all-in-one companion site to the **Korea Unpacked** blog (https://koreaunpacked1.blogspot.com): a filtered **Guide Hub** for all 18 Korea Unpacked guides, **5 free interactive tools**, a **Most Booked Essentials** strip and a **Recommended Essentials & Tours** section — matching the blog's Thom Browne-inspired look (matte gray `#67686D`, navy `#1B2446`, red `#E31837`, crisp white cards, modern rotating taegeuk mark (navy + crimson + white)).
 
 Pure HTML/CSS/JS — no build step, no dependencies. Hosted on GitHub Pages.
 
@@ -8,7 +8,7 @@ Pure HTML/CSS/JS — no build step, no dependencies. Hosted on GitHub Pages.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The hub: sticky category nav (All Guides / Airport & Transit / Seoul Areas / Food & Apps / Shopping & Tax / Interactive Tools / Tours & eSIM), hero + quick-start chips, **Most Booked Essentials** (6 offers near the fold), **Start Here** 4-step cards, **Guide Hub** (17 posts with category filter, live search, key takeaways, read time), **5 tools** (`#transit`, `#tax`, `#order`, `#planner`, `#checklist`), **Recommended Essentials & Tours** (`#essentials`), **FAQ** (`#faq`). |
+| `index.html` | The hub: sticky category nav (All Guides / Airport & Transit / Seoul Areas / Food & Apps / Shopping & Tax / Interactive Tools / Tours & eSIM), hero + quick-start chips, **Most Booked Essentials** (6 offers near the fold), **Start Here** 4-step cards, **Guide Hub** (18 posts with category filter, live search, key takeaways, read time), **5 tools** (`#transit`, `#tax`, `#order`, `#planner`, `#checklist`), **Recommended Essentials & Tours** (`#essentials`), **FAQ** (`#faq`). |
 | `styles.css` | Theme + all v2 hub components (sticky header, guide cards, offer cards, planner day cards, checklist, FAQ). Mobile-first, responsive at 1024 / 1000 / 860 / 720 / 380 px. |
 | `app.js` | Guide hub filter + search (`?q=` landing too), Transit Card Finder, Tax Refund & FX converter, Restaurant Allergy Card generator, **1–5 Day Itinerary Planner** (3 vibes × 5 days), **Pre-Flight Checklist** (localStorage), rates editor, card overlay. |
 | `about.html` | About page, sources, editorial & affiliate disclosure, disclaimer (AdSense review). |
@@ -44,9 +44,9 @@ python3 -m http.server 8000
 
 - `<title>`: `Korea Travel 2026 Tools: Seoul Transit Card & Tax Refund Calculator + Seoul Guides | Korea Unpacked`
 - Keyword-rich `<meta name="description">`, Open Graph + Twitter cards, canonical, favicon.
-- JSON-LD `@graph` in `index.html`: `WebSite` (with `SearchAction` → `/?q={search_term_string}`), **5 × `WebApplication`**, `ItemList` (17 guides), `FAQPage` (8 Q&As matching the visible FAQ).
+- JSON-LD `@graph` in `index.html`: `WebSite` (with `SearchAction` → `/?q={search_term_string}`), **5 × `WebApplication`**, `ItemList` (18 guides), `FAQPage` (8 Q&As matching the visible FAQ).
 - `sitemap.xml` (home, about, privacy — lastmod 2026-12-20) and `robots.txt` (allows Googlebot, Mediapartners-Google and AdsBot-Google, points to the sitemap).
-- Every one of the 17 Korea Unpacked posts is linked at least twice: from its guide card and from the footer; most are also linked from tool extras, the planner and the `ItemList` JSON-LD.
+- Every one of the 18 Korea Unpacked posts is linked at least twice: from its guide card and from the footer; most are also linked from tool extras, the planner and the `ItemList` JSON-LD.
 - Guide search supports `?q=…` (e.g. `/?q=hanbok`) for shareable filtered links and the `SearchAction`.
 
 ## 3. Google AdSense
@@ -119,10 +119,10 @@ Partner card ratings / review counts / booking volumes were read from the partne
 | Climate Card short-term pass | 1/2/3/5/7 days = ₩5,000/₩8,000/₩10,000/₩15,000/₩20,000 + ₩3,000 physical card (Android mobile card = no plastic fee) | Post #03 |
 | Climate Card coverage | Seoul-area subway + Seoul-licensed city/village buses; no boarding at ICN T1/T2, exit allowed at ICN T1/T2 | Post #03 |
 | WOWPASS issuance | ₩6,000; rides ₩1,550 from separate T-money wallet | Post #01 / Post #03 |
-| Airport transfer | AREX all-stop ₩4,750 (T1) / ₩5,350 (T2); AREX Express ₩13,000; limousine ₩17,000–18,000; night bus ₩17,000–18,000 | Post #01 / Post #03 |
+| Airport transfer | AREX all-stop ₩4,750 (T1) / ₩5,350 (T2); AREX Express ₩13,000; limousine ₩17,000–18,000; night bus ₩17,000–18,000; night bus bays & timetables T1/T2 | Post #01 / Post #03 / Post #18 |
 | Tax refund table | Global Tax Free published table (2026, 78 bands), min ₩15,000, ₩6,000,000+ = 90% of VAT floored to ₩100 | Global Tax Free table (Dec 2026 check) |
 | FX reference rates | KRW per unit, 13 currencies | exchangerate-api.com, 18 Dec 2026 00:02 UTC |
-| Planner facts | Gyeongbokgung / Bukchon / N Seoul Tower hours, Seongsu and Hongdae exits, AREX fares, tax limits, app setup, where-to-stay neighborhoods; entry rules / K-ETA / e-Arrival Card; Olive Young best sellers & tax refund; DMZ Peace Tour fares (₩12,200 / ₩9,200), closed days & passport rule | Posts #01, #04, #05, #06, #07, #08, #09, #12, #13, #14, #15, #16, #17 (see the guide takeaway bullets) |
+| Planner facts | Gyeongbokgung / Bukchon / N Seoul Tower hours, Seongsu and Hongdae exits, AREX fares, tax limits, app setup, where-to-stay neighborhoods; entry rules / K-ETA / e-Arrival Card; Olive Young best sellers & tax refund; DMZ Peace Tour fares (₩12,200 / ₩9,200), closed days & passport rule | Posts #01, #04, #05, #06, #07, #08, #09, #12, #13, #14, #15, #16, #17, #18 (see the guide takeaway bullets) |
 
 Fares and rules change — re-check before each travel season.
 
@@ -153,15 +153,15 @@ No cookies are set by the site. The guide search `?q=` is only a URL parameter (
 - Community sidebar: 5 partner links (`community-*` slots) are `target="_blank" rel="noopener sponsored"` with Klook AID `149048` / GYG `partner_id=GCQ00SI`.
 - JSON-LD parses on `community.html`: `CollectionPage` + `BreadcrumbList`.
 
-- Sticky header nav: All Guides (resets filter, 17 cards), Airport & Transit → 5 guides, Seoul Areas → 6, Food & Apps → 4, Shopping & Tax → 2; Interactive Tools → `#tools`; Tours & eSIM → `#essentials`.
-- Guide search: "hanbok" / "airport" / "seongsu" filters live; no-match state shows "No guides match"; reset returns 17 of 17; `/?q=hanbok` pre-filters on load.
+- Sticky header nav: All Guides (resets filter, 18 cards), Airport & Transit → 6 guides, Seoul Areas → 6, Food & Apps → 4, Shopping & Tax → 2; Interactive Tools → `#tools`; Tours & eSIM → `#essentials`.
+- Guide search: "hanbok" / "airport" / "seongsu" filters live; no-match state shows "No guides match"; reset returns 18 of 18; `/?q=hanbok` pre-filters on load.
 - Tool 1 defaults (5 days, 4 rides/day, AREX all-stop, Seoul only, physical card): **Climate Card 5-Day Pass + T-money = ₩26,750**, vs T-money ₩44,500, WOWPASS ₩46,500.
 - Tool 2: ₩100,000 → refund **₩7,000** (7.0%), $5.22 at 1,342.28 KRW/USD; ₩14,000 → no refund; ₩6,000,000 → ₩490,900; editing a rate persists; reset restores defaults.
 - Tool 3: ticking options updates the preview instantly; "Less spicy" / "Not spicy at all" are mutually exclusive; allergies turn red; full-screen overlay opens and closes (Esc / button); Print / Copy work.
 - Tool 4 planner: default 3 days × First-Timer Classics → 3 day cards; 1/2/3/4/5 day buttons re-render; vibe radios (classics / trendy / night) re-render; every day has a guide link; partner links are `target="_blank" rel="noopener sponsored"`.
 - Tool 5 checklist: 19 items in 5 groups; ticking updates "n of 19 done" + progress bar; ticks survive reload (`ku_checklist_v1`); Reset clears.
 - Partner links: all `a[data-affiliate-slot]` have `target="_blank"` and `rel` containing `noopener sponsored`; Klook redirect URLs keep AID `149048`; GetYourGuide URLs keep `partner_id=GCQ00SI`.
-- JSON-LD parses: `WebSite`, 5 × `WebApplication`, `ItemList` (17), `FAQPage` (8).
+- JSON-LD parses: `WebSite`, 5 × `WebApplication`, `ItemList` (18), `FAQPage` (8).
 - Mobile 390 px: no horizontal page scroll; nav scrolls sideways inside the header.
 - Zero JS console / page errors.
 
