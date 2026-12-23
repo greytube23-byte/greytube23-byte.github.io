@@ -230,7 +230,7 @@
 
   /* ------------------------------------------------------------------------
      1b) Seoul 1–5 Day Smart Itinerary & Area Matcher (Tool 04)
-     Plans built from the 15 Korea Unpacked guides (facts checked Dec 2026).
+     Plans built from the 16 Korea Unpacked guides (facts checked Dec 2026).
      ------------------------------------------------------------------------ */
 
   var GUIDE_URLS = {
@@ -248,6 +248,7 @@
     oliveyoung: 'https://koreaunpacked1.blogspot.com/2026/12/olive-young-korea-shopping-guide-2026.html',
     catchtable: 'https://koreaunpacked1.blogspot.com/2026/12/catchtable-global-seoul-reservations-2026.html',
     dmz: 'https://koreaunpacked1.blogspot.com/2026/12/dmz-tour-from-seoul-2026.html',
+    luggage: 'https://koreaunpacked1.blogspot.com/2026/12/seoul-luggage-storage-airport-delivery-2026.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -266,6 +267,7 @@
     oliveyoung: 'Olive Young Shopping Guide 2026',
     catchtable: 'CatchTable Global & Seoul Restaurant Reservations 2026',
     dmz: 'DMZ Tour from Seoul 2026–2027 (JSA status, 3rd Tunnel & booking)',
+    luggage: 'Seoul Luggage Storage & Airport Delivery 2026',
     tax: 'Korea Tax Refund Guide'
   };
 
