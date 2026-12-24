@@ -230,7 +230,7 @@
 
   /* ------------------------------------------------------------------------
      1b) Seoul 1–5 Day Smart Itinerary & Area Matcher (Tool 04)
-     Plans built from the 18 Korea Unpacked guides (facts checked Dec 2026).
+     Plans built from the 19 Korea Unpacked guides (facts checked Dec 2026).
      ------------------------------------------------------------------------ */
 
   var GUIDE_URLS = {
@@ -251,6 +251,7 @@
     luggage: 'https://koreaunpacked1.blogspot.com/2026/12/seoul-luggage-storage-airport-delivery-2026.html',
     esim: 'https://koreaunpacked1.blogspot.com/2026/12/best-esim-korea-010-phone-number-2026.html',
     nightbus: 'https://koreaunpacked1.blogspot.com/2026/12/seoul-late-night-airport-bus-guide-2026.html',
+    combos: 'https://koreaunpacked1.blogspot.com/2026/12/10-korean-convenience-store-combos-seoul-2026.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -272,6 +273,7 @@
     luggage: 'Seoul Luggage Storage & Airport Delivery 2026',
     esim: 'Best eSIM for Korea with a Local 010 Number 2026 (SKT / KT / LG U+ vs Airalo & Saily)',
     nightbus: 'Seoul Late-Night Airport Bus Guide 2026 (N6000, N6002, N6701, N6703 timetables & fares)',
+    combos: '10 Korean Convenience Store Combos to Try in Seoul (CU, GS25, 7-Eleven & emart24)',
     tax: 'Korea Tax Refund Guide'
   };
 
