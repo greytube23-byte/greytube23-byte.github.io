@@ -252,6 +252,7 @@
     esim: 'https://koreaunpacked1.blogspot.com/2026/12/best-esim-korea-010-phone-number-2026.html',
     nightbus: 'https://koreaunpacked1.blogspot.com/2026/12/seoul-late-night-airport-bus-guide-2026.html',
     combos: 'https://koreaunpacked1.blogspot.com/2026/12/10-korean-convenience-store-combos-seoul-2026.html',
+    winterfest: 'https://koreaunpacked1.blogspot.com/2026/12/seoul-winter-festival-ice-skating-2026.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -274,6 +275,7 @@
     esim: 'Best eSIM for Korea with a Local 010 Number 2026 (SKT / KT / LG U+ vs Airalo & Saily)',
     nightbus: 'Seoul Late-Night Airport Bus Guide 2026 (N6000, N6002, N6701, N6703 timetables & fares)',
     combos: '10 Korean Convenience Store Combos to Try in Seoul (CU, GS25, 7-Eleven & emart24)',
+    winterfest: 'Seoul Winter Festival & Ice Skating Guide 2026–2027',
     tax: 'Korea Tax Refund Guide'
   };
 
