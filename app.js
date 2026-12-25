@@ -255,6 +255,7 @@
     winterfest: 'https://koreaunpacked1.blogspot.com/2026/12/seoul-winter-festival-ice-skating-2026.html',
     bbq: 'https://koreaunpacked1.blogspot.com/2026/12/korean-bbq-street-food-ordering-guide-2026.html',
     strawberryshake: 'https://koreaunpacked1.blogspot.com/2026/12/korean-convenience-store-combo-strawberry-milk-shake.html',
+    weather: 'https://koreaunpacked1.blogspot.com/2026/12/korea-weather-what-to-pack-by-season-2026.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -280,6 +281,7 @@
     winterfest: 'Seoul Winter Festival & Ice Skating Guide 2026–2027',
     bbq: 'How to Order Korean BBQ & Street Food in Seoul 2026',
     strawberryshake: 'Strawberry Milk Shake Hack: Korean Convenience Store Combo',
+    weather: 'Korea Weather by Month & What to Pack by Season (2026 Guide)',
     tax: 'Korea Tax Refund Guide'
   };
 
