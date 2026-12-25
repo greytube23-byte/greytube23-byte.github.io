@@ -254,6 +254,7 @@
     combos: 'https://koreaunpacked1.blogspot.com/2026/12/10-korean-convenience-store-combos-seoul-2026.html',
     winterfest: 'https://koreaunpacked1.blogspot.com/2026/12/seoul-winter-festival-ice-skating-2026.html',
     bbq: 'https://koreaunpacked1.blogspot.com/2026/12/korean-bbq-street-food-ordering-guide-2026.html',
+    strawberryshake: 'https://koreaunpacked1.blogspot.com/2026/12/korean-convenience-store-combo-strawberry-milk-shake.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -278,6 +279,7 @@
     combos: '10 Korean Convenience Store Combos to Try in Seoul (CU, GS25, 7-Eleven & emart24)',
     winterfest: 'Seoul Winter Festival & Ice Skating Guide 2026–2027',
     bbq: 'How to Order Korean BBQ & Street Food in Seoul 2026',
+    strawberryshake: 'Strawberry Milk Shake Hack: Korean Convenience Store Combo',
     tax: 'Korea Tax Refund Guide'
   };
 
