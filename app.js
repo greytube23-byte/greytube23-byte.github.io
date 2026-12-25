@@ -256,6 +256,7 @@
     bbq: 'https://koreaunpacked1.blogspot.com/2026/12/korean-bbq-street-food-ordering-guide-2026.html',
     strawberryshake: 'https://koreaunpacked1.blogspot.com/2026/12/korean-convenience-store-combo-strawberry-milk-shake.html',
     weather: 'https://koreaunpacked1.blogspot.com/2026/12/korea-weather-what-to-pack-by-season-2026.html',
+    seollal: 'https://koreaunpacked1.blogspot.com/2026/12/seollal-seoul-2027-guide.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -282,6 +283,7 @@
     bbq: 'How to Order Korean BBQ & Street Food in Seoul 2026',
     strawberryshake: 'Strawberry Milk Shake Hack: Korean Convenience Store Combo',
     weather: 'Korea Weather by Month & What to Pack by Season (2026 Guide)',
+    seollal: 'Seollal 2027 in Seoul: What\'s Open, Free Palaces & Travel Tips',
     tax: 'Korea Tax Refund Guide'
   };
 

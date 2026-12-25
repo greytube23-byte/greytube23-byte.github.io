@@ -1,6 +1,6 @@
 # Korea Unpacked Toolkit — Korea 2026 Travel Hub
 
-The all-in-one companion site to the **Korea Unpacked** blog (https://koreaunpacked1.blogspot.com): a filtered **Guide Hub** for all 23 Korea Unpacked guides, **5 free interactive tools**, a **Most Booked Essentials** strip and a **Recommended Essentials & Tours** section — matching the blog's Thom Browne-inspired look (matte gray `#67686D`, navy `#1B2446`, red `#E31837`, crisp white cards, modern rotating taegeuk mark (navy + crimson + white)).
+The all-in-one companion site to the **Korea Unpacked** blog (https://koreaunpacked1.blogspot.com): a filtered **Guide Hub** for all 24 Korea Unpacked guides, **5 free interactive tools**, a **Most Booked Essentials** strip and a **Recommended Essentials & Tours** section — matching the blog's Thom Browne-inspired look (matte gray `#67686D`, navy `#1B2446`, red `#E31837`, crisp white cards, modern rotating taegeuk mark (navy + crimson + white)).
 
 Pure HTML/CSS/JS — no build step, no dependencies. Hosted on GitHub Pages.
 
@@ -8,7 +8,7 @@ Pure HTML/CSS/JS — no build step, no dependencies. Hosted on GitHub Pages.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The hub: sticky category nav (All Guides / Airport & Transit / Seoul Areas / Food & Apps / Shopping & Tax / Interactive Tools / Tours & eSIM), hero + quick-start chips, **Most Booked Essentials** (6 offers near the fold), **Start Here** 4-step cards, **Guide Hub** (23 posts with category filter, live search, key takeaways, read time), **5 tools** (`#transit`, `#tax`, `#order`, `#planner`, `#checklist`), **Recommended Essentials & Tours** (`#essentials`), **FAQ** (`#faq`). |
+| `index.html` | The hub: sticky category nav (All Guides / Airport & Transit / Seoul Areas / Food & Apps / Shopping & Tax / Interactive Tools / Tours & eSIM), hero + quick-start chips, **Most Booked Essentials** (6 offers near the fold), **Start Here** 4-step cards, **Guide Hub** (24 posts with category filter, live search, key takeaways, read time), **5 tools** (`#transit`, `#tax`, `#order`, `#planner`, `#checklist`), **Recommended Essentials & Tours** (`#essentials`), **FAQ** (`#faq`). |
 | `styles.css` | Theme + all v2 hub components (sticky header, guide cards, offer cards, planner day cards, checklist, FAQ). Mobile-first, responsive at 1024 / 1000 / 860 / 720 / 380 px. |
 | `app.js` | Guide hub filter + search (`?q=` landing too), Transit Card Finder, Tax Refund & FX converter, Restaurant Allergy Card generator, **1–5 Day Itinerary Planner** (3 vibes × 5 days), **Pre-Flight Checklist** (localStorage), rates editor, card overlay. |
 | `about.html` | About page, sources, editorial & affiliate disclosure, disclaimer (AdSense review). |
@@ -44,9 +44,9 @@ python3 -m http.server 8000
 
 - `<title>`: `Korea Travel 2026 Tools: Seoul Transit Card & Tax Refund Calculator + Seoul Guides | Korea Unpacked`
 - Keyword-rich `<meta name="description">`, Open Graph + Twitter cards, canonical, favicon.
-- JSON-LD `@graph` in `index.html`: `WebSite` (with `SearchAction` → `/?q={search_term_string}`), **5 × `WebApplication`**, `ItemList` (23 guides), `FAQPage` (8 Q&As matching the visible FAQ).
+- JSON-LD `@graph` in `index.html`: `WebSite` (with `SearchAction` → `/?q={search_term_string}`), **5 × `WebApplication`**, `ItemList` (24 guides), `FAQPage` (8 Q&As matching the visible FAQ).
 - `sitemap.xml` (home, about, privacy — lastmod 2026-12-20) and `robots.txt` (allows Googlebot, Mediapartners-Google and AdsBot-Google, points to the sitemap).
-- Every one of the 23 Korea Unpacked posts is linked at least twice: from its guide card and from the footer; most are also linked from tool extras, the planner and the `ItemList` JSON-LD.
+- Every one of the 24 Korea Unpacked posts is linked at least twice: from its guide card and from the footer; most are also linked from tool extras, the planner and the `ItemList` JSON-LD.
 - Guide search supports `?q=…` (e.g. `/?q=hanbok`) for shareable filtered links and the `SearchAction`.
 
 ## 3. Google AdSense
@@ -123,6 +123,7 @@ Partner card ratings / review counts / booking volumes were read from the partne
 | Convenience store combos | Banana milk 240 ml ₩1,800; Buldak big cup ₩1,800; triangle kimbap ₩1,200–1,400; gimbap roll ₩3,300–3,800; cup tteokbokki ₩2,900–3,700; 1+1 / 2+1 deals at the register | Post #19 |
 | Strawberry milk shake hack | Strawberry milk 300 ml ₩2,100 (2+1 → ~₩1,400 each); strawberry ice cream bar ₩1,500–3,300; ice cup ₩800 regular / ₩1,000 large; total ~₩3,600 | Post #22 |
 | Seoul weather by month | KMA 1991–2020 Seoul normals: Jan 2.1°C / −5.5°C; Aug 30.0°C; July rain 414 mm (year 1,417.9 mm); monsoon normal Jun 25–Jul 26 (2026 started Jul 1); first frost Oct 28, first snow Nov 20; fine dust seasonal management Dec 1–Mar 31 | Post #23 |
+| Seollal 2027 in Seoul | Holiday Feb 6–9, 2027 (Seollal Sun Feb 7; substitute holiday Tue Feb 9); palaces, Jongmyo and royal tombs free in 2025–26, 2027 expected; Gyeongbokgung ₩3,000; KTX holiday ticket sale mid-January expected | Post #24 |
 | Korean BBQ & street food | Samgyeopsal 200 g ₩21,509 (Seoul avg, Nov 2026); naengmyeon ₩12,692; bibimbap ₩12,077; kimchi jjigae ₩8,923; gimbap ₩3,923; tteokbokki ₩4,000–6,000; sundae ₩4,000–5,500; corn dog ₩2,000–4,000 (VisitKorea 2023); Gwangjang food alley 9 a.m.–11 p.m.; 1330 helpline | Post #21 |
 | Seoul winter festival 2026–27 | Seoul Plaza ice rink ₩1,000/hr, Dec 18–Feb 9 (10 a.m.–9:30 p.m.; 12:30 a.m. Fri–Sat); Cheonggyecheon lanterns Dec 11–Jan 31, 6–11 p.m.; Gwanghwamun Market Dec 11–Jan 10; Seoul Light Gwanghwamun until Jan 10; Seoul Light DDP Dec 17–31 + Jan 1–31; Bosingak bell Dec 31, 11:15 p.m. | Post #20 |
 | Tax refund table | Global Tax Free published table (2026, 78 bands), min ₩15,000, ₩6,000,000+ = 90% of VAT floored to ₩100 | Global Tax Free table (Dec 2026 check) |
