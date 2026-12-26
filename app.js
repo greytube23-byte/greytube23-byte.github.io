@@ -257,6 +257,7 @@
     strawberryshake: 'https://koreaunpacked1.blogspot.com/2026/12/korean-convenience-store-combo-strawberry-milk-shake.html',
     weather: 'https://koreaunpacked1.blogspot.com/2026/12/korea-weather-what-to-pack-by-season-2026.html',
     seollal: 'https://koreaunpacked1.blogspot.com/2026/12/seollal-seoul-2027-guide.html',
+    spicynoodles: 'https://koreaunpacked1.blogspot.com/2026/12/korean-convenience-store-combo-spicy-noodles-cheese-sausage.html',
     tax: 'https://koreaunpacked1.blogspot.com/2026/12/korea-tax-refund-guide-2026.html'
   };
 
@@ -284,6 +285,7 @@
     strawberryshake: 'Strawberry Milk Shake Hack: Korean Convenience Store Combo',
     weather: 'Korea Weather by Month & What to Pack by Season (2026 Guide)',
     seollal: 'Seollal 2027 in Seoul: What\'s Open, Free Palaces & Travel Tips',
+    spicynoodles: 'Spicy Noodles, Cheese & Sausage: The Korean Convenience Store Combo That Tames the Fire',
     tax: 'Korea Tax Refund Guide'
   };
 
